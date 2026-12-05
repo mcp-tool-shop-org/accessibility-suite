@@ -44,7 +44,7 @@
           "path": ".github/actions/a11y-ci/action.yml"
         },
         {
-          "hash": "26e1ca599c5793fc4d9840bd162b6ef5e07af0897458c80bdaba8eb649a59070",
+          "hash": "64b401201da1ae3edd0bb7aa0577d4d5c01b63977d07fd65578b00ee2ce7c737",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -1817,6 +1817,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_cognitive_load.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1854,6 +1855,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_dyslexia.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1862,6 +1864,7 @@
             "src/a11y-assist/a11y_assist/from_cli_error.py"
           ],
           "path": "src/a11y-assist/tests/test_explain.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1876,6 +1879,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_golden.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1917,6 +1921,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_guard.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1951,6 +1956,7 @@
             "src/a11y-assist/a11y_assist/cli.py"
           ],
           "path": "src/a11y-assist/tests/test_guard_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1963,6 +1969,7 @@
             "src/a11y-assist/a11y_assist/ingest.py"
           ],
           "path": "src/a11y-assist/tests/test_ingest.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -1974,6 +1981,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_methods_metadata.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2013,6 +2021,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_plain_language.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2020,7 +2029,8 @@
           "importsFiles": [
             "src/a11y-assist/a11y_assist/render.py"
           ],
-          "path": "src/a11y-assist/tests/test_render.py"
+          "path": "src/a11y-assist/tests/test_render.py",
+          "pytestStyle": true
         },
         {
           "hash": "6c6ebf209426bfe198ac5f98401a6ca4d663b5cace7987db38318e0ac6894b55",
@@ -2039,6 +2049,7 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/tests/test_screen_reader.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2047,6 +2058,7 @@
             "src/a11y-assist/a11y_assist/storage.py"
           ],
           "path": "src/a11y-assist/tests/test_storage_last.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2055,6 +2067,7 @@
             "src/a11y-assist/a11y_assist/parse_raw.py"
           ],
           "path": "src/a11y-assist/tests/test_triage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -2842,6 +2855,7 @@
             "src/a11y-ci/a11y_ci/allowlist.py"
           ],
           "path": "src/a11y-ci/tests/test_allowlist_v2.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2852,6 +2866,7 @@
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_gate.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2864,7 +2879,8 @@
           "importsFiles": [
             "src/a11y-ci/a11y_ci/cli.py"
           ],
-          "path": "src/a11y-ci/tests/test_mcp_cli.py"
+          "path": "src/a11y-ci/tests/test_mcp_cli.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -2885,6 +2901,7 @@
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_mcp_payload.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2900,6 +2917,7 @@
             "src/a11y-ci/a11y_ci/pr_comment.py"
           ],
           "path": "src/a11y-ci/tests/test_polish.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2915,6 +2933,7 @@
             "src/a11y-ci/a11y_ci/pr_comment.py"
           ],
           "path": "src/a11y-ci/tests/test_pr_comment.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2935,6 +2954,7 @@
             "src/a11y-ci/a11y_ci/report.py"
           ],
           "path": "src/a11y-ci/tests/test_rule_help.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2949,6 +2969,7 @@
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_schema_validation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2964,6 +2985,7 @@
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_scorecard_canonical.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -2976,7 +2998,8 @@
           "importsFiles": [
             "src/a11y-ci/a11y_ci/cli.py"
           ],
-          "path": "src/a11y-ci/tests/test_smoke_cli.py"
+          "path": "src/a11y-ci/tests/test_smoke_cli.py",
+          "pytestStyle": true
         }
       ],
       "globs": [
@@ -3161,6 +3184,26 @@
             "parseHtml"
           ],
           "hash": "f8e121d1f4edb11d02c2af99a7b0e68d0db03cea9c23f18c1f6ac36516324c0c",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 3,
+              "names": [
+                {
+                  "name": "Parser"
+                }
+              ],
+              "purl": "pkg:npm/htmlparser2",
+              "specifier": "htmlparser2",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "src/a11y-evidence-engine/package.json",
+              "purl": "pkg:npm/htmlparser2"
+            }
+          ],
           "path": "src/a11y-evidence-engine/src/html_parse.js"
         },
         {
@@ -4026,6 +4069,7 @@
             "src/a11y-lint/a11y_lint/cli.py"
           ],
           "path": "src/a11y-lint/tests/test_cli.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4034,6 +4078,7 @@
             "src/a11y-lint/a11y_lint/errors.py"
           ],
           "path": "src/a11y-lint/tests/test_errors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4047,6 +4092,7 @@
             "src/a11y-lint/a11y_lint/render.py"
           ],
           "path": "src/a11y-lint/tests/test_render.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4062,6 +4108,7 @@
             "src/a11y-lint/a11y_lint/scorecard.py"
           ],
           "path": "src/a11y-lint/tests/test_report_md.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4075,6 +4122,7 @@
             "src/a11y-lint/a11y_lint/scan_cli_text.py"
           ],
           "path": "src/a11y-lint/tests/test_scan_cli_text.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4088,6 +4136,7 @@
             "src/a11y-lint/a11y_lint/scorecard.py"
           ],
           "path": "src/a11y-lint/tests/test_scorecard.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -4101,6 +4150,7 @@
             "src/a11y-lint/a11y_lint/validate.py"
           ],
           "path": "src/a11y-lint/tests/test_validate.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -4584,7 +4634,7 @@
           "path": "src/a11y-mcp-tools/fixtures/responses/a11y.evidence.ok.json"
         },
         {
-          "hash": "2e1d8e01c34b690fddf0dcc088f79fde1f14ce0dd45b66667246ea3d819b8f44",
+          "hash": "9635060490b547a9e1d1db41a87e04866d62a8201f2ce389dc23e25a97d4fce2",
           "path": "src/a11y-mcp-tools/package-lock.json"
         },
         {
@@ -4745,8 +4795,28 @@
             }
           ],
           "hash": "4daaa1fd3bc45eb8215e4de5c6ff1b0bfedaafa4bb3ed829b79a00737ad3e2e9",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 15,
+              "names": [
+                {
+                  "name": "Parser"
+                }
+              ],
+              "purl": "pkg:npm/htmlparser2",
+              "specifier": "htmlparser2",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/a11y-mcp-tools/src/schemas/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": "src/a11y-mcp-tools/package.json",
+              "purl": "pkg:npm/htmlparser2"
+            }
           ],
           "path": "src/a11y-mcp-tools/src/tools/evidence.js"
         },
@@ -4764,6 +4834,42 @@
         },
         {
           "hash": "dc4dfeca5b1fade22c4cc7ec9d73c4f6e32bb0a02c688428305b22c3bf7a3e45",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/ajv",
+              "specifier": "ajv/dist/2020.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/ajv-formats",
+              "specifier": "ajv-formats",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "src/a11y-mcp-tools/package.json",
+              "purl": "pkg:npm/ajv"
+            },
+            {
+              "manifest": "src/a11y-mcp-tools/package.json",
+              "purl": "pkg:npm/ajv-formats"
+            }
+          ],
           "path": "src/a11y-mcp-tools/test/contract.test.mjs",
           "testFramework": "node --test"
         },
@@ -4785,6 +4891,42 @@
         },
         {
           "hash": "74593243e3fdc37cad3462a199398bb68221ce5ffc648d698214699b573a2062",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 15,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/ajv",
+              "specifier": "ajv/dist/2020",
+              "typeOnly": false
+            },
+            {
+              "form": "require",
+              "line": 16,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/ajv-formats",
+              "specifier": "ajv-formats",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "src/a11y-mcp-tools/package.json",
+              "purl": "pkg:npm/ajv"
+            },
+            {
+              "manifest": "src/a11y-mcp-tools/package.json",
+              "purl": "pkg:npm/ajv-formats"
+            }
+          ],
           "path": "src/a11y-mcp-tools/test/schema.test.js",
           "testFramework": "node --test"
         }
@@ -5381,19 +5523,103 @@
       "files": [
         {
           "hash": "27b35b41affd837acd3432a3f3f187225c71f826cada5bb7da3034f5725ff5d6",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "01b4c7259256650c2f468783bdaf2d5edbf6ac868174322bc113e2b7667c47bb",
+          "hash": "af964a1a16d203dc42af44dea80ec6ed85886370d01e9fd38415ba11d1f18d87",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "f70476bbf956f26e144852469081483b247f4867786b127be7c97ffdc39cfb39",
+          "hash": "843f60ff32ea5d1add98a0c8a86664863d882fd56cee04f0cc76f5703e99dda1",
           "path": "site/package.json"
         },
         {
           "constantOnly": true,
           "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -5430,6 +5656,92 @@
         },
         {
           "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/site-config.ts"
@@ -5438,11 +5750,38 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "15473a27531effc19183f6c86116b57c470435f9fc63ef79cee534dc66cd4307",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/site-config.ts"
         },
         {
@@ -6823,9 +7162,9 @@
     }
   ],
   "edges": [],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "82394a2500f6a9b07e5b4db9dff2e632fd53ad8e",
+    "commit": "25d074470f125829b545a3e30d3c19ace303abc3",
     "tracked": 331
   },
   "landings": [
@@ -7890,7 +8229,140 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "@accessibility-suite/core",
+      "path": "package.json",
+      "private": true,
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "1.0.2"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "version": "0.0.1"
+    },
+    {
+      "name": "@accessibility-suite/ci",
+      "path": "src/a11y-ci/npm/package.json",
+      "role": "other",
+      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory",
+      "version": "0.2.2"
+    },
+    {
+      "name": "@accessibility-suite/evidence-engine",
+      "path": "src/a11y-evidence-engine/package.json",
+      "role": "installed",
+      "roleFrom": "door CI, job nodejs, step Install dependencies: npm ci in src/a11y-evidence-engine",
+      "version": "0.2.1"
+    },
+    {
+      "name": "@accessibility-suite/mcp-tools",
+      "path": "src/a11y-mcp-tools/package.json",
+      "role": "installed",
+      "roleFrom": "door CI, job nodejs, step Install dependencies: npm ci in src/a11y-mcp-tools",
+      "version": "0.3.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.1",
+      "version": "0.42.6",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.4.12",
+      "version": "7.4.12",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "src/a11y-evidence-engine/package.json",
+      "name": "htmlparser2",
+      "purl": "pkg:npm/htmlparser2",
+      "range": "^9.1.0",
+      "version": "9.1.0",
+      "versionFrom": "src/a11y-evidence-engine/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "src/a11y-mcp-tools/package.json",
+      "name": "htmlparser2",
+      "purl": "pkg:npm/htmlparser2",
+      "range": "^9.1.0",
+      "version": "9.1.0",
+      "versionFrom": "src/a11y-mcp-tools/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "src/a11y-mcp-tools/package.json",
+      "name": "ajv",
+      "purl": "pkg:npm/ajv",
+      "range": "^8.17.1",
+      "version": "8.20.0",
+      "versionFrom": "src/a11y-mcp-tools/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "src/a11y-mcp-tools/package.json",
+      "name": "ajv-formats",
+      "purl": "pkg:npm/ajv-formats",
+      "range": "^3.0.1",
+      "version": "3.0.1",
+      "versionFrom": "src/a11y-mcp-tools/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
   "testFiles": 62,
