@@ -12,6 +12,8 @@
   <a href="https://mcp-tool-shop-org.github.io/accessibility-suite/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page"></a>
 </p>
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/accessibility-suite)](https://m8ven.ai/mcp/mcp-tool-shop-org/accessibility-suite?s=readme)
+
 Six tools. One mission: make accessibility testing verifiable, automated, and hard to ignore.
 
 > **Run from source.** Nothing in this suite is published to npm or PyPI yet. Every command
