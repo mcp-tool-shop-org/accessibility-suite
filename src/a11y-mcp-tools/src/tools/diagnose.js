@@ -536,6 +536,16 @@ const toolDefinition = {
   name: "a11y.diagnose",
   description:
     "Run deterministic accessibility checks over evidence bundles. Emits structured findings with fix guidance and evidence pointers.",
+  // Behavior-accurate MCP hints. The handler (execute -> diagnose) runs deterministic
+  // WCAG checks over an in-memory/inline evidence bundle; it never writes/modifies
+  // files, never shells out (exec/spawn), never launches a browser, and performs no
+  // network I/O. Fix guidance is emitted as data only and is never applied.
+  annotations: {
+    readOnlyHint: true, // analyzes bundle data in memory; no mutation of any kind
+    destructiveHint: false, // only suggests fixes; never applies/deletes anything
+    idempotentHint: true, // deterministic; no environmental side effects
+    openWorldHint: false, // closed domain: supplied bundle only, no external access
+  },
   inputSchema: {
     type: "object",
     properties: {
