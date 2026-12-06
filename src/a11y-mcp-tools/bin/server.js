@@ -58,6 +58,7 @@ async function handleRequest(request) {
               name: t.name,
               description: t.description,
               inputSchema: t.inputSchema,
+              annotations: t.annotations,
             })),
           },
         };
@@ -238,7 +239,18 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error("Fatal error:", err);
-  process.exit(1);
-});
+// Only start the stdio server loop when executed directly (e.g. `a11y-mcp` /
+// `node bin/server.js`). When required as a module (tests, embedding) we export
+// the request handlers instead so callers can exercise the protocol in-process.
+if (require.main === module) {
+  main().catch((err) => {
+    console.error("Fatal error:", err);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  handleRequest,
+  handleToolCall,
+  tools,
+};

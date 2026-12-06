@@ -22,7 +22,9 @@
   "homepage": "https://github.com/mcp-tool-shop-org/accessibility-suite#readme",
   "scripts": {
     "test": "bash scripts/verify.sh",
-    "verify": "bash scripts/verify.sh"
+    "verify": "bash scripts/verify.sh",
+    "start": "node src/a11y-mcp-tools/bin/server.js",
+    "mcp": "node src/a11y-mcp-tools/bin/server.js"
   },
   "publishConfig": {
     "access": "public",

@@ -12,7 +12,10 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-const { Parser } = require("htmlparser2");
+// NOTE: htmlparser2 is required lazily (inside canonicalizeHtml / createDomSnapshot)
+// so the MCP server can start and answer initialize/tools/list even when optional
+// runtime dependencies are not installed. It is only needed when HTML is actually
+// canonicalized or a DOM snapshot is requested.
 
 const {
   createArtifact,
@@ -201,6 +204,7 @@ async function captureCliLog(target, globalLabels) {
  * - Strip dynamic attributes if configured
  */
 function canonicalizeHtml(html, options = {}) {
+  const { Parser } = require("htmlparser2");
   const { strip_dynamic = false } = options;
 
   // Dynamic attributes to strip
@@ -267,6 +271,7 @@ function canonicalizeHtml(html, options = {}) {
  * Create a DOM snapshot.
  */
 function createDomSnapshot(html, options = {}) {
+  const { Parser } = require("htmlparser2");
   const { include_css_selectors = true } = options;
 
   const nodes = [];
@@ -407,6 +412,16 @@ const toolDefinition = {
   name: "a11y.evidence",
   description:
     "Capture tamper-evident evidence bundles from HTML files, CLI logs, or other inputs. Produces canonical artifacts + digests + provenance.",
+  // Behavior-accurate MCP hints. The handler (execute -> captureEvidence) only
+  // READS local files provided by the caller and parses HTML in-process; it never
+  // writes/modifies files, never shells out (exec/spawn), never launches a browser,
+  // and performs no network I/O (URL capture is unimplemented and throws).
+  annotations: {
+    readOnlyHint: true, // only reads caller-provided files; no mutation of any kind
+    destructiveHint: false, // performs no updates, so nothing destructive
+    idempotentHint: true, // no environmental side effects across repeated calls
+    openWorldHint: false, // closed domain: local files only, no external/network access
+  },
   inputSchema: {
     type: "object",
     properties: {
