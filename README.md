@@ -11,6 +11,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <a href="https://mcp-tool-shop-org.github.io/accessibility-suite/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/accessibility-suite"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/accessibility-suite/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://www.bestpractices.dev/en/projects/17828"><img src="https://www.bestpractices.dev/projects/17828/badge" alt="OpenSSF Best Practices"></a>
 </p>
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/accessibility-suite)](https://m8ven.ai/mcp/mcp-tool-shop-org/accessibility-suite?s=readme)
