@@ -4,6 +4,7 @@ set -euo pipefail
 # Run all sub-project tests from the monorepo root.
 # Requires: Python 3.10+, Node.js 18+, pip, npm
 
+ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PASS=0
 FAIL=0
 FAILED=()
@@ -11,17 +12,17 @@ FAILED=()
 run_python() {
   local project="$1"
   echo "==> [$project] (Python)"
-  pushd "src/$project" > /dev/null
+  pushd "$ROOT_DIR/src/$project" > /dev/null
 
   if [ ! -d ".venv" ]; then
     python -m venv .venv
   fi
   source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate 2>/dev/null
-  pip install -q -e . 2>/dev/null
-  pip install -q pytest 2>/dev/null
+  python -m pip install -q --require-hashes -r "$ROOT_DIR/requirements/ci.txt" 2>/dev/null
+  python -m pip install -q --no-deps --no-build-isolation -e . 2>/dev/null
 
   if pytest --collect-only > /dev/null 2>&1; then
-    if pytest -q; then
+    if pytest -W error -q; then
       PASS=$((PASS + 1))
     else
       FAIL=$((FAIL + 1))
@@ -40,9 +41,9 @@ run_python() {
 run_node() {
   local project="$1"
   echo "==> [$project] (Node.js)"
-  pushd "src/$project" > /dev/null
+  pushd "$ROOT_DIR/src/$project" > /dev/null
 
-  npm ci --silent 2>/dev/null || npm install --silent 2>/dev/null
+  npm ci --silent 2>/dev/null
   if npm test 2>/dev/null; then
     PASS=$((PASS + 1))
   else
@@ -63,13 +64,23 @@ run_python "a11y-lint"
 run_python "a11y-ci"
 run_python "a11y-assist"
 
+# Fuzz corpus & regression tests
+echo "==> [fuzz-corpus] (Python)"
+if python -m pytest -W error -q "$ROOT_DIR/tests/test_fuzz_corpus.py"; then
+  PASS=$((PASS + 1))
+else
+  FAIL=$((FAIL + 1))
+  FAILED+=("fuzz-corpus")
+fi
+echo ""
+
 # Node.js projects
 run_node "a11y-evidence-engine"
 run_node "a11y-mcp-tools"
 
 # Handbook verification
 echo "==> [handbooks] (verification)"
-if python scripts/verify_handbooks.py; then
+if python "$ROOT_DIR/scripts/verify_handbooks.py"; then
   PASS=$((PASS + 1))
 else
   FAIL=$((FAIL + 1))

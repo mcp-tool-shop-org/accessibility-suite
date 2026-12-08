@@ -25,6 +25,7 @@ import re
 from typing import List, Optional
 
 from ..render import AssistResult, Confidence
+from .text_utils import remove_parentheticals
 
 # Max step length (audio tolerates longer than visual)
 MAX_STEP_LENGTH = 110
@@ -76,12 +77,7 @@ def _strip_boilerplate(s: str) -> str:
 
 def _remove_parentheticals(s: str) -> str:
     """Remove parenthetical content (...) and [...] from string."""
-    result = PARENTHETICAL_RE.sub(" ", s).strip()
-    # If removal empties the string, revert
-    if not result:
-        return s
-    # Clean up double spaces
-    return re.sub(r"\s+", " ", result)
+    return remove_parentheticals(s)
 
 
 def _remove_visual_references(s: str) -> str:
@@ -208,6 +204,8 @@ def normalize_safest_step(s: str) -> str:
 
     # Ensure period
     s = _ensure_period(s)
+    if not s:
+        return "Follow the steps in order."
 
     return _cap_length(s, MAX_STEP_LENGTH)
 
@@ -273,14 +271,8 @@ def select_safe_command(
     if not commands:
         return None
 
-    cmd = commands[0]
-    # Strip leading $ if present (verbatim but remove the symbol)
-    if cmd.startswith("$ "):
-        cmd = cmd[2:]
-    elif cmd.startswith("$"):
-        cmd = cmd[1:]
-
-    return cmd
+    cmd = commands[0].lstrip("$ ").strip()
+    return cmd or None
 
 
 def reduce_notes(notes: List[str], max_notes: int = 3) -> List[str]:

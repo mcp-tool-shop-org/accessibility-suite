@@ -40,10 +40,18 @@ boundaries:
     globs:
       - examples/**
     role: data
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: test
   - name: pipelines
     globs:
       - pipelines/**
     role: data
+  - name: requirements
+    globs:
+      - requirements/**
+    role: config
   - name: root
     globs:
       - "*"
@@ -56,6 +64,10 @@ boundaries:
     globs:
       - site/**
     role: site
+  - name: tests
+    globs:
+      - tests/**
+    role: test
   - name: tools
     globs:
       - tools/**

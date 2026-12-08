@@ -16,6 +16,10 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "fuzz/**"
+      - "tests/**"
+      - "requirements/**"
+      - "scripts/**"
       - "**/*.py"
       - "**/*.ts"
       - "**/*.js"
@@ -40,28 +44,30 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-  checks: write
-  pull-requests: write
+permissions: {}
 
 jobs:
-  # ── Python projects: a11y-assist, a11y-ci, a11y-lint ──────────────
+  # ── Python projects: a11y-lint, a11y-ci, a11y-assist ──────────────
   python:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         project:
-          - a11y-assist
-          - a11y-ci
           - a11y-lint
+          - a11y-ci
+          - a11y-assist
 
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: "3.11"
           cache: "pip"
@@ -72,7 +78,7 @@ jobs:
       # their own tests, so the check lives here rather than there.
       - name: Set up Node for Atlas
         if: matrix.project == 'a11y-lint'
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
         with:
           node-version: '22'
 
@@ -80,11 +86,10 @@ jobs:
         if: matrix.project == 'a11y-lint'
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
 
-      - name: Install dependencies
-        working-directory: src/${{ matrix.project }}
+      - name: Install dependencies (hash-pinned)
         run: |
-          pip install -e .
-          pip install pytest
+          python -m pip install --require-hashes -r requirements/ci.txt
+          bash scripts/install_local_py.sh -e "./src/${{ matrix.project }}"
 
       - name: Run tests
         working-directory: src/${{ matrix.project }}
@@ -98,11 +103,46 @@ jobs:
             echo "::error::Error collecting tests."
             exit 1
           fi
-          pytest -v
+          pytest -W error -v
+
+  # ── Fuzz corpus replay, ruff lint & pip-audit ─────────────────────
+  fuzz-corpus:
+    name: fuzz-corpus, ruff & pip-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies (hash-pinned)
+        run: |
+          python -m pip install --require-hashes -r requirements/ci.txt
+          bash scripts/install_local_py.sh -e ./src/a11y-lint -e ./src/a11y-ci -e ./src/a11y-assist
+
+      - name: Run fuzz corpus & regression tests
+        run: pytest tests/test_fuzz_corpus.py -W error -v
+
+      - name: Lint new & modified Python harnesses/tests
+        run: ruff check --isolated --select E4,E7,E9,F fuzz/ tests/ src/a11y-assist/a11y_assist/profiles/text_utils.py
+
+      - name: Audit Python dependencies (bounded)
+        run: timeout 120 pip-audit -r requirements/ci.txt --no-deps --disable-pip --vulnerability-service osv --timeout 30
 
   # ── Node.js projects: a11y-evidence-engine, a11y-mcp-tools ───────
   nodejs:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -111,10 +151,12 @@ jobs:
           - a11y-mcp-tools
 
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
         with:
           node-version: "20"
           cache: "npm"
@@ -128,19 +170,30 @@ jobs:
         working-directory: src/${{ matrix.project }}
         run: npm test
 
+      - name: Audit dependencies
+        working-directory: src/${{ matrix.project }}
+        run: npm audit --audit-level=moderate
+
   # ── Integration fixture verification for a11y-ci ──────────────────
   gate-verification:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Install a11y-ci
-        working-directory: src/a11y-ci
-        run: pip install .
+      - name: Install a11y-ci (hash-pinned)
+        run: |
+          python -m pip install --require-hashes -r requirements/ci.txt
+          bash scripts/install_local_py.sh ./src/a11y-ci
 
       - name: Gate Pass Check
         working-directory: src/a11y-ci
@@ -167,7 +220,7 @@ jobs:
 
       - name: Upload Gate Artifacts
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: a11y-gate-report
           path: src/a11y-ci/report.json
@@ -175,19 +228,26 @@ jobs:
   # ── Accessibility gate (lint scan + reusable action) ───────────────
   a11y-gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - name: Checkout Code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: "3.11"
+          cache: "pip"
 
-      - name: Install Tools (Local)
+      - name: Install Tools (Local, hash-pinned deps)
         run: |
-          pip install ./src/a11y-lint
-          pip install ./src/a11y-ci
+          python -m pip install --require-hashes -r requirements/ci.txt
+          bash scripts/install_local_py.sh ./src/a11y-lint ./src/a11y-ci
 
       - name: Generate Scorecard (Scan)
         run: |
@@ -206,7 +266,7 @@ jobs:
 
       - name: Post PR Comment
         if: github.event_name == 'pull_request' && (success() || failure())
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -250,7 +310,7 @@ jobs:
 
       - name: Upload Artifacts
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: accessibility-artifacts
           path: .a11y_artifacts/**
@@ -258,14 +318,23 @@ jobs:
   # ── Reusable action integration tests (pass / fail) ───────────────
   test-a11y-action-pass:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: "3.11"
+          cache: "pip"
 
-      - name: Install a11y-ci
-        run: pip install ./src/a11y-ci
+      - name: Install a11y-ci (hash-pinned deps)
+        run: |
+          python -m pip install --require-hashes -r requirements/ci.txt
+          bash scripts/install_local_py.sh ./src/a11y-ci
 
       - name: Create Passing Scorecard
         run: |
@@ -299,14 +368,23 @@ jobs:
 
   test-a11y-action-fail:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: "3.11"
+          cache: "pip"
 
-      - name: Install a11y-ci
-        run: pip install ./src/a11y-ci
+      - name: Install a11y-ci (hash-pinned deps)
+        run: |
+          python -m pip install --require-hashes -r requirements/ci.txt
+          bash scripts/install_local_py.sh ./src/a11y-ci
 
       - name: Create Failing Scorecard
         run: |
@@ -336,51 +414,53 @@ jobs:
   # ── Verify documentation handbooks ─────────────────────────────────
   verify-docs:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: "3.11"
 
       - name: Verify Handbooks
         run: python scripts/verify_handbooks.py
 
-  # ── Update baseline (manual only) ─────────────────────────────────
+  # ── Update baseline (manual only; uploads artifact for PR review) ──
   update-baseline:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
-      contents: write
+      contents: read
     steps:
       - name: Checkout Code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: "3.11"
+          cache: "pip"
 
-      - name: Install Tools (Local)
+      - name: Install Tools (Local, hash-pinned deps)
         run: |
-          pip install ./src/a11y-lint
-          pip install ./src/a11y-ci
+          python -m pip install --require-hashes -r requirements/ci.txt
+          bash scripts/install_local_py.sh ./src/a11y-lint ./src/a11y-ci
 
       - name: Generate Scorecard (Scan)
         run: |
           a11y-lint scan docs --format json > docs/baselines/a11y.scorecard.json
 
-      - name: Commit Baseline
-        run: |
-          git config --global user.name 'a11y-ci-bot'
-          git config --global user.email 'a11y-ci-bot@users.noreply.github.com'
-
-          if git diff --quiet docs/baselines/a11y.scorecard.json; then
-            echo "No changes in baseline."
-          else
-            git add docs/baselines/a11y.scorecard.json
-            git commit -m "chore(baseline): update a11y baseline"
-            git push
-            echo "Baseline updated."
-          fi
+      - name: Upload Updated Baseline Artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: updated-a11y-baseline
+          path: docs/baselines/a11y.scorecard.json
+          retention-days: 7

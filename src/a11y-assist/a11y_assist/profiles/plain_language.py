@@ -17,6 +17,7 @@ import re
 from typing import List
 
 from ..render import AssistResult
+from .text_utils import remove_parentheticals
 
 # Parenthetical pattern
 PARENTHETICAL = re.compile(r"\s*[\(\[][^\)\]]*[\)\]]\s*")
@@ -33,7 +34,7 @@ SUBORDINATE = re.compile(
 
 def _remove_parentheticals(text: str) -> str:
     """Remove parenthetical content."""
-    return PARENTHETICAL.sub(" ", text).strip()
+    return remove_parentheticals(text)
 
 
 def _simplify_sentence(text: str) -> str:
@@ -106,8 +107,8 @@ def apply_plain_language(result: AssistResult) -> AssistResult:
         if simplified and len(simplified) > 2:
             notes.append(simplified)
 
-    # Commands: preserve only safe commands, max 1 for simplicity
-    commands = result.next_safe_commands[:1]
+    # Commands: omit on Low confidence; preserve only safe commands, max 1 for simplicity
+    commands = [] if result.confidence == "Low" else result.next_safe_commands[:1]
 
     return AssistResult(
         anchored_id=result.anchored_id,

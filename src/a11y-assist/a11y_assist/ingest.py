@@ -65,6 +65,9 @@ def load_findings(findings_path: Path) -> Dict[str, Any]:
         raise IngestError(f"Invalid JSON in findings file: {e}")
 
     # Basic validation
+    if not isinstance(data, dict):
+        raise IngestError("Findings file root must be a JSON object")
+
     required = ["engine", "version", "summary", "findings"]
     missing = [k for k in required if k not in data]
     if missing:
@@ -72,6 +75,10 @@ def load_findings(findings_path: Path) -> Dict[str, Any]:
 
     if not isinstance(data["findings"], list):
         raise IngestError("'findings' must be an array")
+    if not isinstance(data["summary"], dict):
+        raise IngestError("'summary' must be an object")
+    if "target" in data and data["target"] is not None and not isinstance(data["target"], dict):
+        raise IngestError("'target' must be an object")
 
     return data
 
@@ -180,8 +187,10 @@ def group_by_rule(findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     counts: Dict[str, Dict[str, Any]] = {}
 
     for finding in findings:
-        rule_id = finding.get("rule_id", "unknown")
-        severity = finding.get("severity", "info")
+        if not isinstance(finding, dict):
+            continue
+        rule_id = str(finding.get("rule_id") or "unknown")
+        severity = str(finding.get("severity") or "info")
 
         if rule_id not in counts:
             counts[rule_id] = {"rule_id": rule_id, "severity": severity, "count": 0}
@@ -196,8 +205,11 @@ def group_by_file(findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     file_counts: Dict[str, Dict[str, int]] = {}
 
     for finding in findings:
-        file_path = finding.get("location", {}).get("file", "unknown")
-        severity = finding.get("severity", "info")
+        if not isinstance(finding, dict):
+            continue
+        loc = finding.get("location")
+        file_path = str(loc.get("file") or "unknown") if isinstance(loc, dict) else "unknown"
+        severity = str(finding.get("severity") or "info")
 
         if file_path not in file_counts:
             file_counts[file_path] = {"errors": 0, "warnings": 0, "info": 0}
@@ -225,7 +237,9 @@ def build_advisories(findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     by_rule: Dict[str, List[Dict[str, Any]]] = {}
 
     for finding in findings:
-        rule_id = finding.get("rule_id", "unknown")
+        if not isinstance(finding, dict):
+            continue
+        rule_id = str(finding.get("rule_id") or "unknown")
         if rule_id not in by_rule:
             by_rule[rule_id] = []
         by_rule[rule_id].append(finding)
@@ -289,7 +303,7 @@ def ingest(
     filtered_findings = [
         f
         for f in data["findings"]
-        if severity_order.get(f.get("severity", "info"), 0) >= min_level
+        if isinstance(f, dict) and severity_order.get(f.get("severity", "info"), 0) >= min_level
     ]
 
     # Verify provenance if requested
@@ -309,8 +323,8 @@ def ingest(
         source_engine=data.get("engine", "unknown"),
         source_version=data.get("version", "unknown"),
         ingested_at=datetime.now(timezone.utc).isoformat(),
-        target=data.get("target", {}),
-        summary=data.get("summary", {}),
+        target=data.get("target") or {},
+        summary=data.get("summary") or {},
         by_rule=group_by_rule(filtered_findings),
         top_files=group_by_file(filtered_findings),
         findings=filtered_findings,
@@ -364,11 +378,12 @@ def write_advisories(result: IngestResult, out_path: Path) -> None:
 def render_text_summary(result: IngestResult) -> str:
     """Render a human-readable summary."""
     lines = []
+    target = result.target if isinstance(result.target, dict) else {}
     lines.append(f"Source: {result.source_engine} v{result.source_version}")
-    lines.append(f"Target: {result.target.get('path', 'unknown')}")
+    lines.append(f"Target: {target.get('path', 'unknown')}")
     lines.append("")
 
-    s = result.summary
+    s = result.summary if isinstance(result.summary, dict) else {}
     lines.append(
         f"Files scanned: {s.get('files_scanned', 0)}  "
         f"Errors: {s.get('errors', 0)}  "
