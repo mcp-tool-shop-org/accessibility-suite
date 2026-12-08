@@ -52,7 +52,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "a11y-assist",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -71,7 +71,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "a11y-ci",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -106,7 +106,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "a11y-lint",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -186,7 +186,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "fuzz",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -282,7 +282,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -306,13 +306,33 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 10,
-        "lines": 79,
+        "commits": 1,
+        "lines": 49,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 11,
+        "lines": 279,
         "path": ".github/workflows/ci.yml"
       },
       {
         "commits": 1,
-        "lines": 10,
+        "lines": 48,
+        "path": ".github/workflows/codeql.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 77,
+        "path": ".github/workflows/fuzz.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": ".github/workflows/pages.yml"
+      },
+      {
+        "commits": 2,
+        "lines": 31,
         "path": ".github/workflows/publish.yml"
       },
       {
@@ -329,6 +349,11 @@
         "commits": 1,
         "lines": 25,
         "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 55,
+        "path": "CONTRIBUTING.md"
       },
       {
         "commits": 1,
@@ -356,8 +381,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 2,
-        "lines": 43,
+        "commits": 3,
+        "lines": 44,
         "path": "README.md"
       },
       {
@@ -371,34 +396,154 @@
         "path": "README.zh.md"
       },
       {
-        "commits": 9,
-        "lines": 278,
+        "commits": 1,
+        "lines": 17,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 10,
+        "lines": 348,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 62,
+        "commits": 2,
+        "lines": 74,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 9,
-        "lines": 1052,
+        "commits": 10,
+        "lines": 1372,
         "path": "atlas/page.json"
       },
       {
-        "commits": 9,
-        "lines": 939,
+        "commits": 10,
+        "lines": 1121,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 9,
-        "lines": 10691,
+        "commits": 10,
+        "lines": 12531,
         "path": "atlas/structure.json"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/a11y_assist/mode0_raw_id.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/a11y_assist/mode0_raw_low_dryrun.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/a11y_assist/mode1_unbalanced_parens.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/a11y_assist/mode2_cli_error_and_ingest.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/a11y_ci/mode0_findings.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/a11y_ci/mode0_non_str_ids.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/a11y_ci/mode1_null_payload.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/a11y_ci/mode2_severity.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/a11y_lint/mode0_clean.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/a11y_lint/mode0_issues.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/a11y_lint/mode1_null_loc.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/a11y_lint/mode1_valid_msg.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "fuzz/corpus/a11y_lint/mode2_rules.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 138,
+        "path": "fuzz/fuzz_a11y_assist.py"
+      },
+      {
+        "commits": 1,
+        "lines": 136,
+        "path": "fuzz/fuzz_a11y_ci.py"
+      },
+      {
+        "commits": 1,
+        "lines": 113,
+        "path": "fuzz/fuzz_a11y_lint.py"
+      },
+      {
+        "commits": 1,
+        "lines": 89,
+        "path": "fuzz/fuzz_common.py"
       },
       {
         "commits": 3,
         "lines": 7,
         "path": "package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "requirements/ci.in"
+      },
+      {
+        "commits": 1,
+        "lines": 652,
+        "path": "requirements/ci.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "requirements/fuzz.in"
+      },
+      {
+        "commits": 1,
+        "lines": 195,
+        "path": "requirements/fuzz.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "scripts/install_local_py.sh"
+      },
+      {
+        "commits": 1,
+        "lines": 25,
+        "path": "scripts/verify.sh"
       },
       {
         "commits": 1,
@@ -414,6 +559,61 @@
         "commits": 3,
         "lines": 11,
         "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "src/a11y-assist/a11y_assist/cli.py"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "src/a11y-assist/a11y_assist/ingest.py"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "src/a11y-assist/a11y_assist/profiles/cognitive_load.py"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "src/a11y-assist/a11y_assist/profiles/dyslexia.py"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "src/a11y-assist/a11y_assist/profiles/plain_language.py"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "src/a11y-assist/a11y_assist/profiles/screen_reader.py"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "src/a11y-ci/a11y_ci/allowlist.py"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "src/a11y-ci/a11y_ci/pr_comment.py"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "src/a11y-ci/a11y_ci/scorecard.py"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "src/a11y-lint/a11y_lint/errors.py"
       },
       {
         "commits": 1,
@@ -439,6 +639,11 @@
         "commits": 1,
         "lines": 140,
         "path": "src/a11y-mcp-tools/test/server.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 138,
+        "path": "tests/test_fuzz_corpus.py"
       }
     ]
   },
@@ -446,9 +651,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T20:37:18.838Z",
+  "generatedAt": "2026-12-08T20:43:06.866Z",
   "generatedFrom": {
-    "commit": "1520aa04308a5d5991b5f5ea8e464f7086d4edbe"
+    "commit": "d2e0ca54191898b76c2ed2d0b579ef53f49c8317"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -462,71 +667,71 @@
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 7,
-      "shared": 7,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     }
   ],
@@ -540,16 +745,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:44:55-05:00",
+    "headDate": "2026-12-08T15:37:30-05:00",
     "inScopeFiles": 366,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 19,
+    "qualifyingCommits": 20,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:44:55.000Z",
+    "since": "2026-06-11T20:37:30.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -76,8 +76,9 @@ def check_a11y_lint(data: bytes) -> None:
         if isinstance(obj, dict):
             try:
                 A11yMessage.from_dict(obj)
-            except (KeyError, TypeError, ValueError):
-                pass
+            except (KeyError, TypeError, ValueError) as exc:
+                # Documented rejection errors on malformed dicts are expected; unexpected exceptions still fail.
+                _ = exc
         return
 
     # Mode 2: Rule enable/disable + single-line scanning + render

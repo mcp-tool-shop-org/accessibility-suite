@@ -5807,7 +5807,7 @@
               "line": 99
             }
           ],
-          "hash": "8f002a4dde889373af2b139ebf1ce62275fd1ec508584a7e6cdf31b38f9f44c9",
+          "hash": "a9a3e55b9a0c40bf2c6b2013c8677631b760431fb428e366db8e4479efadd89d",
           "importsFiles": [
             "fuzz/fuzz_common.py",
             "src/a11y-assist/a11y_assist/cli.py",
@@ -5870,7 +5870,7 @@
               "line": 79
             }
           ],
-          "hash": "aed9ab80e33888457aeb4f14a5f2027f28bb7a6af9d9f353464d5be50f55a49e",
+          "hash": "a114fd8b94af5afef6611b2fe052c37283c253bbf9ca3857a829fff6f1a09d29",
           "importOrder": [
             "fuzz/fuzz_common.py",
             "src/a11y-lint/a11y_lint/errors.py",
@@ -8314,7 +8314,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1520aa04308a5d5991b5f5ea8e464f7086d4edbe",
+    "commit": "d2e0ca54191898b76c2ed2d0b579ef53f49c8317",
     "tracked": 361
   },
   "landings": [

@@ -73,144 +73,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 30,
+      "added": 0,
       "assigned": 0,
-      "changed": 20,
+      "changed": 2,
       "moved": 0,
-      "parts": 10,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "fuzz now imports a11y-assist.",
-        "subjects": [
-          "fuzz",
-          "a11y-assist"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "fuzz now imports a11y-ci.",
-        "subjects": [
-          "fuzz",
-          "a11y-ci"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "fuzz now imports a11y-lint.",
-        "subjects": [
-          "fuzz",
-          "a11y-lint"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "And 3 more new imports between parts.",
-        "subjects": []
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `fuzz/**`, `requirements/**`, `scripts/**` and `tests/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs scripts/install_local_py.sh, src/a11y-mcp-tools/test/server.test.js and tests/test_fuzz_corpus.py.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "scripts/install_local_py.sh",
-          "src/a11y-mcp-tools/test/server.test.js",
-          "tests/test_fuzz_corpus.py"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks fuzz/, src/a11y-assist/a11y_assist/profiles/text_utils.py and tests/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "fuzz/",
-          "src/a11y-assist/a11y_assist/profiles/text_utils.py",
-          "tests/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 4 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "fuzz/corpus/ is now read by fuzz/fuzz_common.py.",
-        "subjects": [
-          "fuzz/corpus/",
-          "fuzz/fuzz_common.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "requirements/ci.txt is now read by .github/workflows/ci.yml.",
-        "subjects": [
-          "requirements/ci.txt",
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "requirements/fuzz.txt is now read by .github/workflows/fuzz.yml.",
-        "subjects": [
-          "requirements/fuzz.txt",
-          ".github/workflows/fuzz.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 5 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "requirements is a new part, drawn from `requirements/**`.",
-        "subjects": [
-          "requirements"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "tests is a new part, drawn from `tests/**`.",
-        "subjects": [
-          "tests"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "30 files added and 20 changed content, across 10 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "25d074470f125829b545a3e30d3c19ace303abc3",
-      "generatedAt": "2026-12-05T18:15:16.362Z"
+      "commit": "1520aa04308a5d5991b5f5ea8e464f7086d4edbe",
+      "generatedAt": "2026-12-08T20:37:18.838Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "1520aa04308a5d5991b5f5ea8e464f7086d4edbe",
+  "commit": "d2e0ca54191898b76c2ed2d0b579ef53f49c8317",
   "defaultBranch": "main",
   "derived": "18 parts, mostly Python (80 files), JavaScript (33), HTML (7), shell (3), CSS (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 13 doors; the busiest is CI, which reaches 8 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.",
   "doors": [
@@ -668,7 +557,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T20:37:18.838Z",
+  "generatedAt": "2026-12-08T20:43:06.866Z",
   "limits": [
     "4 imports could not be resolved: `tests/test_fuzz_corpus.py` imports `fuzz_a11y_assist`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_ci`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_lint`, which is no module on its import path and no declared dependency; and 1 more.",
     "4 reads use paths built at run time and are not named here.",

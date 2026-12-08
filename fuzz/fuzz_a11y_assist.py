@@ -96,8 +96,9 @@ def check_a11y_assist(data: bytes) -> None:
 
     try:
         _ = canonicalize(obj)
-    except ValueError:
-        pass
+    except ValueError as exc:
+        # Non-finite numbers and non-JSON types are rejected via ValueError by design.
+        _ = exc
 
     if isinstance(obj, dict):
         res = assist_from_cli_error(obj)
