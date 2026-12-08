@@ -1,12 +1,9 @@
 
-import json
 import os
-from unittest.mock import patch, mock_open
-import pytest
+from unittest.mock import patch
 from a11y_ci.mcp_payload import build_mcp_payload, sha256_file
 from a11y_ci.gate import GateResult
 from a11y_ci.scorecard import Scorecard
-from a11y_ci.help import HelpInfo
 
 def test_sha256_file(tmp_path):
     f = tmp_path / "test.txt"

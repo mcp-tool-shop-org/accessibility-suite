@@ -126,13 +126,9 @@ def test_apply_plain_language_simplifies_safest_step(base_result: AssistResult):
 def test_apply_plain_language_simplifies_plan_steps(base_result: AssistResult):
     """Plain-language should simplify plan steps."""
     result = apply_plain_language(base_result)
+    assert len(result.plan) <= 4
     for step in result.plan:
-        # Each step should be one clause (no conjunctions in middle)
-        # Note: "and" at end is ok due to simplification
-        words = step.lower().split()
-        if " and " in step.lower():
-            # "and" should only appear if it's a remaining fragment
-            pass
+        assert "(" not in step and ")" not in step
 
 
 def test_apply_plain_language_max_4_steps(base_result: AssistResult):

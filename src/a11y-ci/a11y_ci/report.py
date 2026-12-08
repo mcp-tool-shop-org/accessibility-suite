@@ -1,7 +1,6 @@
 """Reporting logic for gate results."""
 
 import json
-from dataclasses import asdict
 from typing import Any, Dict, List
 
 from .gate import GateResult

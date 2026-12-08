@@ -9,10 +9,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-import jsonschema
-from jsonschema import Draft202012Validator, ValidationError
+from jsonschema import Draft202012Validator
 
-from .errors import A11yMessage, Level
+from .errors import A11yMessage
 
 # Path to the schema file
 SCHEMA_PATH = Path(__file__).parent / "schemas" / "cli.error.schema.v0.1.json"

@@ -5,7 +5,7 @@ Renders MCP payloads into GitHub or ADO Markdown.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 def render_pr_comment(payload: Dict[str, Any], *, platform: str = "github", top: int = 10) -> str:
     """Render an MCP payload as a Markdown PR comment."""
@@ -125,7 +125,6 @@ def render_pr_comment(payload: Dict[str, Any], *, platform: str = "github", top:
 
     # 5. Footer
     tool_ver = payload.get("tool_version") or "unknown"
-    repo = payload.get("repo")
     sha = payload.get("commit_sha")
     run_id_raw = payload.get("run_id") or ""
     run_id = str(run_id_raw).split("-")[-1] if run_id_raw else ""  # Short run ID

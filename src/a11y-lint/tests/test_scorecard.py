@@ -1,6 +1,5 @@
 """Tests for scorecard module."""
 
-import pytest
 
 from a11y_lint.scorecard import (
     RuleScore,
@@ -8,7 +7,7 @@ from a11y_lint.scorecard import (
     ScorecardBuilder,
     create_scorecard,
 )
-from a11y_lint.errors import A11yMessage, Level
+from a11y_lint.errors import A11yMessage
 
 
 class TestRuleScore:

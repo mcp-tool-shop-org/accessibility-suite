@@ -1,6 +1,4 @@
 
-import json
-import pytest
 from click.testing import CliRunner
 from a11y_ci.cli import main
 from a11y_ci.pr_comment import render_pr_comment

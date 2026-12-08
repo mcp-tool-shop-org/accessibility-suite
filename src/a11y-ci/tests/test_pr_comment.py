@@ -1,5 +1,4 @@
 
-import json
 import pytest
 from a11y_ci.pr_comment import render_pr_comment
 

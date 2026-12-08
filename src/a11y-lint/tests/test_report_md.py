@@ -1,6 +1,5 @@
 """Tests for report_md module."""
 
-import pytest
 from io import StringIO
 
 from a11y_lint.report_md import (
@@ -10,7 +9,7 @@ from a11y_lint.report_md import (
     MarkdownReporter,
     generate_badge_md,
 )
-from a11y_lint.errors import A11yMessage, Level, Location
+from a11y_lint.errors import A11yMessage, Location
 from a11y_lint.scorecard import Scorecard
 
 

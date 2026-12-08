@@ -11,7 +11,6 @@ These tests enforce the invariants:
 8. No parentheticals as meaning carriers
 """
 
-import pytest
 
 from a11y_assist.profiles.screen_reader import (
     MAX_NOTE_LENGTH,
@@ -27,7 +26,6 @@ from a11y_assist.profiles.screen_reader import (
     _strip_boilerplate,
     apply_screen_reader,
     generate_summary,
-    normalize_safest_step,
     normalize_step,
     reduce_notes,
     reduce_plan,

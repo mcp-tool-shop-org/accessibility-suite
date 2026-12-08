@@ -131,8 +131,8 @@ jobs:
       - name: Run fuzz corpus & regression tests
         run: pytest tests/test_fuzz_corpus.py -W error -v
 
-      - name: Lint new & modified Python harnesses/tests
-        run: ruff check --isolated --select E4,E7,E9,F fuzz/ tests/ src/a11y-assist/a11y_assist/profiles/text_utils.py
+      - name: Lint Python codebase
+        run: ruff check --isolated --select E4,E7,E9,F fuzz/ tests/ src/a11y-lint src/a11y-ci src/a11y-assist
 
       - name: Audit Python dependencies (bounded)
         run: timeout 120 pip-audit -r requirements/ci.txt --no-deps --disable-pip --vulnerability-service osv --timeout 30

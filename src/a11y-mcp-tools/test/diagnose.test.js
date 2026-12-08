@@ -3,7 +3,7 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert");
 
-const { diagnose, RULES } = require("../src/tools/diagnose.js");
+const { diagnose } = require("../src/tools/diagnose.js");
 
 // Create a test bundle with DOM snapshot
 function createTestBundle(nodes) {
