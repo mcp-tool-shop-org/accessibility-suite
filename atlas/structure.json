@@ -44,16 +44,32 @@
           "path": ".github/actions/a11y-ci/action.yml"
         },
         {
-          "hash": "64b401201da1ae3edd0bb7aa0577d4d5c01b63977d07fd65578b00ee2ce7c737",
+          "hash": "9421f2be466b4c7f0464d34ff46efd8213b8d40336a4b5f7c4245b11d436149d",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "e7792a10199788b05f3dd6dc7bc385cb6d7c9426be14fe5c3d5ee94bc9989e3d",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "4b9ad7cfebbd2189bfbad236c0619be2dd317b3cfe0288b68790376130642aee",
+          "path": ".github/workflows/codeql.yml"
+        },
+        {
+          "hash": "4816f01e645a72de7b38a074badd3e19e82a114b3c7820edc3af3e8f8ef0649b",
+          "path": ".github/workflows/fuzz.yml"
+        },
+        {
+          "hash": "33cc36eccd6b6c58d6ed5666012913180d16d2232e9ac8a7fcf91f741174e03b",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "f7602f7273785c91062caffb7906984f216759eb4d835834dce3340cb47aa74f",
+          "hash": "fb1021ac155c00a4d92847d6f181d83071d58a0c42a6e1e1278f7678ae2b76ff",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "132c80c1f812ad0a4dd9beb9d9bddb483322fd911732f77c9ef94e018cdc460b",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -148,100 +164,100 @@
             {
               "in": "_handle_guard_violation",
               "kind": "raise",
-              "line": 184
+              "line": 189
             },
             {
               "in": "explain_cmd",
               "kind": "except",
-              "line": 238
+              "line": 243
             },
             {
               "in": "explain_cmd",
               "kind": "except",
-              "line": 241
+              "line": 246
             },
             {
               "in": "explain_cmd",
               "kind": "except",
-              "line": 264
+              "line": 269
             },
             {
               "in": "explain_cmd",
               "kind": "raise",
-              "line": 266
+              "line": 271
             },
             {
               "in": "triage_cmd",
               "kind": "raise",
-              "line": 298
+              "line": 303
             },
             {
               "in": "triage_cmd",
               "kind": "except",
-              "line": 356
+              "line": 361
             },
             {
               "in": "last_cmd",
               "kind": "except",
-              "line": 398
+              "line": 403
             },
             {
               "in": "last_cmd",
               "kind": "raise",
-              "line": 400
+              "line": 405
             },
             {
               "in": "last_cmd",
               "kind": "except",
-              "line": 444
+              "line": 449
             },
             {
               "in": "assist_run",
               "kind": "raise",
-              "line": 455
+              "line": 460
             },
             {
               "in": "assist_run",
               "kind": "raise",
-              "line": 472
+              "line": 477
             },
             {
               "in": "ingest_cmd",
               "kind": "except",
-              "line": 553
+              "line": 558
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 555
+              "line": 560
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 563
+              "line": 568
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 589
+              "line": 594
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 595
+              "line": 600
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 597
+              "line": 602
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 599
+              "line": 604
             }
           ],
-          "hash": "16ecd61dbdc7cb9de4ace2d6f749620ef17de6747ec7af4e29147eb0f322f412",
+          "hash": "b09e37705c235efc4faa1241ff2a118e941492c98dd95632832c18458c1a25a1",
           "importOrder": [
             "src/a11y-assist/a11y_assist/__init__.py",
             "src/a11y-assist/a11y_assist/from_cli_error.py",
@@ -384,14 +400,14 @@
                   }
                 },
                 {
-                  "line": 120,
+                  "line": 125,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
                   }
                 },
                 {
-                  "line": 120,
+                  "line": 125,
                   "name": "METHOD_PROFILE_LOWVISION",
                   "passed": true,
                   "target": {
@@ -519,7 +535,7 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 120,
+                  "line": 125,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
@@ -527,7 +543,7 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 120,
+                  "line": 125,
                   "name": "METHOD_PROFILE_LOWVISION",
                   "passed": true,
                   "target": {
@@ -536,28 +552,28 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 150,
+                  "line": 155,
                   "name": "get_guard_context",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/guard.py"
                   }
                 },
                 {
-                  "line": 158,
+                  "line": 163,
                   "name": "validate_profile_transform",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/guard.py"
                   }
                 },
                 {
-                  "line": 161,
+                  "line": 166,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
                   }
                 },
                 {
-                  "line": 161,
+                  "line": 166,
                   "name": "METHOD_GUARD_VALIDATE",
                   "passed": true,
                   "target": {
@@ -573,14 +589,14 @@
             {
               "calls": [
                 {
-                  "line": 223,
+                  "line": 228,
                   "name": "load_cli_error",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/from_cli_error.py"
                   }
                 },
                 {
-                  "line": 224,
+                  "line": 229,
                   "name": "assist_from_cli_error",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/from_cli_error.py"
@@ -699,7 +715,7 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 120,
+                  "line": 125,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
@@ -707,7 +723,7 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 120,
+                  "line": 125,
                   "name": "METHOD_PROFILE_LOWVISION",
                   "passed": true,
                   "target": {
@@ -716,7 +732,7 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 150,
+                  "line": 155,
                   "name": "get_guard_context",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/guard.py"
@@ -724,7 +740,7 @@
                   "via": "render_with_profile_guarded"
                 },
                 {
-                  "line": 158,
+                  "line": 163,
                   "name": "validate_profile_transform",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/guard.py"
@@ -732,7 +748,7 @@
                   "via": "render_with_profile_guarded"
                 },
                 {
-                  "line": 161,
+                  "line": 166,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
@@ -740,7 +756,7 @@
                   "via": "render_with_profile_guarded"
                 },
                 {
-                  "line": 161,
+                  "line": 166,
                   "name": "METHOD_GUARD_VALIDATE",
                   "passed": true,
                   "target": {
@@ -749,14 +765,14 @@
                   "via": "render_with_profile_guarded"
                 },
                 {
-                  "line": 236,
+                  "line": 241,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
                   }
                 },
                 {
-                  "line": 236,
+                  "line": 241,
                   "name": "METHOD_GUARD_VALIDATE",
                   "passed": true,
                   "target": {
@@ -772,7 +788,7 @@
                   "via": "output_result"
                 },
                 {
-                  "line": 243,
+                  "line": 248,
                   "name": "AssistResult",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/render.py"
@@ -788,21 +804,21 @@
             {
               "calls": [
                 {
-                  "line": 301,
+                  "line": 306,
                   "name": "parse_raw",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/parse_raw.py"
                   }
                 },
                 {
-                  "line": 326,
+                  "line": 331,
                   "name": "Evidence",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/render.py"
                   }
                 },
                 {
-                  "line": 340,
+                  "line": 345,
                   "name": "AssistResult",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/render.py"
@@ -921,7 +937,7 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 120,
+                  "line": 125,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
@@ -929,7 +945,7 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 120,
+                  "line": 125,
                   "name": "METHOD_PROFILE_LOWVISION",
                   "passed": true,
                   "target": {
@@ -938,7 +954,7 @@
                   "via": "apply_profile"
                 },
                 {
-                  "line": 150,
+                  "line": 155,
                   "name": "get_guard_context",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/guard.py"
@@ -946,7 +962,7 @@
                   "via": "render_with_profile_guarded"
                 },
                 {
-                  "line": 158,
+                  "line": 163,
                   "name": "validate_profile_transform",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/guard.py"
@@ -954,7 +970,7 @@
                   "via": "render_with_profile_guarded"
                 },
                 {
-                  "line": 161,
+                  "line": 166,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
@@ -962,7 +978,7 @@
                   "via": "render_with_profile_guarded"
                 },
                 {
-                  "line": 161,
+                  "line": 166,
                   "name": "METHOD_GUARD_VALIDATE",
                   "passed": true,
                   "target": {
@@ -971,14 +987,14 @@
                   "via": "render_with_profile_guarded"
                 },
                 {
-                  "line": 354,
+                  "line": 359,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
                   }
                 },
                 {
-                  "line": 354,
+                  "line": 359,
                   "name": "METHOD_GUARD_VALIDATE",
                   "passed": true,
                   "target": {
@@ -1002,7 +1018,7 @@
             {
               "calls": [
                 {
-                  "line": 381,
+                  "line": 386,
                   "name": "read_last_log",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/storage.py"
@@ -1010,7 +1026,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 383,
+                  "line": 388,
                   "name": "AssistResult",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/render.py"
@@ -1130,7 +1146,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 120,
+                  "line": 125,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
@@ -1139,7 +1155,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 120,
+                  "line": 125,
                   "name": "METHOD_PROFILE_LOWVISION",
                   "passed": true,
                   "target": {
@@ -1149,7 +1165,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 150,
+                  "line": 155,
                   "name": "get_guard_context",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/guard.py"
@@ -1158,7 +1174,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 158,
+                  "line": 163,
                   "name": "validate_profile_transform",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/guard.py"
@@ -1167,7 +1183,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 161,
+                  "line": 166,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
@@ -1176,7 +1192,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 161,
+                  "line": 166,
                   "name": "METHOD_GUARD_VALIDATE",
                   "passed": true,
                   "target": {
@@ -1186,7 +1202,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 396,
+                  "line": 401,
                   "name": "with_method",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/methods.py"
@@ -1194,7 +1210,7 @@
                 },
                 {
                   "branch": "not text.strip()",
-                  "line": 396,
+                  "line": 401,
                   "name": "METHOD_GUARD_VALIDATE",
                   "passed": true,
                   "target": {
@@ -1211,7 +1227,7 @@
                   "via": "output_result"
                 },
                 {
-                  "line": 402,
+                  "line": 407,
                   "name": "parse_raw",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/parse_raw.py"
@@ -1227,7 +1243,7 @@
             {
               "calls": [
                 {
-                  "line": 467,
+                  "line": 472,
                   "name": "write_last_log",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/storage.py"
@@ -1242,28 +1258,28 @@
             {
               "calls": [
                 {
-                  "line": 548,
+                  "line": 553,
                   "name": "ingest",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/ingest.py"
                   }
                 },
                 {
-                  "line": 566,
+                  "line": 571,
                   "name": "write_ingest_summary",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/ingest.py"
                   }
                 },
                 {
-                  "line": 567,
+                  "line": 572,
                   "name": "write_advisories",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/ingest.py"
                   }
                 },
                 {
-                  "line": 584,
+                  "line": 589,
                   "name": "render_text_summary",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/ingest.py"
@@ -1388,7 +1404,7 @@
             {
               "in": "load_findings",
               "kind": "raise",
-              "line": 71
+              "line": 69
             },
             {
               "in": "load_findings",
@@ -1396,22 +1412,37 @@
               "line": 74
             },
             {
+              "in": "load_findings",
+              "kind": "raise",
+              "line": 77
+            },
+            {
+              "in": "load_findings",
+              "kind": "raise",
+              "line": 79
+            },
+            {
+              "in": "load_findings",
+              "kind": "raise",
+              "line": 81
+            },
+            {
               "in": "verify_provenance",
               "kind": "except",
-              "line": 144
+              "line": 151
             },
             {
               "in": "canonicalize",
               "kind": "raise",
-              "line": 164
+              "line": 171
             },
             {
               "in": "canonicalize",
               "kind": "raise",
-              "line": 175
+              "line": 182
             }
           ],
-          "hash": "389da114289dbcb6f11818f7ea9edb18947ba7705f3bab3fe9a65fc5104196ae",
+          "hash": "219746d60e817ca06470a0df5febfb63254590eddd37da272328a9d8f6e4b0c9",
           "importsFiles": [
             "src/a11y-assist/a11y_assist/__init__.py"
           ],
@@ -1545,8 +1576,9 @@
             "reduce_plan",
             "select_safe_command"
           ],
-          "hash": "9b0018b05122af581b1ad1cdd2b5932787d218000750d15bc3478102ed612676",
+          "hash": "642ae9672048c8b3b5424b39c04bfa5929f95071efa061c606990044c3fd9d55",
           "importsFiles": [
+            "src/a11y-assist/a11y_assist/profiles/text_utils.py",
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/a11y_assist/profiles/cognitive_load.py",
@@ -1554,7 +1586,94 @@
             {
               "calls": [
                 {
-                  "line": 238,
+                  "line": 59,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_remove_parentheticals"
+            },
+            {
+              "calls": [
+                {
+                  "line": 59,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "normalize_step"
+            },
+            {
+              "calls": [
+                {
+                  "line": 59,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "normalize_safest_step"
+            },
+            {
+              "calls": [
+                {
+                  "line": 59,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "reduce_plan"
+            },
+            {
+              "calls": [
+                {
+                  "line": 59,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "reduce_notes"
+            },
+            {
+              "calls": [
+                {
+                  "line": 59,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                },
+                {
+                  "line": 236,
                   "name": "AssistResult",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/render.py"
@@ -1584,8 +1703,9 @@
           "exports": [
             "apply_dyslexia"
           ],
-          "hash": "e8faf7c2d1bea10c90b28a01115e7ed0e9a8d2e9adcd9a2eff8616b419d03849",
+          "hash": "9d0b6519a0d79d33e61598fb212a92328131eee60ac568099901a0931cfa20e2",
           "importsFiles": [
+            "src/a11y-assist/a11y_assist/profiles/text_utils.py",
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/a11y_assist/profiles/dyslexia.py",
@@ -1593,7 +1713,62 @@
             {
               "calls": [
                 {
-                  "line": 137,
+                  "line": 57,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_remove_parentheticals"
+            },
+            {
+              "calls": [
+                {
+                  "line": 57,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_normalize_step"
+            },
+            {
+              "calls": [
+                {
+                  "line": 57,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_normalize_safest_step"
+            },
+            {
+              "calls": [
+                {
+                  "line": 57,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                },
+                {
+                  "line": 139,
                   "name": "AssistResult",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/render.py"
@@ -1623,8 +1798,9 @@
           "exports": [
             "apply_plain_language"
           ],
-          "hash": "84cd5b32d5ae21aab9dfb275501e4c2bbc69821d5305b7bc12a6bbd654956ebd",
+          "hash": "9b00885291578db0659974a406a6cc579b5ac23869314b7df220b91832460c90",
           "importsFiles": [
+            "src/a11y-assist/a11y_assist/profiles/text_utils.py",
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/a11y_assist/profiles/plain_language.py",
@@ -1632,7 +1808,62 @@
             {
               "calls": [
                 {
-                  "line": 112,
+                  "line": 37,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_remove_parentheticals"
+            },
+            {
+              "calls": [
+                {
+                  "line": 37,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_simplify_sentence"
+            },
+            {
+              "calls": [
+                {
+                  "line": 37,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_normalize_step"
+            },
+            {
+              "calls": [
+                {
+                  "line": 37,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                },
+                {
+                  "line": 113,
                   "name": "AssistResult",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/render.py"
@@ -1668,8 +1899,9 @@
             "reduce_plan",
             "select_safe_command"
           ],
-          "hash": "f715bad7c1bc7481ccf55a3a8380939d31e2c15633eef0c017077fb45b7814a9",
+          "hash": "2cf0d5c9ce93f27ac94a754b7db347b9568bf981fefed02566b350311e8c4ec4",
           "importsFiles": [
+            "src/a11y-assist/a11y_assist/profiles/text_utils.py",
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/a11y_assist/profiles/screen_reader.py",
@@ -1677,7 +1909,94 @@
             {
               "calls": [
                 {
-                  "line": 341,
+                  "line": 80,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_remove_parentheticals"
+            },
+            {
+              "calls": [
+                {
+                  "line": 80,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "normalize_step"
+            },
+            {
+              "calls": [
+                {
+                  "line": 80,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "normalize_safest_step"
+            },
+            {
+              "calls": [
+                {
+                  "line": 80,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "reduce_plan"
+            },
+            {
+              "calls": [
+                {
+                  "line": 80,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "reduce_notes"
+            },
+            {
+              "calls": [
+                {
+                  "line": 80,
+                  "name": "remove_parentheticals",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+                  },
+                  "via": "_remove_parentheticals"
+                },
+                {
+                  "line": 333,
                   "name": "AssistResult",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/render.py"
@@ -1705,6 +2024,13 @@
             "src/a11y-assist/a11y_assist/render.py"
           ],
           "path": "src/a11y-assist/a11y_assist/profiles/screen_reader_render.py"
+        },
+        {
+          "exports": [
+            "remove_parentheticals"
+          ],
+          "hash": "fea8cc9eddfe0cba8b7e50363bb49c1b5e3c00a538137face84d3e766be0c10d",
+          "path": "src/a11y-assist/a11y_assist/profiles/text_utils.py"
         },
         {
           "exports": [
@@ -2099,7 +2425,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedSites": 0
     },
     {
@@ -2172,15 +2498,25 @@
             {
               "in": "load",
               "kind": "raise",
-              "line": 58
+              "line": 54
+            },
+            {
+              "in": "load",
+              "kind": "raise",
+              "line": 60
+            },
+            {
+              "in": "load",
+              "kind": "raise",
+              "line": 74
             },
             {
               "in": "expired_entries",
               "kind": "except",
-              "line": 116
+              "line": 120
             }
           ],
-          "hash": "3f4072addc1ae5f75ea20e38292be6618f7af46670084892f633a68a1f2594aa",
+          "hash": "5712b445205cc72d4143c2b3dfbdfcfe6c2921e490738e5edf6f8c3de08a1f01",
           "path": "src/a11y-ci/a11y_ci/allowlist.py",
           "sequences": []
         },
@@ -2566,7 +2902,7 @@
           "exports": [
             "render_pr_comment"
           ],
-          "hash": "a1ff99fb45949d79235efc7eec38e623e9fe0cfce58d21263921885dcda16695",
+          "hash": "2bc88e7cd308c908c4fdd1e280f9c2c1921639c1cc9cabf52abb527626657278",
           "path": "src/a11y-ci/a11y_ci/pr_comment.py"
         },
         {
@@ -2779,12 +3115,22 @@
           ],
           "failurePaths": [
             {
+              "in": "compute_fingerprint",
+              "kind": "except",
+              "line": 37
+            },
+            {
+              "in": "load",
+              "kind": "raise",
+              "line": 68
+            },
+            {
               "in": "load",
               "kind": "except",
-              "line": 70
+              "line": 75
             }
           ],
-          "hash": "a2c1a65033ffc58358d4ea3c5f48163c857fd5f0b4c64b24e405f4637c8ba81a",
+          "hash": "24785d046afef2be14253bd3e339f02a6969511a3771575933beb3a2f3de494f",
           "importsFiles": [
             "src/a11y-ci/a11y_ci/severity.py"
           ],
@@ -3023,7 +3369,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -3653,7 +3999,7 @@
               "line": 109
             }
           ],
-          "hash": "fe5af4cf8c0ec1385d8db99db216f574146f575203685b807b32296a1f12dd5a",
+          "hash": "24168add3fa12d6e5dcb75ab696e97b1275f55c75382ba3a1ff0a55f0c38dad7",
           "path": "src/a11y-lint/a11y_lint/errors.py"
         },
         {
@@ -4175,7 +4521,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 8,
+      "testedBy": 9,
       "unresolvedSites": 0
     },
     {
@@ -4364,24 +4710,28 @@
         {
           "entry": "main",
           "entryRule": 1,
+          "exports": [
+            "handleRequest",
+            "handleToolCall"
+          ],
           "failurePaths": [
             {
               "in": "handleRequest",
               "kind": "catch",
-              "line": 78
+              "line": 79
             },
             {
               "in": "handleToolCall",
               "kind": "catch",
-              "line": 183
+              "line": 184
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 225
+              "line": 226
             }
           ],
-          "hash": "cf755334f84b80332622eb6acd5842b8cdd61749f8744d42eeeaf9884b0a4002",
+          "hash": "b318488774056c2e8db1d01aa5d04446ec3ae467c864f4dcd51e82c089ee4f21",
           "importsFiles": [
             "src/a11y-mcp-tools/src/envelope.js",
             "src/a11y-mcp-tools/src/tools/index.js"
@@ -4398,7 +4748,7 @@
                   }
                 },
                 {
-                  "line": 97,
+                  "line": 98,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4406,7 +4756,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 98,
+                  "line": 99,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4414,7 +4764,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 107,
+                  "line": 108,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4422,7 +4772,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 113,
+                  "line": 114,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4430,7 +4780,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 117,
+                  "line": 118,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4438,7 +4788,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4446,7 +4796,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 146,
+                  "line": 147,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4454,7 +4804,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 150,
+                  "line": 151,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4462,7 +4812,7 @@
                   "via": "handleToolCall"
                 }
               ],
-              "exported": false,
+              "exported": true,
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "handleRequest"
@@ -4470,63 +4820,63 @@
             {
               "calls": [
                 {
-                  "line": 97,
+                  "line": 98,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 98,
+                  "line": 99,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 107,
+                  "line": 108,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 113,
+                  "line": 114,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 117,
+                  "line": 118,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 146,
+                  "line": 147,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 150,
+                  "line": 151,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 }
               ],
-              "exported": false,
+              "exported": true,
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "handleToolCall"
@@ -4542,7 +4892,7 @@
                   "via": "handleRequest"
                 },
                 {
-                  "line": 97,
+                  "line": 98,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4550,7 +4900,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 98,
+                  "line": 99,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4558,7 +4908,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 107,
+                  "line": 108,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4566,7 +4916,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 113,
+                  "line": 114,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4574,7 +4924,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 117,
+                  "line": 118,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4582,7 +4932,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 144,
+                  "line": 145,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4590,7 +4940,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 146,
+                  "line": 147,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4598,7 +4948,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 150,
+                  "line": 151,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4759,7 +5109,7 @@
               "line": 211
             }
           ],
-          "hash": "6cf587523a1e3004f7df3483d7f39a6d9796ba9ef58fd6caa01154cb9fa7ee9f",
+          "hash": "26575f75e703018b5b2e9e0206ea7709c2d3d67a8c1dd814fbed7017135d71b2",
           "importsFiles": [
             "src/a11y-mcp-tools/src/schemas/index.js"
           ],
@@ -4776,29 +5126,41 @@
             {
               "in": "execute",
               "kind": "catch",
-              "line": 34
+              "line": 37
             },
             {
               "in": "captureEvidence",
               "kind": "throw",
-              "line": 71
+              "line": 74
             },
             {
               "in": "captureFile",
               "kind": "throw",
-              "line": 119
+              "line": 122
             },
             {
               "in": "captureCliLog",
               "kind": "throw",
-              "line": 182
+              "line": 185
             }
           ],
-          "hash": "4daaa1fd3bc45eb8215e4de5c6ff1b0bfedaafa4bb3ed829b79a00737ad3e2e9",
+          "hash": "c3340d49c8308485bbbcf30c72f250a92a8da05dd22abf4089872bf620894672",
           "importNames": [
             {
               "form": "require",
-              "line": 15,
+              "line": 207,
+              "names": [
+                {
+                  "name": "Parser"
+                }
+              ],
+              "purl": "pkg:npm/htmlparser2",
+              "specifier": "htmlparser2",
+              "typeOnly": false
+            },
+            {
+              "form": "require",
+              "line": 274,
               "names": [
                 {
                   "name": "Parser"
@@ -4929,6 +5291,14 @@
           ],
           "path": "src/a11y-mcp-tools/test/schema.test.js",
           "testFramework": "node --test"
+        },
+        {
+          "hash": "a3b4a15f5d18458af169c3fdc95d24f4bbc4b5bc6ca659ce51a2ec9a767edd83",
+          "importsFiles": [
+            "src/a11y-mcp-tools/bin/server.js"
+          ],
+          "path": "src/a11y-mcp-tools/test/server.test.js",
+          "testFramework": "node --test"
         }
       ],
       "globs": [
@@ -4952,7 +5322,7 @@
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -5364,6 +5734,197 @@
       "externals": 0,
       "files": [
         {
+          "hash": "abbed4393564b316151d0915fed4372fae6d1b9dd2c475d3680666df8f9b43bc",
+          "path": "fuzz/corpus/a11y_assist/mode0_raw_id.seed"
+        },
+        {
+          "hash": "3ffd07328a039f31664972d19cb240594db9794be3198d21f38fedcdceaa7686",
+          "path": "fuzz/corpus/a11y_assist/mode0_raw_low_dryrun.seed"
+        },
+        {
+          "hash": "4c0bf5eedb74a0dd6d186a0a8197cf21488404cbd4c5468018f337bf0fb7f54d",
+          "path": "fuzz/corpus/a11y_assist/mode1_unbalanced_parens.seed"
+        },
+        {
+          "hash": "58e5f813a30013f789ac1bb259169bb307b372b1587a4adfb728a07f3b4a33f9",
+          "path": "fuzz/corpus/a11y_assist/mode2_cli_error_and_ingest.seed"
+        },
+        {
+          "hash": "86f1cf0b4dc988fc12b38ccb79c1f8b84196e0ec09395f74c32e8d6fb7ddbacd",
+          "path": "fuzz/corpus/a11y_ci/mode0_findings.seed"
+        },
+        {
+          "hash": "7d5339d70f5c3cf3364108203fbd3e6543a5160b0970620867871d3dface5ee2",
+          "path": "fuzz/corpus/a11y_ci/mode0_non_str_ids.seed"
+        },
+        {
+          "hash": "6381672be6dfc3032a340a08d3f638b60d5418d343dc32e4bd0ea3a0c5d5cc56",
+          "path": "fuzz/corpus/a11y_ci/mode1_null_payload.seed"
+        },
+        {
+          "hash": "18339972b52da559f92239f1ae529e126a45bfb4b8d6b668321340cef0e92dc2",
+          "path": "fuzz/corpus/a11y_ci/mode2_severity.seed"
+        },
+        {
+          "hash": "1d090b4997f2eca724ce7d4583e2b730f78f169de7b647419a66341c71a20e85",
+          "path": "fuzz/corpus/a11y_lint/mode0_clean.seed"
+        },
+        {
+          "hash": "8e0799b408f782863bc515b1a7c40cdb77c40e99b0fd5bf64ebd4fe93ac4fe4b",
+          "path": "fuzz/corpus/a11y_lint/mode0_issues.seed"
+        },
+        {
+          "hash": "59a14348ee0bf06ce5d8c45eee371631fdff61822b2ffd06d31daa9dd695688f",
+          "path": "fuzz/corpus/a11y_lint/mode1_null_loc.seed"
+        },
+        {
+          "hash": "44c54a0dc09e727960515232bc523a6fee2e23b8913ae28a1fcbc4951d52c270",
+          "path": "fuzz/corpus/a11y_lint/mode1_valid_msg.seed"
+        },
+        {
+          "hash": "35d3cdb3b9e1bda8f4badd7384eddbd651c9aa1c8adaaee563913fd3d0a1fe57",
+          "path": "fuzz/corpus/a11y_lint/mode2_rules.seed"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_a11y_assist",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 11
+            },
+            {
+              "in": "check_a11y_assist",
+              "kind": "except",
+              "line": 94
+            },
+            {
+              "in": "check_a11y_assist",
+              "kind": "except",
+              "line": 99
+            }
+          ],
+          "hash": "8f002a4dde889373af2b139ebf1ce62275fd1ec508584a7e6cdf31b38f9f44c9",
+          "importsFiles": [
+            "fuzz/fuzz_common.py",
+            "src/a11y-assist/a11y_assist/cli.py",
+            "src/a11y-assist/a11y_assist/from_cli_error.py",
+            "src/a11y-assist/a11y_assist/ingest.py",
+            "src/a11y-assist/a11y_assist/parse_raw.py",
+            "src/a11y-assist/a11y_assist/render.py"
+          ],
+          "path": "fuzz/fuzz_a11y_assist.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_a11y_ci",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 12
+            },
+            {
+              "in": "check_a11y_ci",
+              "kind": "except",
+              "line": 104
+            }
+          ],
+          "hash": "d57e736135c3434c9bd0032c634e41d0c926f605307fdc13a1c7060e1a600192",
+          "importsFiles": [
+            "fuzz/fuzz_common.py",
+            "src/a11y-ci/a11y_ci/allowlist.py",
+            "src/a11y-ci/a11y_ci/gate.py",
+            "src/a11y-ci/a11y_ci/mcp_payload.py",
+            "src/a11y-ci/a11y_ci/pr_comment.py",
+            "src/a11y-ci/a11y_ci/report.py",
+            "src/a11y-ci/a11y_ci/scorecard.py",
+            "src/a11y-ci/a11y_ci/severity.py"
+          ],
+          "path": "fuzz/fuzz_a11y_ci.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_a11y_lint",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 12
+            },
+            {
+              "in": "check_a11y_lint",
+              "kind": "except",
+              "line": 62
+            },
+            {
+              "in": "check_a11y_lint",
+              "kind": "except",
+              "line": 79
+            }
+          ],
+          "hash": "aed9ab80e33888457aeb4f14a5f2027f28bb7a6af9d9f353464d5be50f55a49e",
+          "importOrder": [
+            "fuzz/fuzz_common.py",
+            "src/a11y-lint/a11y_lint/errors.py",
+            "src/a11y-lint/a11y_lint/report_md.py",
+            "src/a11y-lint/a11y_lint/render.py",
+            "src/a11y-lint/a11y_lint/scan_cli_text.py",
+            "src/a11y-lint/a11y_lint/scorecard.py",
+            "src/a11y-lint/a11y_lint/validate.py"
+          ],
+          "importsFiles": [
+            "fuzz/fuzz_common.py",
+            "src/a11y-lint/a11y_lint/errors.py",
+            "src/a11y-lint/a11y_lint/render.py",
+            "src/a11y-lint/a11y_lint/report_md.py",
+            "src/a11y-lint/a11y_lint/scan_cli_text.py",
+            "src/a11y-lint/a11y_lint/scorecard.py",
+            "src/a11y-lint/a11y_lint/validate.py"
+          ],
+          "path": "fuzz/fuzz_a11y_lint.py"
+        },
+        {
+          "exports": [
+            "instrument",
+            "iter_corpus_seeds"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 27
+            }
+          ],
+          "hash": "60dfa688fb6b108277c549541d717d184c2a698296ff54105933ef53d6e353c5",
+          "path": "fuzz/fuzz_common.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
           "hash": "7070ec668b02165a777e7a17b317a726053b631c70fcc8f8da67885e1b35a701",
           "path": "pipelines/templates/a11y-ci.yml"
         },
@@ -5391,6 +5952,41 @@
       "externals": 0,
       "files": [
         {
+          "hash": "54f263617d81febdf484adcfcdf0092b389e9c57013f1b7a09796800608b12ee",
+          "path": "requirements/ci.in"
+        },
+        {
+          "hash": "fa9a6eeb7fbf04d39d98f750884a5a0af2fe2de38e4bf7c82f2343e5c3e6d15c",
+          "path": "requirements/ci.txt"
+        },
+        {
+          "hash": "6361c59f1b4c931c284f6f53733eca7e834fd5c4544876bdfdb3456ea8638b68",
+          "path": "requirements/fuzz.in"
+        },
+        {
+          "hash": "1810eefdac710c0b5cf9f5ab134df596dda92e4be7d40aafe7074887064e56f0",
+          "path": "requirements/fuzz.txt"
+        }
+      ],
+      "globs": [
+        "requirements/**"
+      ],
+      "importConfidence": "full",
+      "name": "requirements",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
           "hash": "e5339d315f828364ff78130f60eb2991227a160fb0c0da8362e433345a16695f",
           "path": ".gitignore"
         },
@@ -5401,6 +5997,10 @@
         {
           "hash": "3eb16368d799a8e7f25449d2497c15428b227bbcda8b5645cd7551f86dd9413a",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "1a272d490db11878f6f6fe7117ad033c7f014b06e19c00174543f7616a994dad",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "06bda5d9ed3b6ee842ccc4ad6f1814d803c5aa7901ef77c2c3e21c3f037e89f8",
@@ -5435,7 +6035,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "286534a8afd63bac652a87a87e87de696096056c9c5e542de00597b1e0511dbf",
+          "hash": "6ddef0afbd03221e7d2fd292fbef7231cc3387628e27f862adb39902ec947e51",
           "path": "README.md"
         },
         {
@@ -5451,7 +6051,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "52a5922536eaea1074b77e6c816a783cd98e362dda8b9f88604889a67f38c5f8",
+          "hash": "887c3665a82da0c6e9b35b3341c87acea5a869d9924d594a48077c91045db0af",
           "path": "SECURITY.md"
         },
         {
@@ -5463,7 +6063,7 @@
           "path": "logo.png"
         },
         {
-          "hash": "4902caae7597b800a7ce9ca8d0a6156d2941b65419908da7731a32a84ddad48f",
+          "hash": "2df9c60f8f9a0766ac23c6c5f7bf82a4b1b68492a564de8e05278b5c3523db9b",
           "path": "package.json"
         }
       ],
@@ -5487,7 +6087,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6d365c875144ffbe15313d9de11ab895a37f826175960e734783e9765f282256",
+          "hash": "cb7d06cde978845340b9a42f29dbeb36bda11b4f4d18d0738f76545a91361c68",
+          "path": "scripts/install_local_py.sh"
+        },
+        {
+          "hash": "03770d096929fa7d9481afc28acdd30e38a344dff8ce3d2f46876fc4e024b4b1",
           "path": "scripts/verify.sh"
         },
         {
@@ -5816,6 +6420,107 @@
       "externals": 0,
       "files": [
         {
+          "entry": "test_fuzz_corpus_a11y_lint",
+          "entryRule": 4,
+          "exports": [
+            "test_fuzz_corpus_a11y_assist",
+            "test_fuzz_corpus_a11y_ci",
+            "test_fuzz_corpus_a11y_lint"
+          ],
+          "hash": "c50ff66de0901cb4c23de97b9b2706b3c82444016adc8ca321ab4fdeacf6dbb1",
+          "importsFiles": [
+            "src/a11y-assist/a11y_assist/cli.py",
+            "src/a11y-assist/a11y_assist/ingest.py",
+            "src/a11y-assist/a11y_assist/render.py",
+            "src/a11y-ci/a11y_ci/pr_comment.py",
+            "src/a11y-ci/a11y_ci/scorecard.py",
+            "src/a11y-lint/a11y_lint/errors.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 46,
+                  "name": "read_bytes",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_corpus_a11y_lint"
+            },
+            {
+              "calls": [
+                {
+                  "line": 53,
+                  "name": "read_bytes",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_corpus_a11y_ci"
+            },
+            {
+              "calls": [
+                {
+                  "line": 60,
+                  "name": "read_bytes",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_corpus_a11y_assist"
+            }
+          ],
+          "testFramework": "pytest"
+        }
+      ],
+      "globs": [
+        "tests/**"
+      ],
+      "importConfidence": "full",
+      "name": "tests",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 0,
+      "unresolvedNamed": [
+        {
+          "path": "tests/test_fuzz_corpus.py",
+          "specifier": "fuzz_a11y_assist",
+          "why": "unplaced"
+        },
+        {
+          "path": "tests/test_fuzz_corpus.py",
+          "specifier": "fuzz_a11y_ci",
+          "why": "unplaced"
+        },
+        {
+          "path": "tests/test_fuzz_corpus.py",
+          "specifier": "fuzz_a11y_lint",
+          "why": "unplaced"
+        }
+      ],
+      "unresolvedSites": 4
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
           "hash": "7bc79ae4f873a92510de30373e7c3b3825a63756ef4c116c33685df6626b1089",
           "path": "tools/ado/a11y-ci.ps1"
         }
@@ -5833,7 +6538,7 @@
   ],
   "doors": [
     {
-      "checksCount": 0,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
@@ -5844,11 +6549,13 @@
           "step": "Atlas check"
         },
         {
+          "dir": "",
           "job": "python",
           "programs": [
-            "pip"
+            "bash",
+            "python"
           ],
-          "step": "Install dependencies"
+          "step": "Install dependencies (hash-pinned)"
         },
         {
           "job": "python",
@@ -5860,6 +6567,39 @@
           "step": "Run tests"
         },
         {
+          "dir": "",
+          "job": "fuzz-corpus",
+          "programs": [
+            "bash",
+            "python"
+          ],
+          "step": "Install dependencies (hash-pinned)"
+        },
+        {
+          "dir": "",
+          "job": "fuzz-corpus",
+          "programs": [
+            "pytest"
+          ],
+          "step": "Run fuzz corpus & regression tests"
+        },
+        {
+          "dir": "",
+          "job": "fuzz-corpus",
+          "programs": [
+            "ruff"
+          ],
+          "step": "Lint new & modified Python harnesses/tests"
+        },
+        {
+          "dir": "",
+          "job": "fuzz-corpus",
+          "programs": [
+            "timeout"
+          ],
+          "step": "Audit Python dependencies (bounded)"
+        },
+        {
           "job": "nodejs",
           "programs": [
             "npm"
@@ -5874,12 +6614,20 @@
           "step": "Run tests"
         },
         {
-          "dir": "src/a11y-ci",
+          "job": "nodejs",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit dependencies"
+        },
+        {
+          "dir": "",
           "job": "gate-verification",
           "programs": [
-            "pip"
+            "bash",
+            "python"
           ],
-          "step": "Install a11y-ci"
+          "step": "Install a11y-ci (hash-pinned)"
         },
         {
           "dir": "src/a11y-ci",
@@ -5903,9 +6651,10 @@
           "dir": "",
           "job": "a11y-gate",
           "programs": [
-            "pip"
+            "bash",
+            "python"
           ],
-          "step": "Install Tools (Local)"
+          "step": "Install Tools (Local, hash-pinned deps)"
         },
         {
           "dir": "",
@@ -5931,9 +6680,10 @@
           "dir": "",
           "job": "test-a11y-action-pass",
           "programs": [
-            "pip"
+            "bash",
+            "python"
           ],
-          "step": "Install a11y-ci"
+          "step": "Install a11y-ci (hash-pinned deps)"
         },
         {
           "dir": "",
@@ -5975,9 +6725,10 @@
           "dir": "",
           "job": "test-a11y-action-fail",
           "programs": [
-            "pip"
+            "bash",
+            "python"
           ],
-          "step": "Install a11y-ci"
+          "step": "Install a11y-ci (hash-pinned deps)"
         },
         {
           "dir": "",
@@ -6026,9 +6777,10 @@
           "dir": "",
           "job": "update-baseline",
           "programs": [
-            "pip"
+            "bash",
+            "python"
           ],
-          "step": "Install Tools (Local)"
+          "step": "Install Tools (Local, hash-pinned deps)"
         },
         {
           "dir": "",
@@ -6037,34 +6789,10 @@
             "a11y-lint"
           ],
           "step": "Generate Scorecard (Scan)"
-        },
-        {
-          "dir": "",
-          "job": "update-baseline",
-          "programs": [
-            "echo",
-            "git"
-          ],
-          "step": "Commit Baseline"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/ci.yml",
-      "gated": [
-        {
-          "jobs": [
-            "update-baseline"
-          ],
-          "pushes": true,
-          "sends": [],
-          "stages": [
-            "docs/baselines/a11y.scorecard.json"
-          ],
-          "when": {
-            "event": "workflow_dispatch"
-          }
-        }
-      ],
       "jobs": [
         {
           "basis": "declared",
@@ -6103,6 +6831,35 @@
               "step": "Set up Node for Atlas",
               "uses": "actions/setup-node",
               "version": "22"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "fuzz-corpus",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "3.12",
+                  "range": ">=3.12.0 <3.13.0-0"
+                }
+              ],
+              "step": "Setup Python",
+              "uses": "actions/setup-python",
+              "version": "3.12"
             }
           ]
         },
@@ -6331,6 +7088,34 @@
           "path": "docs/baselines/a11y.scorecard.json"
         },
         {
+          "job": "a11y-gate",
+          "path": "requirements/ci.txt"
+        },
+        {
+          "job": "fuzz-corpus",
+          "path": "requirements/ci.txt"
+        },
+        {
+          "job": "gate-verification",
+          "path": "requirements/ci.txt"
+        },
+        {
+          "job": "python",
+          "path": "requirements/ci.txt"
+        },
+        {
+          "job": "test-a11y-action-fail",
+          "path": "requirements/ci.txt"
+        },
+        {
+          "job": "test-a11y-action-pass",
+          "path": "requirements/ci.txt"
+        },
+        {
+          "job": "update-baseline",
+          "path": "requirements/ci.txt"
+        },
+        {
           "job": "gate-verification",
           "path": "src/a11y-ci/tests/fixtures/current_fail.json"
         },
@@ -6341,9 +7126,7 @@
       ],
       "name": "CI",
       "permissions": [
-        "checks:write",
         "contents:read",
-        "contents:write",
         "pull-requests:write"
       ],
       "pushes": false,
@@ -6351,7 +7134,7 @@
         {
           "boundary": "a11y-assist",
           "depth": 0,
-          "files": 32
+          "files": 33
         },
         {
           "boundary": "a11y-ci",
@@ -6371,10 +7154,20 @@
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 10
+          "files": 14
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 4
         },
         {
           "boundary": "scripts",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "tests",
           "depth": 0,
           "files": 1
         }
@@ -6388,9 +7181,58 @@
       ],
       "runs": [
         {
+          "directory": true,
+          "job": "fuzz-corpus",
+          "path": "fuzz/",
+          "runKind": "checks"
+        },
+        {
+          "job": "a11y-gate",
+          "path": "scripts/install_local_py.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "fuzz-corpus",
+          "path": "scripts/install_local_py.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "gate-verification",
+          "path": "scripts/install_local_py.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "python",
+          "path": "scripts/install_local_py.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "test-a11y-action-fail",
+          "path": "scripts/install_local_py.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "test-a11y-action-pass",
+          "path": "scripts/install_local_py.sh",
+          "runKind": "executes"
+        },
+        {
+          "job": "update-baseline",
+          "path": "scripts/install_local_py.sh",
+          "runKind": "executes",
+          "when": {
+            "event": "workflow_dispatch"
+          }
+        },
+        {
           "job": "verify-docs",
           "path": "scripts/verify_handbooks.py",
           "runKind": "executes"
+        },
+        {
+          "job": "fuzz-corpus",
+          "path": "src/a11y-assist/a11y_assist/profiles/text_utils.py",
+          "runKind": "checks"
         },
         {
           "directory": true,
@@ -6479,9 +7321,26 @@
           "matched": true,
           "path": "src/a11y-mcp-tools/test/schema.test.js",
           "runKind": "executes"
+        },
+        {
+          "job": "nodejs",
+          "matched": true,
+          "path": "src/a11y-mcp-tools/test/server.test.js",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "fuzz-corpus",
+          "path": "tests/",
+          "runKind": "checks"
+        },
+        {
+          "job": "fuzz-corpus",
+          "path": "tests/test_fuzz_corpus.py",
+          "runKind": "executes"
         }
       ],
-      "runsCount": 11,
+      "runsCount": 17,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -6496,9 +7355,9 @@
       "stages": [],
       "tests": [
         {
-          "config": "src/a11y-assist/pyproject.toml",
-          "dir": "src/a11y-assist",
-          "files": 14,
+          "config": "src/a11y-lint/pyproject.toml",
+          "dir": "src/a11y-lint",
+          "files": 8,
           "job": "python",
           "runner": "pytest",
           "step": "Run tests"
@@ -6512,12 +7371,18 @@
           "step": "Run tests"
         },
         {
-          "config": "src/a11y-lint/pyproject.toml",
-          "dir": "src/a11y-lint",
-          "files": 8,
+          "config": "src/a11y-assist/pyproject.toml",
+          "dir": "src/a11y-assist",
+          "files": 14,
           "job": "python",
           "runner": "pytest",
           "step": "Run tests"
+        },
+        {
+          "files": 1,
+          "job": "fuzz-corpus",
+          "runner": "pytest",
+          "step": "Run fuzz corpus & regression tests"
         },
         {
           "dir": "src/a11y-evidence-engine",
@@ -6531,7 +7396,7 @@
         },
         {
           "dir": "src/a11y-mcp-tools",
-          "files": 4,
+          "files": 5,
           "job": "nodejs",
           "runner": "node --test",
           "step": "Run tests",
@@ -6560,12 +7425,16 @@
             ".github/workflows/**",
             "atlas/**",
             "docs/**",
+            "fuzz/**",
             "package.json",
             "pyproject.toml",
+            "requirements/**",
+            "scripts/**",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
-            "src/**"
+            "src/**",
+            "tests/**"
           ]
         },
         {
@@ -6579,6 +7448,192 @@
         "actions/checkout",
         "actions/github-script",
         "actions/setup-node",
+        "actions/setup-python",
+        "actions/upload-artifact"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/codeql.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analyze",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "CodeQL",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push"
+        },
+        {
+          "cron": "17 7 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "github/codeql-action/analyze",
+        "github/codeql-action/init"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "fuzz",
+          "programs": [
+            "bash",
+            "python"
+          ],
+          "step": "Install fuzzing dependencies (hash-pinned)"
+        },
+        {
+          "dir": "",
+          "job": "fuzz",
+          "programs": [
+            "1",
+            "echo",
+            "mkdir",
+            "python",
+            "tee"
+          ],
+          "step": "Run Atheris harnesses"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/fuzz.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "fuzz",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "3.12",
+                  "range": ">=3.12.0 <3.13.0-0"
+                }
+              ],
+              "step": "Set up Python 3.12",
+              "uses": "actions/setup-python",
+              "version": "3.12"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [
+        {
+          "job": "fuzz",
+          "path": "requirements/fuzz.txt"
+        }
+      ],
+      "name": "Fuzz",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "job": "fuzz",
+          "path": "scripts/install_local_py.sh",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
         "actions/setup-python",
         "actions/upload-artifact"
       ],
@@ -6733,9 +7788,10 @@
           "dir": "",
           "job": "publish",
           "programs": [
+            "echo",
             "npm"
           ],
-          "step": "Install dependencies"
+          "step": "Install dependencies (locked)"
         },
         {
           "dir": "",
@@ -6808,7 +7864,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 2
+          "files": 1
         }
       ],
       "readers": [],
@@ -6817,15 +7873,9 @@
           "job": "publish",
           "path": "scripts/verify.sh",
           "runKind": "executes"
-        },
-        {
-          "job": "publish",
-          "path": "scripts/verify_handbooks.py",
-          "runKind": "executes",
-          "via": "scripts/verify.sh"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 1,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -6842,12 +7892,9 @@
       "stages": [],
       "tests": [
         {
+          "files": 0,
           "job": "publish",
-          "ran": [
-            "scripts/verify.sh",
-            "scripts/verify_handbooks.py"
-          ],
-          "runner": null,
+          "runner": "pytest",
           "step": "4",
           "through": [
             "npm test",
@@ -6870,6 +7917,75 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 8 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
       "file": "src/a11y-assist/pyproject.toml",
       "kind": "command",
       "landings": [],
@@ -6881,7 +7997,7 @@
         {
           "boundary": "a11y-assist",
           "depth": 0,
-          "files": 18
+          "files": 19
         }
       ],
       "readers": [],
@@ -6923,7 +8039,7 @@
         {
           "boundary": "a11y-assist",
           "depth": 0,
-          "files": 18
+          "files": 19
         }
       ],
       "readers": [],
@@ -7161,11 +8277,45 @@
       "usesWorkflowToken": false
     }
   ],
-  "edges": [],
+  "edges": [
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "a11y-assist"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "a11y-ci"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "a11y-lint"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "a11y-assist"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "a11y-ci"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "a11y-lint"
+    }
+  ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "25d074470f125829b545a3e30d3c19ace303abc3",
-    "tracked": 331
+    "commit": "1520aa04308a5d5991b5f5ea8e464f7086d4edbe",
+    "tracked": 361
   },
   "landings": [
     {
@@ -7245,6 +8395,17 @@
     {
       "readers": [
         {
+          "by": "fuzz/fuzz_common.py",
+          "call": "iterdir",
+          "confidence": "ast"
+        }
+      ],
+      "target": "fuzz/corpus",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "src/a11y-ci/tests/test_pr_comment.py",
           "call": "literal",
           "confidence": "ast",
@@ -7257,12 +8418,21 @@
     {
       "readers": [
         {
-          "by": "scripts/verify.sh",
-          "call": "literal",
-          "confidence": "text"
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
         }
       ],
-      "target": "scripts/verify_handbooks.py",
+      "target": "requirements/ci.txt",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/fuzz.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "requirements/fuzz.txt",
       "writers": []
     },
     {
@@ -7285,6 +8455,18 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/a11y-assist",
       "writers": []
     },
     {
@@ -7540,6 +8722,18 @@
     {
       "readers": [
         {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/a11y-ci",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "src/a11y-ci/pyproject.toml",
           "call": "configuration",
           "confidence": "config"
@@ -7717,6 +8911,11 @@
     },
     {
       "readers": [
+        {
+          "by": "CONTRIBUTING.md",
+          "call": "--prefix",
+          "confidence": "text"
+        },
         {
           "by": "README.es.md",
           "call": "--prefix",
@@ -7902,6 +9101,18 @@
     {
       "readers": [
         {
+          "by": "tests/test_fuzz_corpus.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/a11y-lint",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "src/a11y-lint/pyproject.toml",
           "call": "configuration",
           "confidence": "config"
@@ -7950,6 +9161,11 @@
     },
     {
       "readers": [
+        {
+          "by": "CONTRIBUTING.md",
+          "call": "--prefix",
+          "confidence": "text"
+        },
         {
           "by": "README.es.md",
           "call": "--prefix",
@@ -8365,6 +9581,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 62,
+  "testFiles": 64,
   "unassigned": []
 }

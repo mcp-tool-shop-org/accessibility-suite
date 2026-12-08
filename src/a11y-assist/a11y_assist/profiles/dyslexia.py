@@ -19,6 +19,7 @@ import re
 from typing import List
 
 from ..render import AssistResult
+from .text_utils import remove_parentheticals
 
 # Abbreviation expansions (letter-spelled for clarity)
 ABBREVIATIONS = {
@@ -53,7 +54,7 @@ def _expand_abbreviations(text: str) -> str:
 
 def _remove_parentheticals(text: str) -> str:
     """Remove parenthetical content."""
-    return PARENTHETICAL.sub(" ", text).strip()
+    return remove_parentheticals(text)
 
 
 def _remove_visual_refs(text: str) -> str:
@@ -112,7 +113,7 @@ def apply_dyslexia(result: AssistResult) -> AssistResult:
     - Preserve or downgrade confidence
     """
     # Normalize safest next step
-    safest = _normalize_safest_step(result.safest_next_step)
+    safest = _normalize_safest_step(result.safest_next_step) or "Follow the steps."
 
     # Normalize and limit plan steps
     plan: List[str] = []
@@ -125,14 +126,15 @@ def apply_dyslexia(result: AssistResult) -> AssistResult:
     notes: List[str] = []
     for note in result.notes[:2]:  # Max 2 notes
         normalized = _remove_parentheticals(note)
+        normalized = _remove_visual_refs(normalized)
         normalized = _remove_symbolic_emphasis(normalized)
         normalized = _expand_abbreviations(normalized)
         normalized = re.sub(r"\s+", " ", normalized).strip()
         if normalized:
             notes.append(normalized)
 
-    # Commands: preserve only safe commands, max 3
-    commands = result.next_safe_commands[:3]
+    # Commands: omit on Low confidence; preserve only safe commands, max 3
+    commands = [] if result.confidence == "Low" else result.next_safe_commands[:3]
 
     return AssistResult(
         anchored_id=result.anchored_id,

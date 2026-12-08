@@ -1,0 +1,1 @@
+{"level":"ERROR","code":"A11Y001","what":"Missing alt","why":"Screen readers need alt","fix":"Add alt text"}

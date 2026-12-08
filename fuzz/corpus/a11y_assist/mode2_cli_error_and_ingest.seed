@@ -1,0 +1,1 @@
+{"id":"A11Y.TEST.01","what":"(see above)","why":"[below]","fix":["$  check --dry-run"],"findings":[{"location":null,"rule_id":null}],"target":null,"summary":{}}

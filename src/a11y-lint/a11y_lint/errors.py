@@ -139,8 +139,8 @@ class A11yMessage:
     def from_dict(cls, data: dict[str, Any]) -> A11yMessage:
         """Create from a dictionary (e.g., parsed JSON)."""
         location = None
-        if "location" in data:
-            loc_data = data["location"]
+        loc_data = data.get("location")
+        if isinstance(loc_data, dict):
             location = Location(
                 file=loc_data.get("file"),
                 line=loc_data.get("line"),
@@ -148,6 +148,7 @@ class A11yMessage:
                 context=loc_data.get("context"),
             )
 
+        meta = data.get("metadata")
         return cls(
             level=Level(data["level"]),
             code=data["code"],
@@ -156,7 +157,7 @@ class A11yMessage:
             fix=data.get("fix"),
             location=location,
             rule=data.get("rule"),
-            metadata=data.get("metadata", {}),
+            metadata=meta if isinstance(meta, dict) else {},
         )
 
     @classmethod

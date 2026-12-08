@@ -20,6 +20,7 @@ import re
 from typing import List, Optional
 
 from ..render import AssistResult, Confidence
+from .text_utils import remove_parentheticals
 
 # Boilerplate prefixes to strip
 BOILERPLATE_PREFIXES = re.compile(
@@ -55,12 +56,7 @@ def _strip_boilerplate(s: str) -> str:
 
 def _remove_parentheticals(s: str) -> str:
     """Remove parenthetical content (...) and [...] from string."""
-    result = PARENTHETICAL_RE.sub(" ", s).strip()
-    # If removal empties the string, revert
-    if not result:
-        return s
-    # Clean up double spaces
-    return re.sub(r"\s+", " ", result)
+    return remove_parentheticals(s)
 
 
 def _to_imperative(s: str) -> str:
@@ -149,7 +145,9 @@ def normalize_safest_step(s: str) -> str:
 
     # Ensure ends with period
     s = s.strip()
-    if s and not s.endswith("."):
+    if not s:
+        return "Follow the Fix steps."
+    if not s.endswith("."):
         s += "."
 
     return _cap_length(s, MAX_STEP_LENGTH)

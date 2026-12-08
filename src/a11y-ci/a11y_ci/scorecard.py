@@ -31,8 +31,11 @@ def compute_fingerprint(f: Dict[str, Any]) -> str:
         "message": f.get("message"),
         "location": f.get("location"),
     }
-    # Use a sorted JSON dump for stability
-    payload = json.dumps(identity, sort_keys=True, separators=(",", ":"))
+    # Use a sorted JSON dump for stability (allow_nan=False avoids non-standard NaN hashes)
+    try:
+        payload = json.dumps(identity, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    except (TypeError, ValueError):
+        payload = json.dumps(identity, sort_keys=True, separators=(",", ":"), default=str, allow_nan=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
@@ -61,6 +64,8 @@ class Scorecard:
         """Load a scorecard from a JSON file."""
         p = Path(path)
         obj = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(obj, dict):
+            raise ValueError("Scorecard root must be a JSON object")
 
         # Validate against schema
         try:
@@ -87,15 +92,19 @@ class Scorecard:
         unique_findings: Dict[str, Dict[str, Any]] = {}
 
         for f in self.findings:
+            if not isinstance(f, dict):
+                continue
             # Copy to avoid mutating original if it was shared
             f_copy = f.copy()
 
-            # Ensure ID is standard (handle legacy rule_id)
-            if "id" not in f_copy:
+            # Ensure ID is standard string (handle missing, non-string, or legacy rule_id)
+            raw_id = f_copy.get("id")
+            if not isinstance(raw_id, str) or not raw_id.strip():
                 f_copy["id"] = finding_id(f_copy)
 
-            # Ensure fingerprint
-            if not f_copy.get("fingerprint"):
+            # Ensure fingerprint is a non-empty string
+            raw_fp = f_copy.get("fingerprint")
+            if not isinstance(raw_fp, str) or not raw_fp:
                 f_copy["fingerprint"] = compute_fingerprint(f_copy)
             
             fp = f_copy["fingerprint"]

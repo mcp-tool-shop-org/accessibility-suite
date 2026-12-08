@@ -116,8 +116,13 @@ def apply_profile(result: AssistResult, profile: str) -> AssistResult:
     if profile == "plain-language":
         transformed = apply_plain_language(result)
         return with_method(transformed, METHOD_PROFILE_PLAIN_LANGUAGE)
-    # Default: lowvision (no transform, just add method)
-    return with_method(result, METHOD_PROFILE_LOWVISION)
+    # Default: lowvision (omit SAFE commands on Low confidence, add method)
+    lowvision_res = (
+        replace(result, next_safe_commands=[])
+        if result.confidence == "Low" and result.next_safe_commands
+        else result
+    )
+    return with_method(lowvision_res, METHOD_PROFILE_LOWVISION)
 
 
 def render_with_profile_guarded(
@@ -224,7 +229,7 @@ def explain_cmd(json_path: str, profile: str, json_response: bool, json_out: Opt
         result = assist_from_cli_error(obj)
 
         # Read the original JSON for content support checking
-        with open(json_path) as f:
+        with open(json_path, encoding="utf-8") as f:
             base_text = f.read()
 
         try:
@@ -327,7 +332,7 @@ def triage_cmd(use_stdin: bool, profile: str, json_response: bool, json_out: Opt
         for i, _ in enumerate(plan):
             evidence.append(Evidence(field=f"plan[{i}]", source=f"raw_text:Fix:{i+1}"))
 
-    safe_cmds = [line for line in plan if "--dry-run" in line][:3]
+    safe_cmds = [] if confidence == "Low" else [line for line in plan if "--dry-run" in line][:3]
     for i, cmd in enumerate(safe_cmds):
         # Find which fix line it came from
         for j, fix_line in enumerate(plan):
@@ -416,7 +421,7 @@ def last_cmd(profile: str, json_response: bool, json_out: Optional[str]):
         for i, _ in enumerate(plan):
             evidence.append(Evidence(field=f"plan[{i}]", source=f"raw_text:Fix:{i+1}"))
 
-    safe_cmds = [line for line in plan if "--dry-run" in line][:3]
+    safe_cmds = [] if confidence == "Low" else [line for line in plan if "--dry-run" in line][:3]
     for i, cmd in enumerate(safe_cmds):
         for j, fix_line in enumerate(plan):
             if cmd == fix_line:

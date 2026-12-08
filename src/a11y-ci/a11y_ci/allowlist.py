@@ -50,6 +50,8 @@ class Allowlist:
     def load(path: str) -> "Allowlist":
         """Load and validate an allowlist from a JSON file."""
         obj = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(obj, dict):
+            raise AllowlistError("allowlist validation failed: root must be a JSON object")
         errors = []
         for e in sorted(_VALIDATOR.iter_errors(obj), key=lambda x: x.path):
             loc = ".".join([str(p) for p in e.path]) or "(root)"
@@ -64,10 +66,12 @@ class Allowlist:
             fingerprint = item.get("fingerprint")
             finding_id = item.get("finding_id") or item.get("id")
             
-            if fingerprint:
+            if isinstance(fingerprint, str) and fingerprint.strip():
                 kind, val = "fingerprint", fingerprint
-            else:
+            elif isinstance(finding_id, str) and finding_id.strip():
                 kind, val = "id", finding_id
+            else:
+                raise AllowlistError("allowlist entry missing valid finding_id/id/fingerprint")
                 
             entries.append(
                 AllowlistEntry(
@@ -88,7 +92,7 @@ class Allowlist:
         # But wait, 'expired_entries' filters them out? No, that just returns them.
         
         # We need to check both ID and Fingerprint
-        fid = f.get("id")
+        fid = f.get("id") or f.get("finding_id") or f.get("rule_id")
         fp = f.get("fingerprint")
         
         for e in self.entries:
