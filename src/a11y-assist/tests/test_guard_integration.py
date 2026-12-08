@@ -6,7 +6,6 @@ the actual CLI commands with all three profiles.
 
 import json
 import tempfile
-from pathlib import Path
 
 import pytest
 from click.testing import CliRunner

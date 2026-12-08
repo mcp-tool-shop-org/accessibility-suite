@@ -52,7 +52,7 @@ async function execute(input) {
  * @returns {Object} Evidence bundle
  */
 async function captureEvidence(input) {
-  const { targets = [], capture = {}, integrity = {}, labels = [] } = input;
+  const { targets = [], capture = {}, labels = [] } = input;
 
   const bundleId = `bundle:${crypto.randomUUID()}`;
   const artifacts = [];
@@ -218,9 +218,6 @@ function canonicalizeHtml(html, options = {}) {
   ]);
 
   let result = "";
-  let inTag = false;
-  let currentTag = "";
-  let attrs = [];
 
   const parser = new Parser(
     {

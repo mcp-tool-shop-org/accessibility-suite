@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from importlib import resources
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List
 
 from jsonschema import Draft202012Validator
 
@@ -70,7 +70,6 @@ def assist_from_cli_error(obj: Dict[str, Any]) -> AssistResult:
         title = title[0] if title else "Issue"
 
     # Normalize to lists
-    what = _normalize_to_list(obj.get("what"))
     why = _normalize_to_list(obj.get("why"))
     fix = _normalize_to_list(obj.get("fix"))
 

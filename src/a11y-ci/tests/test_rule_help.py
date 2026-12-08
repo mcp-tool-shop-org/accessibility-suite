@@ -1,10 +1,7 @@
 
 import json
-from dataclasses import dataclass
-from unittest.mock import patch
-import pytest
 
-from a11y_ci.help import get_help, HelpInfo
+from a11y_ci.help import get_help
 from a11y_ci.gate import GateResult
 from a11y_ci.report import print_text_report, print_json_report
 

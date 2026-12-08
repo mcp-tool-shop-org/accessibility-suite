@@ -1,8 +1,6 @@
 
 import json
 from datetime import date, timedelta
-from pathlib import Path
-import pytest
 from a11y_ci.allowlist import Allowlist
 
 def test_allowlist_loading_and_filtering(tmp_path):

@@ -12,12 +12,11 @@ from pathlib import Path
 import click
 
 from . import __version__
-from .errors import A11yMessage
-from .render import Renderer, format_for_file
-from .scan_cli_text import Scanner, get_rule_names
+from .render import Renderer
+from .scan_cli_text import Scanner
 from .scorecard import create_scorecard
 from .report_md import MarkdownReporter, generate_badge_md
-from .validate import validate_json_file, MessageValidator
+from .validate import validate_json_file
 
 
 @click.group()
@@ -103,8 +102,9 @@ def scan(
                 if f.is_file() and f.suffix in (".md", ".txt", ".html", ".htm", ".json", ".yaml", ".yml"):
                     try:
                         parts.append(f.read_text(encoding="utf-8"))
-                    except (UnicodeDecodeError, PermissionError):
-                        pass
+                    except (UnicodeDecodeError, PermissionError) as exc:
+                        # Skip unreadable or non-UTF-8 files while scanning directories.
+                        _ = exc
             text = "\n".join(parts)
             source = str(path)
         else:

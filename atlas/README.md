@@ -1,18 +1,20 @@
 # accessibility-suite: how it works
 
-Mapped at 2026-12-08 from commit d2e0ca5 by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit 507f8f7 by Atlas 1.28.0.
 
 ## What this is
 
 18 parts, mostly Python (80 files), JavaScript (33), HTML (7), shell (3), CSS (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 13 doors; the busiest is CI, which reaches 8 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.
 
-## What changed since 2026-12-08 (1520aa0)
+## What changed since 2026-12-08 (d2e0ca5)
 
-Nothing structural changed since 2026-12-08; 2 files changed content.
+- CI now also checks src/a11y-assist/, src/a11y-ci/ and src/a11y-lint/.
+- CI no longer checks src/a11y-assist/a11y_assist/profiles/text_utils.py.
+- 47 files changed content, across 7 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 17 paths; or by hand. Runs scripts/install_local_py.sh, scripts/verify_handbooks.py, src/a11y-ci/a11y_ci/cli.py and 42 more; checks fuzz/, src/a11y-assist/a11y_assist/profiles/text_utils.py and tests/.
+1. **CI.** On a pull request to main; on a push to main touching 17 paths; or by hand. Runs scripts/install_local_py.sh, scripts/verify_handbooks.py, src/a11y-ci/a11y_ci/cli.py and 42 more; checks fuzz/, src/a11y-assist/, src/a11y-ci/ and 17 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Fuzz.** By hand. Runs scripts/install_local_py.sh.
 4. **Publish to npm.** By hand. Runs scripts/verify.sh.
@@ -28,7 +30,7 @@ Nothing structural changed since 2026-12-08; 2 files changed content.
 
 ## What happens through CI
 
-1. The workflow runs src/a11y-ci/a11y_ci/cli.py and src/a11y-ci/tests/ in a11y-ci, src/a11y-lint/a11y_lint/cli.py and src/a11y-lint/tests/ in a11y-lint, scripts/install_local_py.sh and scripts/verify_handbooks.py in scripts, tests/test_fuzz_corpus.py in tests, src/a11y-assist/tests/ in a11y-assist, and 7 files in 2 more parts; it checks src/a11y-assist/a11y_assist/profiles/text_utils.py in a11y-assist, fuzz/ in fuzz and tests/ in tests.
+1. The workflow runs src/a11y-ci/a11y_ci/cli.py and src/a11y-ci/tests/ in a11y-ci, src/a11y-lint/a11y_lint/cli.py and src/a11y-lint/tests/ in a11y-lint, scripts/install_local_py.sh and scripts/verify_handbooks.py in scripts, tests/test_fuzz_corpus.py in tests, src/a11y-assist/tests/ in a11y-assist, and 7 files in 2 more parts; it checks src/a11y-assist/ in a11y-assist, src/a11y-ci/ in a11y-ci, src/a11y-lint/ in a11y-lint, fuzz/ in fuzz and tests/ in tests.
 2. When run by hand, it writes to docs/baselines/a11y.scorecard.json.
 3. It writes to src/a11y-ci/report.json, which is not tracked.
 

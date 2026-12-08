@@ -15,7 +15,6 @@ const fs = require("fs");
 const path = require("path");
 const { evidence, diagnose } = require("../src/tools/index.js");
 const {
-  createRequestEnvelope,
   createResponseEnvelope,
   createErrorEnvelope,
   ERROR_CODES,

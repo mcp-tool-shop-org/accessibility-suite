@@ -19,7 +19,7 @@ run_python() {
   fi
   source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate 2>/dev/null
   python -m pip install -q --require-hashes -r "$ROOT_DIR/requirements/ci.txt" 2>/dev/null
-  python -m pip install -q --no-deps --no-build-isolation -e . 2>/dev/null
+  uv pip install -q --no-deps --no-build-isolation -e . 2>/dev/null
 
   if pytest --collect-only > /dev/null 2>&1; then
     if pytest -W error -q; then

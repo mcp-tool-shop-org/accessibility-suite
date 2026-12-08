@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -164,9 +165,7 @@ def canonicalize(value: Any) -> str:
         return json.dumps(value)
 
     if isinstance(value, (int, float)):
-        if not (isinstance(value, bool)) and not (
-            isinstance(value, float) and (value != value or abs(value) == float("inf"))
-        ):
+        if isinstance(value, int) or math.isfinite(value):
             return json.dumps(value)
         raise ValueError("Non-finite numbers not allowed")
 

@@ -25,10 +25,9 @@ from a11y_assist.methods import (
 )
 from a11y_assist.profiles import (
     apply_cognitive_load,
-    apply_screen_reader,
     render_cognitive_load,
 )
-from a11y_assist.render import AssistResult, Evidence, render_assist
+from a11y_assist.render import AssistResult, render_assist
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 

@@ -402,7 +402,7 @@
       },
       {
         "commits": 10,
-        "lines": 348,
+        "lines": 329,
         "path": "atlas/README.md"
       },
       {
@@ -412,12 +412,12 @@
       },
       {
         "commits": 10,
-        "lines": 1372,
+        "lines": 1257,
         "path": "atlas/page.json"
       },
       {
         "commits": 10,
-        "lines": 1121,
+        "lines": 1338,
         "path": "atlas/statistics.json"
       },
       {
@@ -492,7 +492,7 @@
       },
       {
         "commits": 1,
-        "lines": 138,
+        "lines": 139,
         "path": "fuzz/fuzz_a11y_assist.py"
       },
       {
@@ -502,7 +502,7 @@
       },
       {
         "commits": 1,
-        "lines": 113,
+        "lines": 114,
         "path": "fuzz/fuzz_a11y_lint.py"
       },
       {
@@ -651,9 +651,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T20:43:06.866Z",
+  "generatedAt": "2026-12-08T20:49:38.315Z",
   "generatedFrom": {
-    "commit": "d2e0ca54191898b76c2ed2d0b579ef53f49c8317"
+    "commit": "507f8f731a4c47ca41ebedac343bd8cb3052aabd"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -745,7 +745,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-08T15:37:30-05:00",
+    "headDate": "2026-12-08T15:46:16-05:00",
     "inScopeFiles": 366,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -754,7 +754,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-11T20:37:30.000Z",
+    "since": "2026-06-11T20:46:16.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

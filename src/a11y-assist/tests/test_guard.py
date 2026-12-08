@@ -6,7 +6,6 @@ Tests each guard check individually to ensure violations are detected.
 import pytest
 
 from a11y_assist.guard import (
-    GuardContext,
     GuardIssue,
     GuardViolation,
     get_guard_context,

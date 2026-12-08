@@ -1,10 +1,7 @@
 
 import json
-from dataclasses import replace
-from pathlib import Path
 
-import pytest
-from a11y_ci.scorecard import Scorecard, compute_fingerprint, normalize_severity
+from a11y_ci.scorecard import Scorecard, compute_fingerprint
 
 def test_fingerprint_stability():
     """Fingerprint should be stable for identical content."""

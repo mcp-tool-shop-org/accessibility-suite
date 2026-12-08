@@ -1,6 +1,5 @@
 """Tests for scan_cli_text module."""
 
-import pytest
 
 from a11y_lint.scan_cli_text import (
     Scanner,

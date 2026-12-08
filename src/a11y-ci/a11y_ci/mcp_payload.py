@@ -6,10 +6,9 @@ from __future__ import annotations
 
 import datetime
 import hashlib
-import json
 import os
 import uuid
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from . import __version__
 from .gate import GateResult
@@ -41,7 +40,6 @@ def build_mcp_payload(
     env_repo = os.environ.get("GITHUB_REPOSITORY")
     env_sha = os.environ.get("GITHUB_SHA")
     env_workflow = os.environ.get("GITHUB_WORKFLOW")
-    env_run_id = os.environ.get("GITHUB_RUN_ID")
 
     # 2. Gate details
     gate_info = {

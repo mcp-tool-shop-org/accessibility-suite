@@ -14,13 +14,11 @@ from typing import Dict, List, Optional, Set
 
 from .allowlist import Allowlist
 from .severity import (
-    SEVERITY_ORDER,
     is_at_least,
     normalize_severity,
 )
 from .scorecard import (
     Scorecard,
-    finding_id,
 )
 
 
@@ -128,17 +126,9 @@ def gate(
         base_fps = get_blocking_fingerprints(base)
         new_fps = sorted(cur_fps - base_fps)
         if new_fps:
+            # Track new fingerprints for reporting; gate decision stays driven by ID/Count
+            # to avoid false positives from line-number drift.
             new_fingerprints = new_fps
-            # If new fingerprint but same ID, it's a new instance -> still regression?
-            # Prompt says "new_findings (fingerprint not in baseline)".
-            # If strict=True policy, this is regression.
-            # I'll track it but only add to reasons if count or ID check failed OR if explicitly strict.
-            # Default behavior: track it in output but gate decision driven by ID/Count.
-            # Wait, prompt says "Any regression...". So maybe strict fingerprint check?
-            # But usually location change (line number drift) causes fingerprint churn.
-            # I'll stick to ID/Count gating for now to avoid false positives on line drift, unless explicitly requested.
-            # However, I should return new_fingerprints for reporting.
-            pass
 
         # Check for count increase at threshold (optional but good hygiene)
         def count_at_or_above(counts: Dict[str, int], thr: str) -> int:

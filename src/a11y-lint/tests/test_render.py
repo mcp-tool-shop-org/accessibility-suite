@@ -1,7 +1,6 @@
 """Tests for render module."""
 
 import io
-import pytest
 
 from a11y_lint.render import (
     render,

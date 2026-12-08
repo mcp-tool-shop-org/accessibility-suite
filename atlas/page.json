@@ -75,42 +75,62 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 2,
+      "changed": 47,
       "moved": 0,
-      "parts": 1,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also checks src/a11y-assist/, src/a11y-ci/ and src/a11y-lint/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "src/a11y-assist/",
+          "src/a11y-ci/",
+          "src/a11y-lint/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI no longer checks src/a11y-assist/a11y_assist/profiles/text_utils.py.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-08; 2 files changed content.",
+        "sentence": "47 files changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1520aa04308a5d5991b5f5ea8e464f7086d4edbe",
-      "generatedAt": "2026-12-08T20:37:18.838Z"
+      "commit": "d2e0ca54191898b76c2ed2d0b579ef53f49c8317",
+      "generatedAt": "2026-12-08T20:43:06.866Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "d2e0ca54191898b76c2ed2d0b579ef53f49c8317",
+  "commit": "507f8f731a4c47ca41ebedac343bd8cb3052aabd",
   "defaultBranch": "main",
   "derived": "18 parts, mostly Python (80 files), JavaScript (33), HTML (7), shell (3), CSS (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 13 doors; the busiest is CI, which reaches 8 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.",
   "doors": [
     {
       "checks": [
         "fuzz/",
-        "src/a11y-assist/a11y_assist/profiles/text_utils.py",
+        "src/a11y-assist/",
+        "src/a11y-ci/",
+        "src/a11y-lint/",
         "tests/"
       ],
-      "checksCount": 3,
-      "checksMore": 0,
+      "checksCount": 5,
+      "checksMore": 17,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -134,7 +154,7 @@
         {
           "boundary": "a11y-ci",
           "depth": 0,
-          "files": 22
+          "files": 24
         },
         {
           "boundary": "a11y-evidence-engine",
@@ -557,7 +577,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T20:43:06.866Z",
+  "generatedAt": "2026-12-08T20:49:38.315Z",
   "limits": [
     "4 imports could not be resolved: `tests/test_fuzz_corpus.py` imports `fuzz_a11y_assist`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_ci`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_lint`, which is no module on its import path and no declared dependency; and 1 more.",
     "4 reads use paths built at run time and are not named here.",

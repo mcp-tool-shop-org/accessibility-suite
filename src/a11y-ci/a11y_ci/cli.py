@@ -102,7 +102,7 @@ def gate_cmd(
 ):
     """Evaluate policy gate against scorecards."""
     if top < 0:
-        click.echo(f"Error: --top must be non-negative.", err=True)
+        click.echo("Error: --top must be non-negative.", err=True)
         raise SystemExit(EXIT_INPUT_ERROR)
 
     # Resolve Default Paths
