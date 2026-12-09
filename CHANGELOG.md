@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-08
+
+### Security
+
+- **OpenSSF Scorecard & Best Practices hardening:** Added weekly OpenSSF Scorecard (`scorecard.yml`) and CodeQL (`codeql.yml`) workflows, `CONTRIBUTING.md`, `.github/dependabot.yml`, and updated `SECURITY.md`; resolved CodeQL findings across Python and Node.js modules (including ReDoS-safe text normalization and bounded parsing).
+- **Supply-chain & CI pinning:** Added hash-pinned `requirements/ci.txt` and `requirements/fuzz.txt` dependency lockfiles, pinned local Python installation via `uv` (`scripts/install_local_py.sh`), SHA-pinned GitHub Actions with explicit minimal permissions, and `pip-audit` / `npm audit` checks in CI.
+- **Fuzzing:** Added Atheris fuzzing harnesses (`fuzz/`) for `a11y-lint`, `a11y-ci`, and `a11y-assist`, manual `fuzz.yml` workflow, and deterministic fuzz corpus regression tests (`tests/test_fuzz_corpus.py`).
+
+### Fixed
+
+- **MCP server:** Made `a11y-mcp-tools` bootable from the repository root without an optional parser and added 4-hint tool annotations.
+- **CI & dependencies:** Updated `site/` Astro 7 and Dependabot security dependency pins, adopted the Atlas repository map check in `ci.yml`, and ensured CI runs on all pull requests.
+
 ## [1.0.2] - 2026-09-07
 
 ### Fixed
