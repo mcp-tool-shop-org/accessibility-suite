@@ -1,6 +1,10 @@
 """Tests for the gate module."""
 
+from datetime import date, timedelta
 from pathlib import Path
+import json
+
+import pytest
 
 
 from a11y_ci.allowlist import Allowlist
@@ -8,6 +12,16 @@ from a11y_ci.gate import gate
 from a11y_ci.scorecard import Scorecard
 
 FIX = Path(__file__).parent / "fixtures"
+
+
+@pytest.fixture
+def active_allowlist(tmp_path):
+    template = (FIX / "allowlist_ok.json").read_text()
+    expires = (date.today() + timedelta(days=30)).isoformat()
+    data = json.loads(template.replace("{{expires}}", expires))
+    path = tmp_path / "allowlist.json"
+    path.write_text(json.dumps(data))
+    return Allowlist.load(str(path)), expires
 
 
 class TestGateBasic:
@@ -60,11 +74,11 @@ class TestGateWithBaseline:
 class TestGateWithAllowlist:
     """Gate tests with allowlist."""
 
-    def test_allowlist_suppresses_ids(self):
+    def test_allowlist_suppresses_ids(self, active_allowlist):
         """Allowlist suppresses matching finding IDs."""
         baseline = Scorecard.load(str(FIX / "baseline_ok.json"))
         current = Scorecard.load(str(FIX / "current_fail.json"))
-        allow = Allowlist.load(str(FIX / "allowlist_ok.json"))
+        allow = active_allowlist[0]
 
         result = gate(current=current, baseline=baseline, fail_on="serious", allowlist=allow)
         # suppression should remove the only serious finding, leaving gate pass
@@ -113,16 +127,19 @@ class TestScorecardLoading:
 class TestAllowlistLoading:
     """Tests for allowlist loading and validation."""
 
-    def test_allowlist_loads_entries(self):
+    def test_allowlist_loads_entries(self, active_allowlist):
         """Allowlist correctly loads entries."""
-        allow = Allowlist.load(str(FIX / "allowlist_ok.json"))
+        allow = active_allowlist[0]
         assert len(allow.entries) == 1
         assert allow.entries[0].id == "CLI.COLOR.ONLY"
-        assert allow.entries[0].expires == "2026-12-31"
+        assert allow.entries[0].expires == active_allowlist[1]
+        expiry = date.fromisoformat(active_allowlist[1])
+        assert not allow.expired_entries(today=expiry)
+        assert allow.expired_entries(today=expiry + timedelta(days=1)) == allow.entries
 
-    def test_allowlist_suppressed_ids(self):
+    def test_allowlist_suppressed_ids(self, active_allowlist):
         """suppressed_ids returns correct set."""
-        allow = Allowlist.load(str(FIX / "allowlist_ok.json"))
+        allow = active_allowlist[0]
         assert "CLI.COLOR.ONLY" in allow.suppressed_ids()
 
     def test_allowlist_expired_entries(self):

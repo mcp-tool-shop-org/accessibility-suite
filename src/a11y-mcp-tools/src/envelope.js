@@ -80,7 +80,7 @@ function createErrorEnvelope(requestId, tool, code, message, fix = null) {
     error: {
       code,
       message,
-      ...(fix && { fix }),
+      fix: fix || "Check the request against the tool input schema and retry.",
     },
   };
 }

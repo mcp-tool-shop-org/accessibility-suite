@@ -49,8 +49,9 @@ results/
 | Code | Meaning |
 |------|---------|
 | 0 | No findings with severity `error` |
-| 2 | At least one `error` finding |
-| 3 | Internal engine failure / invalid input |
+| 3 | At least one `error` finding |
+| 2 | Invalid input |
+| 1 | Internal engine failure |
 
 ## Rules (v0.1.0)
 

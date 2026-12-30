@@ -22,6 +22,7 @@
   "homepage": "https://github.com/mcp-tool-shop-org/accessibility-suite#readme",
   "scripts": {
     "test": "bash scripts/verify.sh",
+    "update:parsers": "npm --prefix src/a11y-evidence-engine update htmlparser2 domutils && npm --prefix src/a11y-mcp-tools update htmlparser2 domutils && npm --prefix src/a11y-evidence-engine audit --audit-level=moderate && npm --prefix src/a11y-mcp-tools audit --audit-level=moderate",
     "verify": "bash scripts/verify.sh",
     "start": "node src/a11y-mcp-tools/bin/server.js",
     "mcp": "node src/a11y-mcp-tools/bin/server.js"

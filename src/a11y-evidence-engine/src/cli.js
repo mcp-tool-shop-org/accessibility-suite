@@ -15,8 +15,9 @@ OPTIONS:
 
 EXIT CODES:
   0   No findings with severity 'error'
-  2   At least one 'error' finding
-  3   Internal engine failure / invalid input
+  3   At least one 'error' finding
+  2   Invalid input
+  1   Internal engine failure
 `;
 
 async function run(args) {
@@ -33,7 +34,7 @@ async function run(args) {
 
   console.error(`Unknown command: ${command}`);
   console.log(HELP);
-  return 3;
+  return 2;
 }
 
 async function runScan(args) {
@@ -42,16 +43,19 @@ async function runScan(args) {
   let outDir = "./out";
 
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === "--out" && args[i + 1]) {
+    if (args[i] === "--out" && args[i + 1] && !args[i + 1].startsWith("-")) {
       outDir = args[++i];
-    } else if (!args[i].startsWith("-")) {
+    } else if (!args[i].startsWith("-") && !targetPath) {
       targetPath = args[i];
+    } else {
+      console.error(`Invalid argument: ${args[i]}`);
+      return 2;
     }
   }
 
   if (!targetPath) {
     console.error("Error: No target path specified");
-    return 3;
+    return 2;
   }
 
   try {
@@ -64,10 +68,10 @@ async function runScan(args) {
     console.log(`\nOutput: ${path.resolve(outDir)}/findings.json`);
 
     // Exit code based on error count
-    return result.summary.errors > 0 ? 2 : 0;
+    return result.summary.errors > 0 ? 3 : 0;
   } catch (err) {
     console.error(`Scan failed: ${err.message}`);
-    return 3;
+    return 2;
   }
 }
 

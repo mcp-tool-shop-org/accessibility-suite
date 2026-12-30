@@ -1,9 +1,11 @@
 
+from pathlib import Path
+
 from click.testing import CliRunner
 from a11y_ci.cli import main
 from a11y_ci.pr_comment import render_pr_comment
 
-FIXTURES = "tests/fixtures"
+FIXTURES = Path(__file__).parent / "fixtures"
 
 def test_gate_top_flag():
     """Test --top limits the output lines."""
@@ -34,8 +36,7 @@ def test_comment_top_flag():
     md = render_pr_comment(payload, top=5)
     assert "_Showing first 5 of 20 violations_" in md
     
-    assert "ID.0" in md
-    assert "ID.12" in md
+    assert md.index("ID.0") < md.index("ID.1") < md.index("ID.10") < md.index("ID.11") < md.index("ID.12")
     assert "ID.2" not in md # Comes later lexicographically
 
 
@@ -77,5 +78,5 @@ def test_determinism(tmp_path):
         "--format", "json"
     ])
     
-    assert res1.exit_code == res2.exit_code
+    assert res1.exit_code == res2.exit_code == 3
     assert res1.output == res2.output

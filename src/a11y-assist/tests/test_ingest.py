@@ -143,7 +143,12 @@ def findings_with_provenance(tmp_path: Path, sample_findings: Path) -> Path:
         (prov_dir / "digest.json").write_text(json.dumps(digest))
 
         # Write envelope.json
-        envelope = {"mcp.envelope.v0.1": {"result": {}, "provenance": {}}}
+        envelope = {"mcp.envelope.v0.1": {
+            "result": json.loads(sample_findings.read_text())["findings"][i - 1],
+            "provenance": {"prov.record.v0.1": {"inputs": [
+                {"artifact.v0.1": {"digest": {"algorithm": "sha256", "value": digest_value}}}
+            ]}},
+        }}
         (prov_dir / "envelope.json").write_text(json.dumps(envelope))
 
     return sample_findings
@@ -308,3 +313,34 @@ class TestVerifyProvenance:
         for finding in data["findings"]:
             success, error = verify_provenance(finding, base_dir)
             assert success, f"Failed for {finding['finding_id']}: {error}"
+
+
+def test_envelope_provenance_and_unicode(findings_with_provenance):
+    assert canonicalize({"é": "東京"}) == '{"é":"東京"}'
+    root = findings_with_provenance.parent
+    finding = load_findings(findings_with_provenance)["findings"][0]
+    path = root / finding["evidence_ref"]["envelope"]
+    envelope = json.loads(path.read_text())
+    wrapped = envelope["mcp.envelope.v0.1"]
+    wrapped["result"]["message"] = "changed"
+    path.write_text(json.dumps(envelope))
+    assert not verify_provenance(finding, root)[0]
+    wrapped["result"] = finding
+    wrapped["provenance"]["prov.record.v0.1"]["inputs"][0]["artifact.v0.1"]["digest"]["value"] = "0" * 64
+    path.write_text(json.dumps(envelope))
+    assert "digest mismatch" in verify_provenance(finding, root)[1]
+
+
+def test_ingest_exit_contract(findings_with_provenance):
+    from a11y_assist.cli import main
+    from click.testing import CliRunner
+
+    runner = CliRunner()
+    cmd = ["ingest", str(findings_with_provenance), "--strict"]
+    assert runner.invoke(main, cmd).exit_code == 3
+    assert runner.invoke(main, cmd + ["--fail-on", "warning"]).exit_code == 3
+    path = findings_with_provenance.parent / "provenance/finding-0001/envelope.json"
+    path.write_text("{}")
+    assert runner.invoke(main, cmd).exit_code == 4
+    findings_with_provenance.write_text("{")
+    assert runner.invoke(main, cmd).exit_code == 2

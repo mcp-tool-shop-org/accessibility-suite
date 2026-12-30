@@ -248,7 +248,7 @@ a11y-assist last
 ### a11y-evidence-engine
 
 **Location:** `src/a11y-evidence-engine/`
-**Language:** Node.js 18+
+**Language:** Node.js 20.19+
 **Install:** `npm install -g @accessibility-suite/evidence-engine`
 **CLI entry point:** `a11y-engine`
 
@@ -280,14 +280,14 @@ results/
 - Pure static analysis -- no browser, no network, no headless Chrome
 - Deterministic: identical input always produces identical output
 - Uses htmlparser2 for parsing (lightweight, no native dependencies)
-- Exit code 2 when findings exist at `error` severity
+- Exit code 3 when findings exist at `error` severity
 
 ---
 
 ### a11y-mcp-tools
 
 **Location:** `src/a11y-mcp-tools/`
-**Language:** Node.js 18+
+**Language:** Node.js 20.19+
 **Install:** `npm install -g @accessibility-suite/mcp-tools`
 **CLI entry points:** `a11y` (CLI), `a11y-mcp` (MCP server)
 
@@ -342,8 +342,8 @@ See [PROV_METHODS_CATALOG.md](src/a11y-mcp-tools/PROV_METHODS_CATALOG.md) for th
 | Code | Meaning |
 |------|---------|
 | 0 | Success |
-| 2 | Findings exist |
-| 3 | Capture/validation failure |
+| 2 | Capture/validation failure |
+| 3 | Findings exist |
 | 4 | Provenance verification failed (digest mismatch) |
 
 ---
@@ -574,29 +574,26 @@ Add to your MCP client's configuration file:
 
 ```json
 {
-  "input": {
-    "targets": [{ "kind": "file", "path": "index.html" }],
-    "capture": {
-      "html": { "canonicalize": true },
-      "dom": { "snapshot": true }
-    }
-  }
+  "targets": [{ "kind": "file", "path": "index.html" }],
+  "capture": { "html": { "canonicalize": true }, "dom": { "snapshot": true } }
 }
 ```
+
+Use local file or CLI log paths. Bundles contain source text and DOM nodes with numeric child indices. Treat bundles as sensitive and share only with authorized readers.
 
 **`a11y.diagnose`** -- Run WCAG checks over an evidence bundle:
 
 ```json
 {
-  "input": {
-    "bundle": { "...evidence bundle..." },
-    "options": {
-      "verify_provenance": true,
-      "fix": true
-    }
-  }
+  "bundle_id": "replace-with-captured-bundle-id",
+  "artifacts": ["artifact:dom:index"],
+  "profile": "wcag-2.2-aa",
+  "integrity": { "verify_provenance": true },
+  "output": { "include_fix_guidance": true }
 }
 ```
+
+Pass these objects as tool arguments. To diagnose a saved capture, replace `bundle_id` with the inline `bundle`. Digest checks verify consistency with the supplied bytes. They do not certify the origin of a bundle.
 
 ### Envelope Format
 
@@ -623,7 +620,7 @@ Error responses include a `code`, `message`, and `fix` field following the same 
 ### Prerequisites
 
 - **Python 3.10+** for a11y-lint, a11y-ci, and a11y-assist
-- **Node.js 18+** for a11y-evidence-engine and a11y-mcp-tools
+- **Node.js 20.19+** for a11y-evidence-engine and a11y-mcp-tools
 - **pip** and **npm** for package management
 
 ### Clone and Install

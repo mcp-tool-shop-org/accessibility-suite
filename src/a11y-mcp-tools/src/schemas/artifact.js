@@ -39,6 +39,7 @@ function createArtifact({ id, mediaType, locator, content, labels = [] }) {
     media_type: mediaType,
     locator,
     size_bytes: contentBuffer.length,
+    ...(typeof content === "string" ? { content } : {}),
     digest: {
       alg: "sha256",
       hex: digest,
@@ -55,7 +56,8 @@ function createArtifact({ id, mediaType, locator, content, labels = [] }) {
  * @returns {string} Artifact ID
  */
 function artifactId(kind, name) {
-  return `artifact:${kind}:${name}`;
+  const key = /^[a-z0-9_-]+$/.test(name) ? name : Buffer.from(name).toString("hex");
+  return `artifact:${kind}:${key}`;
 }
 
 /**

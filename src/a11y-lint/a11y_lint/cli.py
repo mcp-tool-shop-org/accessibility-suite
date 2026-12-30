@@ -13,7 +13,7 @@ import click
 
 from . import __version__
 from .render import Renderer
-from .scan_cli_text import Scanner
+from .scan_cli_text import Scanner, get_rule_names
 from .scorecard import create_scorecard
 from .report_md import MarkdownReporter, generate_badge_md
 from .validate import validate_json_file
@@ -112,9 +112,12 @@ def scan(
             source = str(path)
     else:
         click.echo("Error: Must specify INPUT file or --stdin.", err=True)
-        sys.exit(1)
+        sys.exit(2)
 
-    # Configure scanner
+    unknown = (set(enable) | set(disable)) - set(get_rule_names())
+    if unknown:
+        raise click.UsageError("Unknown rule(s): " + ", ".join(sorted(unknown)))
+
     scanner = Scanner()
 
     # Handle rule filtering
@@ -195,9 +198,9 @@ def scan(
     # Exit with error if issues found
     exit_code = 0
     if scanner.error_count > 0:
-        exit_code = 1
+        exit_code = 3
     elif strict and scanner.warn_count > 0:
-        exit_code = 1
+        exit_code = 3
 
     sys.exit(exit_code)
 
@@ -222,7 +225,7 @@ def validate(input: str, verbose: bool) -> None:
         if verbose:
             for err in errors:
                 click.echo(f"  - {err}", err=True)
-        sys.exit(1)
+        sys.exit(2)
     else:
         click.echo(f"[OK] {len(valid_messages)} message(s) validated successfully.")
         sys.exit(0)
@@ -261,7 +264,7 @@ def scorecard(
         source = str(path)
     else:
         click.echo("Error: Must specify INPUT file or --stdin.", err=True)
-        sys.exit(1)
+        sys.exit(2)
 
     # Scan and create scorecard
     scanner = Scanner()
@@ -276,7 +279,7 @@ def scorecard(
         click.echo(card.summary())
 
     # Exit with error if not passing
-    sys.exit(0 if card.is_passing else 1)
+    sys.exit(0 if card.is_passing else 3)
 
 
 @main.command()
@@ -310,7 +313,7 @@ def report(
         source = str(path)
     else:
         click.echo("Error: Must specify INPUT file or --stdin.", err=True)
-        sys.exit(1)
+        sys.exit(2)
 
     # Scan and generate report
     scanner = Scanner()
@@ -324,7 +327,7 @@ def report(
     else:
         click.echo(markdown)
 
-    sys.exit(0 if not scanner.has_errors else 1)
+    sys.exit(0 if not scanner.has_errors else 3)
 
 
 @main.command("list-rules")
