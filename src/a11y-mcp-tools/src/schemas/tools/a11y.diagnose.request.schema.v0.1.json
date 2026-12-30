@@ -33,6 +33,7 @@
     "input": {
       "type": "object",
       "additionalProperties": false,
+      "required": ["artifacts", "profile"],
       "oneOf": [{ "required": ["bundle_id"] }, { "required": ["bundle"] }],
       "properties": {
         "bundle": {

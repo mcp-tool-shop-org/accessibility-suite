@@ -173,24 +173,26 @@ test("live capture and diagnosis return schema-valid evidence and verify content
   }
   const { bundle } = (await call("a11y.evidence", { targets: [{ kind: "file", path: file }] })).result;
   await call("a11y.evidence", { targets: [file, file].map(path => ({ kind: "file", path })) }, true);
+  const selection = { artifacts: [bundle.artifacts.find(a => a.labels.includes("dom-snapshot")).artifact_id],
+    profile: "wcag-2.2-aa" };
   const noDom = await call("a11y.evidence", { targets: [{ kind: "file", path: file }], capture: { dom: { snapshot: false } } });
-  await call("a11y.diagnose", { bundle_id: noDom.result.bundle.bundle_id }, true);
+  await call("a11y.diagnose", { ...selection, bundle_id: noDom.result.bundle.bundle_id }, true);
   const integrity = { verify_provenance: true };
-  const { diagnosis } = (await call("a11y.diagnose", { bundle_id: bundle.bundle_id, integrity })).result;
+  const { diagnosis } = (await call("a11y.diagnose", { ...selection, bundle_id: bundle.bundle_id, integrity })).result;
   assert.equal(diagnosis.provenance.verified, true);
   assert.equal(diagnosis.summary.findings_total, 2);
   for (const artifact of bundle.artifacts) {
     const original = artifact.content;
     artifact.content = original.replace("Café", "Théxx");
-    const failed = await call("a11y.diagnose", { bundle, integrity }, true);
+    const failed = await call("a11y.diagnose", { ...selection, bundle, integrity }, true);
     assert.equal(failed.error.code, "PROVENANCE_VERIFICATION_FAILED");
     artifact.content = original;
   }
   for (const args of [{}, { targets: [] }, { targets: [{ kind: "file" }] }, { targets: [{ kind: "url" }] }]) {
     assert.equal((await call("a11y.evidence", args, true)).error.code, "INVALID_INPUT");
   }
-  await call("a11y.diagnose", { bundle, rules: { include: ["typo"] } }, true);
-  await call("a11y.diagnose", { bundle_id: "missing" }, true);
+  await call("a11y.diagnose", { ...selection, bundle, rules: { include: ["typo"] } }, true);
+  await call("a11y.diagnose", { ...selection, bundle_id: "missing" }, true);
   await call("a11y.diagnose", {}, true);
   await call("a11y.evidence", { targets: [{ kind: "file", path: file + ".missing" }] }, true);
 });

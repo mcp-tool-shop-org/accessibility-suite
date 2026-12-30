@@ -218,7 +218,7 @@ Start the MCP server:
 a11y-mcp
 ```
 
-The server speaks JSON-RPC over stdio. Pass local file or log paths to `a11y.evidence`. For HTML, DOM capture is enabled by default. Use the returned `bundle_id` in the same session or pass the full `bundle` to `a11y.diagnose`. Set `integrity.verify_provenance` to `true` to check all embedded content. Bundles contain source text.
+The server speaks JSON-RPC over stdio. Pass local file or log paths to `a11y.evidence`. For HTML, DOM capture is enabled by default. Use the returned `bundle_id` in the same session or pass the full `bundle` to `a11y.diagnose`. Supply `artifacts` with the captured DOM artifact IDs and a `profile` such as `wcag-2.2-aa`. Set `integrity.verify_provenance` to `true` to check all embedded content. Bundles contain source text.
 
 ### MCP tools exposed
 

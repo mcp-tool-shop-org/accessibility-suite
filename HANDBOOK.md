@@ -586,6 +586,8 @@ Use local file or CLI log paths. Bundles contain source text and DOM nodes with 
 ```json
 {
   "bundle_id": "replace-with-captured-bundle-id",
+  "artifacts": ["artifact:dom:index"],
+  "profile": "wcag-2.2-aa",
   "integrity": { "verify_provenance": true },
   "output": { "include_fix_guidance": true }
 }
