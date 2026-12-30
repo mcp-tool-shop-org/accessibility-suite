@@ -53,3 +53,7 @@ npx --yes @dogfood-lab/atlas@1.28.0 check
 3. Add deterministic regression tests (and corpus seeds in `fuzz/corpus/` when fixing parser/profile bugs).
 4. Do not commit secrets, credentials, or untracked build artifacts.
 5. For security vulnerabilities, follow [SECURITY.md](SECURITY.md) instead of opening a public issue or PR.
+
+## Updating the shared HTML parser
+
+Run `npm run update:parsers` from the repository root on Node.js 20.19 or later. Review both lockfiles together. For a major upgrade, update both package ranges first and check the minimum Node.js version. Run both Node test suites and submit one PR containing both updates. CI audits both packages on every change.

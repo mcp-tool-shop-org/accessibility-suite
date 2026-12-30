@@ -7,7 +7,7 @@ import json
 import jsonschema
 from pathlib import Path
 
-from . import __version__
+from . import __version__, error_ids
 from .allowlist import Allowlist, AllowlistError
 from .gate import gate
 from .render import CliMessage, render
@@ -25,7 +25,22 @@ def main():
     pass
 
 
-@main.command("gate")
+class GateCommand(click.Command):
+    def parse_args(self, ctx, args):
+        as_json = any(arg.lower() == "--format=json" for arg in args) or any(
+            flag == "--format" and value.lower() == "json" for flag, value in zip(args, args[1:])
+        )
+        try:
+            return super().parse_args(ctx, args)
+        except click.UsageError as exc:
+            if not as_json:
+                raise
+            click.echo(json.dumps({"status": "ERROR", "id": error_ids.INPUT_ARGUMENT_ERROR,
+                                   "title": exc.format_message()}))
+            raise SystemExit(EXIT_INPUT_ERROR) from exc
+
+
+@main.command("gate", cls=GateCommand)
 @click.option(
     "--current",
     "current_path",
@@ -101,8 +116,16 @@ def gate_cmd(
     artifact_dir: str | None,
 ):
     """Evaluate policy gate against scorecards."""
+    def input_error(code, title, msg=None):
+        if output_format == "json":
+            click.echo(json.dumps({"status": "ERROR", "id": code, "title": title}))
+        elif msg:
+            click.echo(render(msg), nl=False)
+        else:
+            click.echo(f"Error: {title}", err=True)
+
     if top < 0:
-        click.echo("Error: --top must be non-negative.", err=True)
+        input_error(error_ids.INPUT_ARGUMENT_ERROR, "--top must be non-negative.")
         raise SystemExit(EXIT_INPUT_ERROR)
 
     # Resolve Default Paths
@@ -132,9 +155,7 @@ def gate_cmd(
 
     # Validation: Current is mandatory (either explicit or inferred)
     if not current_path:
-        # Instead of generic message, assume logic has run
-        click.echo("Error: Missing current scorecard. Provide --current <path> or --artifact-dir <path> containing current.scorecard.json.", err=True)
-        # Using exit code 2 to match click
+        input_error(error_ids.INPUT_MISSING_FILE, "Missing current scorecard. Provide --current or --artifact-dir.")
         raise SystemExit(EXIT_INPUT_ERROR)
 
     try:
@@ -144,7 +165,7 @@ def gate_cmd(
     except jsonschema.ValidationError as e:
         msg = CliMessage(
             status="ERROR",
-            id="A11Y.CI.SCHEMA.INVALID",
+            id=error_ids.INPUT_SCHEMA_INVALID,
             title="Scorecard format invalid",
             what=[f"Schema validation error: {e.message}"],
             why=["The input JSON does not match the required schema."],
@@ -153,12 +174,12 @@ def gate_cmd(
                 "Ensure the JSON follows the current scorecard schema.",
             ],
         )
-        click.echo(render(msg), nl=False)
+        input_error(msg.id, msg.title, msg)
         raise SystemExit(EXIT_INPUT_ERROR)
     except AllowlistError as e:
         msg = CliMessage(
             status="ERROR",
-            id="A11Y.CI.ALLOWLIST.INVALID",
+            id=error_ids.GATE_ALLOWLIST_INVALID,
             title="Allowlist is invalid",
             what=["The allowlist file failed schema validation."],
             why=[
@@ -169,12 +190,12 @@ def gate_cmd(
                 f"Details: {str(e).splitlines()[0]}",
             ],
         )
-        click.echo(render(msg), nl=False)
+        input_error(msg.id, msg.title, msg)
         raise SystemExit(EXIT_INPUT_ERROR)
     except Exception as e:
         msg = CliMessage(
             status="ERROR",
-            id="A11Y.CI.INPUT.INVALID",
+            id=error_ids.INPUT_INVALID_FORMAT,
             title="Could not read inputs",
             what=["One or more input files could not be parsed."],
             why=["The scorecard JSON may be malformed or missing required fields."],
@@ -183,7 +204,7 @@ def gate_cmd(
                 f"Error: {type(e).__name__}: {e}",
             ],
         )
-        click.echo(render(msg), nl=False)
+        input_error(msg.id, msg.title, msg)
         raise SystemExit(EXIT_INPUT_ERROR)
 
     result = gate(current=current, baseline=baseline, fail_on=fail_on, allowlist=allowlist)

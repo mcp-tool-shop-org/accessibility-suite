@@ -131,11 +131,10 @@ def verify_provenance(
         if not digest_outputs:
             return False, f"{finding.get('finding_id')}: No outputs in digest record"
 
-        expected_digest = (
-            digest_outputs[0].get("artifact.v0.1", {}).get("digest", {}).get("value")
-        )
-        if not expected_digest:
-            return False, f"{finding.get('finding_id')}: No digest value found"
+        digest = digest_outputs[0]["artifact.v0.1"]["digest"]
+        expected_digest = digest["value"]
+        if digest["algorithm"] != "sha256" or not isinstance(expected_digest, str):
+            return False, f"{finding.get('finding_id')}: Invalid SHA-256 digest"
 
         # Compute actual digest using canonical JSON
         canonical = canonicalize(evidence)
@@ -147,9 +146,18 @@ def verify_provenance(
                 f"{finding.get('finding_id')}: Digest mismatch (expected {expected_digest[:16]}..., got {actual_digest[:16]}...)",
             )
 
+        envelope_path = base_dir / evidence_ref["envelope"]
+        envelope = json.loads(envelope_path.read_text(encoding="utf-8"))["mcp.envelope.v0.1"]
+        inputs = envelope["provenance"]["prov.record.v0.1"]["inputs"]
+        if inputs[0]["artifact.v0.1"]["digest"] != digest:
+            return False, f"{finding.get('finding_id')}: Envelope digest mismatch"
+        result = envelope["result"]
+        for key in ("finding_id", "rule_id", "severity", "message", "location"):
+            if key in finding and result.get(key) != finding[key]:
+                return False, f"{finding.get('finding_id')}: Envelope {key} mismatch"
         return True, None
 
-    except (json.JSONDecodeError, KeyError, TypeError) as e:
+    except (ValueError, OSError, KeyError, TypeError, IndexError, AttributeError) as e:
         return False, f"{finding.get('finding_id')}: Error verifying provenance: {e}"
 
 
@@ -162,7 +170,7 @@ def canonicalize(value: Any) -> str:
         return "true" if value else "false"
 
     if isinstance(value, str):
-        return json.dumps(value)
+        return json.dumps(value, ensure_ascii=False)
 
     if isinstance(value, (int, float)):
         if isinstance(value, int) or math.isfinite(value):
@@ -174,8 +182,8 @@ def canonicalize(value: Any) -> str:
         return "[" + ",".join(items) + "]"
 
     if isinstance(value, dict):
-        keys = sorted(value.keys())
-        pairs = [json.dumps(k) + ":" + canonicalize(value[k]) for k in keys]
+        keys = sorted(value.keys(), key=lambda key: key.encode("utf-16-be"))
+        pairs = [json.dumps(k, ensure_ascii=False) + ":" + canonicalize(value[k]) for k in keys]
         return "{" + ",".join(pairs) + "}"
 
     raise ValueError(f"Non-JSON value type: {type(value)}")

@@ -557,7 +557,7 @@ def ingest_cmd(
         )
     except IngestError as e:
         click.echo(f"Ingest failed: {e}", err=True)
-        raise SystemExit(3)
+        raise SystemExit(2)
 
     # Check strict mode
     if strict:
@@ -565,7 +565,7 @@ def ingest_cmd(
             click.echo("Provenance verification failed:", err=True)
             for err in result.provenance_errors:
                 click.echo(f"  - {err}", err=True)
-            raise SystemExit(3)
+            raise SystemExit(4)
 
     # Write output files
     write_ingest_summary(result, out / "ingest-summary.json")
@@ -597,8 +597,8 @@ def ingest_cmd(
     warnings = result.summary.get("warnings", 0)
 
     if fail_on == "error" and errors > 0:
-        raise SystemExit(2)
+        raise SystemExit(3)
     if fail_on == "warning" and (errors > 0 or warnings > 0):
-        raise SystemExit(2)
+        raise SystemExit(3)
 
     raise SystemExit(0)

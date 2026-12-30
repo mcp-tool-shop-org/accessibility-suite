@@ -39,3 +39,26 @@ def test_gate_malformed_input():
     ])
     assert result.exit_code == 2
     assert "Invalid value for '--current'" in result.output
+
+
+def test_json_input_errors(tmp_path):
+    import json
+    path = tmp_path / "bad.json"
+    path.write_text("{")
+    for args in ([], ["--current", str(path)], ["--top", "-1"], ["--bad-flag"]):
+        result = CliRunner().invoke(main, ["gate", "--format", "json", *args])
+        assert result.exit_code == 2
+        error = json.loads(result.stdout)
+        assert error["status"] == "ERROR"
+        assert error["id"].startswith("A11Y.CI.INPUT.")
+
+
+def test_invalid_allowlist_json(tmp_path):
+    import json
+    path = tmp_path / "allow.json"
+    path.write_text('{"version": "1", "allow": [{}]}')
+    args = ["gate", "--current", str(FIXTURES / "current_ok.json"), "--allowlist", str(path), "--format", "json"]
+    result = CliRunner().invoke(main, args)
+    assert result.exit_code == 2
+    assert json.loads(result.stdout)["id"] == "A11Y.CI.GATE.ALLOWLIST.INVALID"
+    assert "Missing current scorecard" in CliRunner().invoke(main, ["gate"]).output

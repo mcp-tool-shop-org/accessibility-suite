@@ -23,7 +23,7 @@ No deep accessibility expertise is required — the suite's output tells you wha
 ## Prerequisites
 
 - **Python 3.10+** — for a11y-lint, a11y-ci, and a11y-assist (`python --version`)
-- **Node.js 18+** — for a11y-evidence-engine and a11y-mcp-tools (`node --version`)
+- **Node.js 20.19+** — for a11y-evidence-engine and a11y-mcp-tools (`node --version`)
 - **pip and npm** — Python and Node.js package managers
 - **Basic terminal skills** — you'll run CLI commands and shell scripts
 

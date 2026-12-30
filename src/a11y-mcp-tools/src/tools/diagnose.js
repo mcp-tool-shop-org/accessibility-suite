@@ -10,6 +10,8 @@
  * - Evidence pointers (JSON Pointer / selector / line spans)
  */
 
+const { verifyArtifact } = require("../schemas/artifact.js");
+const { ERROR_CODES } = require("../envelope.js");
 const {
   createEvidenceAnchor,
   nodePointer,
@@ -79,7 +81,7 @@ async function execute(input, bundleStore = {}) {
     return {
       ok: false,
       error: {
-        code: "DIAGNOSIS_FAILED",
+        code: err.code || ERROR_CODES.INVALID_BUNDLE,
         message: err.message,
       },
     };
@@ -110,17 +112,31 @@ async function diagnose(input, bundleStore) {
   let provenanceVerified = false;
   if (integrity.verify_provenance) {
     provenanceVerified = verifyBundleProvenance(evidenceBundle);
+    if (!provenanceVerified) {
+      throw Object.assign(new Error("Bundle provenance verification failed"), {
+        code: ERROR_CODES.PROVENANCE_VERIFICATION_FAILED,
+      });
+    }
   }
 
   // Determine which rules to run
   const include = ruleConfig.include || Object.keys(RULES);
   const exclude = new Set(ruleConfig.exclude || []);
+  if (!include.length || [...include, ...exclude].some(name => !Object.hasOwn(RULES, name))) {
+    throw Object.assign(new Error("Unknown or empty rule selection"), { code: ERROR_CODES.INVALID_INPUT });
+  }
   const activeRules = include.filter((r) => !exclude.has(r) && RULES[r]);
+
+  if (!activeRules.length) throw new Error("At least one rule must be enabled");
 
   // Get artifacts to analyze
   const targetArtifacts = artifactIds
     ? evidenceBundle.artifacts.filter((a) => artifactIds.includes(a.artifact_id))
     : evidenceBundle.artifacts.filter((a) => a.labels.includes("dom-snapshot"));
+
+  if (!targetArtifacts.length || (artifactIds && targetArtifacts.length !== artifactIds.length)) {
+    throw new Error("Capture a DOM snapshot before diagnosis");
+  }
 
   // Run rules and collect findings
   const findings = [];
@@ -129,7 +145,7 @@ async function diagnose(input, bundleStore) {
   for (const artifact of targetArtifacts) {
     // Parse DOM snapshot if needed
     const domData = parseDomArtifact(artifact, evidenceBundle);
-    if (!domData) continue;
+    if (!domData) throw new Error("Invalid DOM snapshot");
 
     for (const ruleName of activeRules) {
       const rule = RULES[ruleName];
@@ -196,36 +212,21 @@ function parseDomArtifact(artifact, bundle) {
     return null;
   }
 
-  // For DOM snapshots, we need the actual content
-  // In a real implementation, this would read from storage
-  // For now, we assume the artifact has embedded content or we find it in bundle
-  try {
-    // Try to find the DOM content (would normally be stored separately)
-    // This is a simplified version for the MCP tool
-    if (artifact._content) {
-      return JSON.parse(artifact._content);
-    }
-
-    // Return a minimal structure for testing
-    return { nodes: [], root: null };
-  } catch {
-    return null;
-  }
+  const snapshot = JSON.parse(artifact.content ?? artifact._content);
+  return Array.isArray(snapshot?.nodes) ? snapshot : null;
 }
 
-/**
- * Verify bundle provenance (simplified).
- */
-function verifyBundleProvenance(bundle) {
-  // Check that provenance record exists and has required fields
-  if (!bundle.provenance) return false;
-  if (!bundle.provenance.methods || bundle.provenance.methods.length === 0)
-    return false;
-  if (!bundle.provenance.inputs || bundle.provenance.inputs.length === 0)
-    return false;
-
-  // In a full implementation, would verify digests
-  return true;
+function verifyBundleProvenance({ artifacts, provenance }) {
+  if (![provenance?.methods, provenance?.inputs, provenance?.outputs, artifacts]
+    .every(items => Array.isArray(items) && items.length)) return false;
+  const outputs = new Set(provenance.outputs);
+  return outputs.size === artifacts.length && provenance.outputs.length === artifacts.length &&
+    artifacts.every(artifact => {
+      const content = artifact.content ?? artifact._content;
+      return outputs.delete(artifact.artifact_id) && typeof content === "string" &&
+        artifact.digest?.alg === "sha256" && artifact.size_bytes === Buffer.byteLength(content) &&
+        verifyArtifact(artifact, content);
+    });
 }
 
 // ============================================================================
@@ -500,11 +501,16 @@ function getTextContent(node, nodes) {
   if (!node.children) return "";
 
   let text = "";
-  for (const child of node.children) {
-    if (child.type === "text") {
-      text += child.content || "";
-    } else if (child.type === "element") {
-      text += getTextContent(child, nodes);
+  const pending = [...node.children].reverse();
+  const seen = new Set();
+  while (pending.length) {
+    const ref = pending.pop();
+    const child = Number.isInteger(ref) ? nodes[ref] : ref;
+    if (!child || seen.has(child)) throw new Error("Invalid DOM child reference");
+    seen.add(child);
+    if (child.type === "text") text += child.content || "";
+    else if (child.children) {
+      for (let i = child.children.length - 1; i >= 0; i--) pending.push(child.children[i]);
     }
   }
   return text;
@@ -546,57 +552,7 @@ const toolDefinition = {
     idempotentHint: true, // deterministic; no environmental side effects
     openWorldHint: false, // closed domain: supplied bundle only, no external access
   },
-  inputSchema: {
-    type: "object",
-    properties: {
-      bundle_id: {
-        type: "string",
-        description: "ID of evidence bundle to diagnose",
-      },
-      bundle: {
-        type: "object",
-        description: "Evidence bundle (alternative to bundle_id)",
-      },
-      artifacts: {
-        type: "array",
-        description: "Specific artifact IDs to analyze (default: all DOM snapshots)",
-        items: { type: "string" },
-      },
-      profile: {
-        type: "string",
-        description: "WCAG profile to check against",
-        enum: ["wcag-2.0-a", "wcag-2.0-aa", "wcag-2.1-aa", "wcag-2.2-aa"],
-        default: "wcag-2.2-aa",
-      },
-      rules: {
-        type: "object",
-        properties: {
-          include: {
-            type: "array",
-            items: { type: "string" },
-          },
-          exclude: {
-            type: "array",
-            items: { type: "string" },
-          },
-        },
-      },
-      output: {
-        type: "object",
-        properties: {
-          format: { type: "string", enum: ["json"] },
-          include_fix_guidance: { type: "boolean" },
-          include_evidence: { type: "boolean" },
-        },
-      },
-      integrity: {
-        type: "object",
-        properties: {
-          verify_provenance: { type: "boolean" },
-        },
-      },
-    },
-  },
+  inputSchema: require("../schemas/tools/a11y.diagnose.request.schema.v0.1.json").properties.input,
 };
 
 module.exports = {

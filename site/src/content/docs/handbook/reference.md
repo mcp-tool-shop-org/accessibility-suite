@@ -63,7 +63,8 @@ All CLI tools in the suite follow this exit code convention:
 | `0` | Success / PASS | The operation completed successfully or the gate passed |
 | `1` | Internal error | An unexpected error in the tool itself |
 | `2` | Input error | Invalid scorecard schema, missing required file, unwritable directory |
-| `3` | Gate failed | Policy violation, regression detected, or expired waiver (a11y-ci only) |
+| `3` | Gate failed | Findings meet the configured threshold, a regression is detected, or a waiver expires |
+| `4` | Provenance failure | Strict ingestion or requested digest verification failed |
 
 ## Error IDs
 

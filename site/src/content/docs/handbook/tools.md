@@ -168,11 +168,11 @@ a11y-assist explain --json error.json --profile screen-reader
 
 ## a11y-evidence-engine
 
-**Provenance scanner.** A headless engine that generates traceable, structured accessibility evidence from HTML files -- not just a list of findings, but screenshots, DOM snapshots, and a manifest with cryptographic integrity.
+**Provenance scanner.** The engine checks local HTML and links each finding to its evidence, digest and envelope.
 
 | Detail | Value |
 |--------|-------|
-| Stack | Node.js 18+ |
+| Stack | Node.js 20.19+ |
 | Package | [npm: @accessibility-suite/evidence-engine](https://www.npmjs.com/package/@accessibility-suite/evidence-engine) |
 | Source | `src/a11y-evidence-engine/` |
 
@@ -190,14 +190,7 @@ a11y-engine scan ./html --out ./results
 
 ### Output
 
-- Screenshots (`.png`)
-- DOM snapshots (`.html`)
-- `.a11y_artifacts/evidence-manifest.json` -- links all artifacts together with SHA-256 hashes
-
-### Best practices
-
-- Store evidence artifacts under `.a11y_artifacts/` (or a subfolder like `.a11y_artifacts/evidence/`)
-- Reference them from `evidence.json` so everything is linked and verifiable
+The output directory contains `findings.json` and one `provenance/<finding_id>/` directory per finding. Keep each record, digest and envelope together when transferring results to `a11y-assist ingest --strict`.
 
 ---
 
@@ -207,7 +200,7 @@ a11y-engine scan ./html --out ./results
 
 | Detail | Value |
 |--------|-------|
-| Stack | Node.js 18+ |
+| Stack | Node.js 20.19+ |
 | Package | [npm: @accessibility-suite/mcp-tools](https://www.npmjs.com/package/@accessibility-suite/mcp-tools) |
 | Source | `src/a11y-mcp-tools/` |
 
@@ -222,10 +215,10 @@ npm install -g @accessibility-suite/mcp-tools
 Start the MCP server:
 
 ```bash
-mcp-server-a11y --evidence-dir .a11y_artifacts
+a11y-mcp
 ```
 
-The server reads `evidence.json` from the artifact directory and exposes it as MCP resources and prompts.
+The server speaks JSON-RPC over stdio. Pass local file or log paths to `a11y.evidence`. For HTML, DOM capture is enabled by default. Use the returned `bundle_id` in the same session or pass the full `bundle` to `a11y.diagnose`. Set `integrity.verify_provenance` to `true` to check all embedded content. Bundles contain source text.
 
 ### MCP tools exposed
 

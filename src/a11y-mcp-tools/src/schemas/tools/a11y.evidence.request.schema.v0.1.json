@@ -41,26 +41,11 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["kind"],
+            "required": ["kind", "path"],
             "properties": {
-              "kind": { "enum": ["file", "url", "cli_log"] },
-              "path": { "type": "string" },
-              "url": { "type": "string" }
-            },
-            "allOf": [
-              {
-                "if": { "properties": { "kind": { "const": "file" } } },
-                "then": { "required": ["path"] }
-              },
-              {
-                "if": { "properties": { "kind": { "const": "cli_log" } } },
-                "then": { "required": ["path"] }
-              },
-              {
-                "if": { "properties": { "kind": { "const": "url" } } },
-                "then": { "required": ["url"] }
-              }
-            ]
+              "kind": { "enum": ["file", "cli_log"] },
+              "path": { "type": "string", "minLength": 1 }
+            }
           }
         },
         "capture": {
@@ -71,8 +56,8 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "canonicalize": { "type": "boolean", "default": true },
-                "strip_dynamic": { "type": "boolean", "default": true }
+                "canonicalize": { "type": "boolean", "default": false },
+                "strip_dynamic": { "type": "boolean", "default": false }
               }
             },
             "dom": {

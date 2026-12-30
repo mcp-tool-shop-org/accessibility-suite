@@ -147,3 +147,13 @@ describe("scan", () => {
     });
   });
 });
+
+it("verifies UTF-8 evidence and rejects changed text", () => {
+  const { emitProvenance, verifyDigest } = require("../src/evidence/prov_emit.js");
+  const { digest } = emitProvenance({ location: { file: "été.html", json_pointer: "/nodes/1" }, evidence: "東京" });
+  const prov = digest["prov.record.v0.1"];
+  const expected = prov.outputs[0]["artifact.v0.1"].digest.value;
+  const evidence = prov.inputs[0]["artifact.v0.1"].content;
+  assert.strictEqual(verifyDigest(evidence, expected), true);
+  assert.strictEqual(verifyDigest({ ...evidence, evidence: "changed" }, expected), false);
+});

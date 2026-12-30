@@ -84,7 +84,7 @@ class TestScanCommand:
 
     def test_scan_no_input(self, runner: CliRunner) -> None:
         result = runner.invoke(main, ["scan"])
-        assert result.exit_code == 1
+        assert result.exit_code == 2
         assert "Must specify" in result.output
 
     def test_scan_disable_rule(self, runner: CliRunner, tmp_path: Path) -> None:
@@ -100,9 +100,9 @@ class TestScanCommand:
     def test_scan_strict_mode(self, runner: CliRunner, sample_file: Path) -> None:
         # Strict mode treats warnings as errors
         result = runner.invoke(main, ["scan", "--strict", str(sample_file)])
-        # If there are warnings, exit code should be 1
+        # If there are warnings, exit code should be 3
         if "WARN" in result.output:
-            assert result.exit_code == 1
+            assert result.exit_code == 3
 
 
 class TestValidateCommand:
@@ -117,14 +117,14 @@ class TestValidateCommand:
         file = tmp_path / "invalid.json"
         file.write_text(json.dumps({"level": "INVALID", "code": "bad", "what": "x"}))
         result = runner.invoke(main, ["validate", str(file)])
-        assert result.exit_code == 1
+        assert result.exit_code == 2
         assert "[ERROR]" in result.output
 
     def test_validate_verbose(self, runner: CliRunner, tmp_path: Path) -> None:
         file = tmp_path / "invalid.json"
         file.write_text(json.dumps({"level": "INVALID", "code": "bad", "what": "x"}))
         result = runner.invoke(main, ["validate", "-v", str(file)])
-        assert result.exit_code == 1
+        assert result.exit_code == 2
         # Verbose should show detailed errors
         assert "level" in result.output.lower() or "code" in result.output.lower()
 
@@ -166,7 +166,7 @@ class TestReportCommand:
     ) -> None:
         output = tmp_path / "report.md"
         result = runner.invoke(main, ["report", str(sample_file), "-o", str(output)])
-        assert result.exit_code == 0 or result.exit_code == 1  # Depends on errors
+        assert result.exit_code in (0, 3)  # Depends on errors
         assert output.exists()
         assert "# Accessibility Report" in output.read_text(encoding="utf-8")
 
@@ -197,3 +197,17 @@ class TestSchemaCommand:
         data = json.loads(result.output)
         assert data["title"] == "CLI Ground Truth Message"
         assert "properties" in data
+
+
+def test_reject_unknown_rule():
+    for flag in ("--enable", "--disable"):
+        result = CliRunner().invoke(main, ["scan", "--stdin", flag, "typo"], input="ok")
+        assert result.exit_code == 2
+        assert "Unknown rule" in result.output
+
+
+def test_missing_inputs_and_findings():
+    for command in ("report", "scorecard"):
+        assert CliRunner().invoke(main, [command]).exit_code == 2
+    result = CliRunner().invoke(main, ["scan", "--stdin", "--strict"], input="ERROR: It failed")
+    assert result.exit_code == 3

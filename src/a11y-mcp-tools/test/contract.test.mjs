@@ -1,11 +1,16 @@
 import test from "node:test";
+import os from "node:os";
+import { spawnSync } from "node:child_process";
+import { handleRequest, handleToolCall } from "../bin/server.js";
+import { createDomSnapshot } from "../src/tools/evidence.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
-const ROOT = process.cwd();
+import { fileURLToPath } from "node:url";
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
 
 function readJson(relPath) {
   const p = path.join(ROOT, relPath);
@@ -151,4 +156,60 @@ test("All fixtures use consistent envelope version", () => {
     const data = readJson(f);
     assert.equal(data.mcp.envelope, "mcp.envelope_v0_1", `${f} has wrong envelope version`);
   }
+});
+
+test("live capture and diagnosis return schema-valid evidence and verify content", async t => {
+  const ajv = makeAjv();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "capture-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, "résumé.html");
+  fs.writeFileSync(file, '<html><body><img src="x"><button><span>Café</span></button></body></html>');
+  async function call(name, args, failed = false) {
+    const { result } = await handleToolCall(1, { name, arguments: args });
+    assert.equal(result.isError, failed, result.content[0].text.slice(0, 400));
+    const value = JSON.parse(result.content[0].text);
+    validateOrThrow(ajv, "tools/" + name + ".response.schema.v0.1.json", value, name);
+    return value;
+  }
+  const { bundle } = (await call("a11y.evidence", { targets: [{ kind: "file", path: file }] })).result;
+  await call("a11y.evidence", { targets: [file, file].map(path => ({ kind: "file", path })) }, true);
+  const noDom = await call("a11y.evidence", { targets: [{ kind: "file", path: file }], capture: { dom: { snapshot: false } } });
+  await call("a11y.diagnose", { bundle_id: noDom.result.bundle.bundle_id }, true);
+  const integrity = { verify_provenance: true };
+  const { diagnosis } = (await call("a11y.diagnose", { bundle_id: bundle.bundle_id, integrity })).result;
+  assert.equal(diagnosis.provenance.verified, true);
+  assert.equal(diagnosis.summary.findings_total, 2);
+  for (const artifact of bundle.artifacts) {
+    const original = artifact.content;
+    artifact.content = original.replace("Café", "Théxx");
+    const failed = await call("a11y.diagnose", { bundle, integrity }, true);
+    assert.equal(failed.error.code, "PROVENANCE_VERIFICATION_FAILED");
+    artifact.content = original;
+  }
+  for (const args of [{}, { targets: [] }, { targets: [{ kind: "file" }] }, { targets: [{ kind: "url" }] }]) {
+    assert.equal((await call("a11y.evidence", args, true)).error.code, "INVALID_INPUT");
+  }
+  await call("a11y.diagnose", { bundle, rules: { include: ["typo"] } }, true);
+  await call("a11y.diagnose", { bundle_id: "missing" }, true);
+  await call("a11y.diagnose", {}, true);
+  await call("a11y.evidence", { targets: [{ kind: "file", path: file + ".missing" }] }, true);
+});
+
+test("stdio emits no notification frame and returns the following response", async () => {
+  const notification = { jsonrpc: "2.0", method: "notifications/initialized" };
+  assert.equal(await handleRequest(notification), null);
+  const frames = [{ ...notification, id: 0, method: "initialize" }, notification,
+    { ...notification, id: 1, method: "tools/list" }];
+  const run = spawnSync(process.execPath, [path.join(ROOT, "bin/server.js")], {
+    input: frames.map(f => JSON.stringify(f)).join("\n") + "\n", encoding: "utf8", timeout: 10000,
+  });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(run.stdout.trim().split("\n").map(line => JSON.parse(line).id), [0, 1]);
+});
+
+test("nested snapshots store a single node table", () => {
+  const snapshot = createDomSnapshot("<div>".repeat(300) + "é" + "</div>".repeat(300));
+  assert.equal(snapshot.nodes.length, 301);
+  assert.deepEqual(snapshot.nodes[0].children, [1]);
+  assert.ok(Buffer.byteLength(JSON.stringify(snapshot)) < 60000);
 });

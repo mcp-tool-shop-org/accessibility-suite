@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Run all sub-project tests from the monorepo root.
-# Requires: Python 3.10+, Node.js 18+, pip, npm
+# Requires: Python 3.10+, Node.js 20.19+, pip, npm
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PASS=0
@@ -21,16 +21,11 @@ run_python() {
   python -m pip install -q --require-hashes -r "$ROOT_DIR/requirements/ci.txt" 2>/dev/null
   uv pip install -q --no-deps --no-build-isolation -e . 2>/dev/null
 
-  if pytest --collect-only > /dev/null 2>&1; then
-    if pytest -W error -q; then
-      PASS=$((PASS + 1))
-    else
-      FAIL=$((FAIL + 1))
-      FAILED+=("$project")
-    fi
-  else
-    echo "    (no tests found, skipping)"
+  if python -m pytest -W error -q; then
     PASS=$((PASS + 1))
+  else
+    FAIL=$((FAIL + 1))
+    FAILED+=("$project")
   fi
 
   deactivate 2>/dev/null || true

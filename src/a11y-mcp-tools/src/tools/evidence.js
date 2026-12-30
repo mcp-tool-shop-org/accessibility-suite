@@ -54,7 +54,8 @@ async function execute(input) {
 async function captureEvidence(input) {
   const { targets = [], capture = {}, labels = [] } = input;
 
-  const bundleId = `bundle:${crypto.randomUUID()}`;
+  const uuid = crypto.randomUUID();
+  const bundleId = `bundle:${uuid.slice(0, -8)}:${uuid.slice(-8)}`;
   const artifacts = [];
   const methods = [];
   const inputPaths = [];
@@ -69,10 +70,13 @@ async function captureEvidence(input) {
     } else if (target.kind === "cli_log") {
       const logArtifact = await captureCliLog(target, labels);
       artifacts.push(logArtifact);
-    } else if (target.kind === "url") {
-      // URL fetching would go here (not implemented in v0.1.0)
-      throw new Error(`URL capture not yet implemented: ${target.url}`);
+    } else {
+      throw new Error("Expected a local file or CLI log.");
     }
+  }
+
+  if (new Set(artifacts.map(a => a.artifact_id)).size !== artifacts.length) {
+    throw new Error("Duplicate artifact IDs. Use distinct target basenames.");
   }
 
   // Track methods used
@@ -106,7 +110,7 @@ async function captureEvidence(input) {
     bundle_id: bundleId,
     artifacts,
     provenance,
-    environment,
+    ...(environment && { environment }),
     labels,
     created_at: new Date().toISOString(),
   };
@@ -149,13 +153,13 @@ async function captureFile(target, capture, globalLabels) {
     artifacts.push(htmlArtifact);
 
     // Create DOM snapshot if requested
-    if (capture.dom?.snapshot) {
+    if (capture.dom?.snapshot !== false) {
       const domSnapshot = createDomSnapshot(content, capture.dom);
       const domArtifact = createArtifact({
         id: artifactId("dom", baseName),
         mediaType: "application/json",
         locator: { kind: "derived", from: htmlArtifact.artifact_id },
-        content: JSON.stringify(domSnapshot, null, 2),
+        content: JSON.stringify(domSnapshot),
         labels: ["derived", "dom-snapshot", ...globalLabels],
       });
       artifacts.push(domArtifact);
@@ -293,7 +297,7 @@ function createDomSnapshot(html, options = {}) {
         nodes.push(node);
 
         if (stack.length > 0) {
-          stack[stack.length - 1].children.push(node);
+          stack[stack.length - 1].children.push(node.index);
         }
 
         stack.push(node);
@@ -307,7 +311,7 @@ function createDomSnapshot(html, options = {}) {
             index: nodes.length,
           };
           nodes.push(textNode);
-          stack[stack.length - 1].children.push(textNode);
+          stack[stack.length - 1].children.push(textNode.index);
         }
       },
       onclosetag() {
@@ -326,7 +330,7 @@ function createDomSnapshot(html, options = {}) {
 
   return {
     nodes,
-    root: nodes.find((n) => n.type === "element" && n.tagName === "html") || nodes[0],
+    root: nodes.find((n) => n.tagName === "html")?.index ?? nodes[0]?.index ?? null,
   };
 }
 
@@ -367,7 +371,7 @@ function captureEnvironment(include) {
 
   if (include.includes("tool_versions")) {
     env.tool_versions = {
-      "a11y-mcp-tools": "0.1.0",
+      "a11y-mcp-tools": require("../../package.json").version,
     };
   }
 
@@ -419,68 +423,7 @@ const toolDefinition = {
     idempotentHint: true, // no environmental side effects across repeated calls
     openWorldHint: false, // closed domain: local files only, no external/network access
   },
-  inputSchema: {
-    type: "object",
-    properties: {
-      targets: {
-        type: "array",
-        description: "Files or URLs to capture",
-        items: {
-          type: "object",
-          properties: {
-            kind: {
-              type: "string",
-              enum: ["file", "cli_log", "url"],
-            },
-            path: { type: "string" },
-            url: { type: "string" },
-          },
-          required: ["kind"],
-        },
-      },
-      capture: {
-        type: "object",
-        description: "Capture options",
-        properties: {
-          html: {
-            type: "object",
-            properties: {
-              canonicalize: { type: "boolean" },
-              strip_dynamic: { type: "boolean" },
-            },
-          },
-          dom: {
-            type: "object",
-            properties: {
-              snapshot: { type: "boolean" },
-              include_css_selectors: { type: "boolean" },
-            },
-          },
-          environment: {
-            type: "object",
-            properties: {
-              include: {
-                type: "array",
-                items: { type: "string" },
-              },
-            },
-          },
-        },
-      },
-      integrity: {
-        type: "object",
-        properties: {
-          hash: { type: "string", enum: ["sha256"] },
-          verify_provenance: { type: "boolean" },
-        },
-      },
-      labels: {
-        type: "array",
-        items: { type: "string" },
-      },
-    },
-    required: ["targets"],
-  },
+  inputSchema: require("../schemas/tools/a11y.evidence.request.schema.v0.1.json").properties.input,
 };
 
 module.exports = {

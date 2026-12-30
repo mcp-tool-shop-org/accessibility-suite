@@ -3,7 +3,7 @@
   "allow": [
     {
       "finding_id": "CLI.COLOR.ONLY",
-      "expires": "2026-12-31",
+      "expires": "{{expires}}",
       "reason": "Temporary suppression for legacy output. Tracked in issue #12.",
       "owner": "VisualTeam"
     }

@@ -10,7 +10,7 @@ This guide walks you through installing the Accessibility Suite tools and runnin
 ## Prerequisites
 
 - **Python 3.10+** for a11y-lint, a11y-ci, and a11y-assist
-- **Node.js 18+** for a11y-evidence-engine and a11y-mcp-tools
+- **Node.js 20.19+** for a11y-evidence-engine and a11y-mcp-tools
 - **pip** and **npm** available on your PATH
 
 ## Option A: Install from package registries

@@ -6,8 +6,8 @@
  *
  * Maps directly to MCP tool calls with standard exit codes:
  *   0 = success, no findings at/above --fail-on
- *   2 = success, findings exist (but not a tool failure)
- *   3 = capture/validation failure (bad input, schema fail, etc.)
+ *   3 = success, findings exist (but not a tool failure)
+ *   2 = capture/validation failure (bad input, schema fail, etc.)
  *   4 = provenance verification failed (digest mismatch)
  */
 
@@ -24,8 +24,8 @@ const VERSION = "0.2.0";
 
 // Exit codes (CI-native)
 const EXIT_OK = 0;              // Success, no findings
-const EXIT_FINDINGS = 2;        // Success, findings exist
-const EXIT_VALIDATION = 3;      // Capture/validation failure
+const EXIT_FINDINGS = 3;        // Success, findings exist
+const EXIT_VALIDATION = 2;      // Capture/validation failure
 const EXIT_PROVENANCE = 4;      // Provenance verification failed
 
 /**
@@ -69,7 +69,11 @@ function parseArgs(args) {
         result.flags[key] = true;
         i++;
       } else {
-        result.flags[key] = nextArg;
+        if (key === "target" || key === "label") {
+          (result.flags[key] ??= []).push(nextArg);
+        } else {
+          result.flags[key] = nextArg;
+        }
         i += 2;
       }
     } else if (arg.startsWith("-")) {
@@ -118,7 +122,7 @@ DIAGNOSE OPTIONS:
   --exclude <rules>     Comma-separated rules to exclude
   --fix                 Include fix guidance in findings
   --verify-provenance   Verify artifact digests before diagnosis
-  --fail-on <severity>  Exit 2 if findings at/above severity (default: low)
+  --fail-on <severity>  Exit 3 if findings at/above severity (default: low)
   --out <path>          Output diagnosis to file (default: stdout)
   --envelope            Wrap output in MCP envelope
 
@@ -130,8 +134,8 @@ GLOBAL OPTIONS:
 
 EXIT CODES:
   0  Success (no findings at/above --fail-on)
-  2  Findings exist (tool succeeded, but issues found)
-  3  Capture/validation failure (bad input, schema error)
+  3  Findings exist (tool succeeded, but issues found)
+  2  Capture/validation failure (bad input, schema error)
   4  Provenance verification failed (digest mismatch)
 
 EXAMPLES:
@@ -250,7 +254,7 @@ async function handleEvidence(flags, positional) {
     console.log(output);
   }
 
-  process.exit(EXIT_OK);
+  process.exitCode = EXIT_OK;
 }
 
 /**
@@ -395,11 +399,12 @@ async function handleDiagnose(flags, positional) {
 
     if (failingCount > 0) {
       console.error(`Found ${failingCount} issue(s) at/above '${failOn}' severity`);
-      process.exit(EXIT_FINDINGS);
+      process.exitCode = EXIT_FINDINGS;
+      return;
     }
   }
 
-  process.exit(EXIT_OK);
+  process.exitCode = EXIT_OK;
 }
 
 /**
@@ -415,7 +420,19 @@ async function main() {
 
   const { command, flags, positional } = parseArgs(args);
 
-  // Global flags
+  const global = ["json", "envelope", "help", "h", "version", "v"];
+  const allowed = command === "evidence"
+    ? ["target", "label", "dom-snapshot", "canonicalize", "strip-dynamic", "out"]
+    : ["bundle", "profile", "rules", "exclude", "fail-on", "fix", "verify-provenance", "out"];
+  const booleans = [...global, "dom-snapshot", "canonicalize", "strip-dynamic", "fix", "verify-provenance"];
+  for (const [key, value] of Object.entries(flags)) {
+    if ((!global.includes(key) && !allowed.includes(key)) || (value === true && !booleans.includes(key))) {
+      throw new Error(`${ERROR_CODES.INVALID_INPUT}: Invalid flag or missing value --${key}`);
+    }
+  }
+  if (flags["fail-on"] && !["low", "medium", "high", "critical"].includes(flags["fail-on"])) {
+    throw new Error(`${ERROR_CODES.INVALID_INPUT}: Unknown severity`);
+  }
   if (flags.help || flags.h) {
     printHelp();
     process.exit(EXIT_OK);

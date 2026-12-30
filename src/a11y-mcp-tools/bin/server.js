@@ -23,13 +23,21 @@ const {
 } = require("../src/envelope.js");
 
 // In-memory bundle store for the session
-const bundleStore = {};
+const bundleStore = Object.create(null);
+const Ajv = require("ajv/dist/2020");
+const ajv = new Ajv({ strictRequired: false });
+const validators = new Map([
+  ["a11y.evidence", ajv.compile(require("../src/schemas/tools/a11y.evidence.request.schema.v0.1.json"))],
+  ["a11y.diagnose", ajv.compile(require("../src/schemas/tools/a11y.diagnose.request.schema.v0.1.json"))],
+]);
+const version = require("../package.json").version;
 
 /**
  * Handle incoming MCP request.
  */
 async function handleRequest(request) {
   const { id, method, params } = request;
+  if (id === undefined) return null;
 
   try {
     switch (method) {
@@ -44,7 +52,7 @@ async function handleRequest(request) {
             },
             serverInfo: {
               name: "a11y-mcp-tools",
-              version: "0.2.0",
+              version,
             },
           },
         };
@@ -92,12 +100,19 @@ async function handleRequest(request) {
  * Handle tool call with envelope support.
  */
 async function handleToolCall(id, params) {
-  const { name, arguments: args } = params;
+  const { name, arguments: args } = params ?? {};
 
   // Normalize to envelope format (supports both raw and envelope input)
   const envelope = normalizeRequest(args, name);
   const requestId = envelope.mcp?.request_id || generateRequestId();
-  const input = envelope.input || args;
+  const validate = validators.get(name);
+  if (validate && !validate(envelope)) {
+    const error = createErrorEnvelope(requestId, name, ERROR_CODES.INVALID_INPUT, ajv.errorsText(validate.errors));
+    return { jsonrpc: "2.0", id, result: {
+      isError: true, content: [{ type: "text", text: JSON.stringify(error) }],
+    } };
+  }
+  const input = envelope.input;
 
   let result;
   let responseEnvelope;
@@ -173,10 +188,11 @@ async function handleToolCall(id, params) {
       jsonrpc: "2.0",
       id,
       result: {
+        isError: !responseEnvelope?.mcp.ok,
         content: [
           {
             type: "text",
-            text: JSON.stringify(responseEnvelope, null, 2),
+            text: JSON.stringify(responseEnvelope),
           },
         ],
       },
@@ -193,6 +209,7 @@ async function handleToolCall(id, params) {
       jsonrpc: "2.0",
       id,
       result: {
+        isError: true,
         content: [
           {
             type: "text",
@@ -214,7 +231,7 @@ async function main() {
     terminal: false,
   });
 
-  console.error("a11y-mcp-tools server started (v0.2.0, envelope: " + ENVELOPE_VERSION + ")");
+  console.error("a11y-mcp-tools server started (v" + version + ", envelope: " + ENVELOPE_VERSION + ")");
 
   for await (const line of rl) {
     if (!line.trim()) continue;
@@ -222,7 +239,7 @@ async function main() {
     try {
       const request = JSON.parse(line);
       const response = await handleRequest(request);
-      console.log(JSON.stringify(response));
+      if (response !== null) console.log(JSON.stringify(response));
     } catch (err) {
       console.error("Parse error:", err.message);
       console.log(

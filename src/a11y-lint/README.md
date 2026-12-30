@@ -249,7 +249,7 @@ markdown = render_report_md(messages, title="My Report")
     ./your-cli --help > cli_output.txt 2>&1 || true
 
     # Lint for accessibility issues
-    # Exit code 1 = errors found, 0 = clean
+    # Exit code 3 = errors found, 0 = clean
     a11y-lint scan cli_output.txt
 
     # Or strict mode (warnings = errors)
