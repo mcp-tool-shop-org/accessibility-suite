@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Dangling aria-labelledby Corpus</title></head>
+<body>
+  <main>
+    <span id="empty-lbl">   </span>
+    <input type="email" aria-labelledby="empty-lbl">
+    <button type="button" aria-labelledby="missing-button-label"></button>
+  </main>
+</body>
+</html>
