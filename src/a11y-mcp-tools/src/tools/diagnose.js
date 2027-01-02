@@ -11,6 +11,7 @@
  */
 
 const { verifyArtifact } = require("../schemas/artifact.js");
+const { createDomSnapshot } = require("./evidence.js");
 const { ERROR_CODES } = require("../envelope.js");
 const {
   createEvidenceAnchor,
@@ -217,16 +218,59 @@ function parseDomArtifact(artifact, bundle) {
 }
 
 function verifyBundleProvenance({ artifacts, provenance }) {
-  if (![provenance?.methods, provenance?.inputs, provenance?.outputs, artifacts]
-    .every(items => Array.isArray(items) && items.length)) return false;
+  if (
+    ![provenance?.methods, provenance?.inputs, provenance?.outputs, artifacts].every(
+      (items) => Array.isArray(items) && items.length
+    )
+  ) {
+    return false;
+  }
   const outputs = new Set(provenance.outputs);
-  return outputs.size === artifacts.length && provenance.outputs.length === artifacts.length &&
-    artifacts.every(artifact => {
-      const content = artifact.content ?? artifact._content;
-      return outputs.delete(artifact.artifact_id) && typeof content === "string" &&
-        artifact.digest?.alg === "sha256" && artifact.size_bytes === Buffer.byteLength(content) &&
-        verifyArtifact(artifact, content);
-    });
+  if (outputs.size !== artifacts.length || provenance.outputs.length !== artifacts.length) {
+    return false;
+  }
+  const byId = new Map();
+  for (const artifact of artifacts) {
+    const content = artifact.content ?? artifact._content;
+    if (
+      !outputs.delete(artifact.artifact_id) ||
+      typeof content !== "string" ||
+      artifact.digest?.alg !== "sha256" ||
+      artifact.size_bytes !== Buffer.byteLength(content) ||
+      !verifyArtifact(artifact, content)
+    ) {
+      return false;
+    }
+    byId.set(artifact.artifact_id, { artifact, content });
+  }
+  // Cross-check derived DOM snapshots against their parent HTML source artifact when both are present
+  for (const { artifact, content } of byId.values()) {
+    if (
+      artifact.labels?.includes("dom-snapshot") &&
+      artifact.locator?.kind === "derived" &&
+      artifact.locator.from
+    ) {
+      const parent = byId.get(artifact.locator.from);
+      if (parent && parent.artifact.media_type === "text/html") {
+        let parsedDom;
+        try {
+          parsedDom = JSON.parse(content);
+        } catch {
+          return false;
+        }
+        const hasSelectors =
+          Array.isArray(parsedDom?.nodes) &&
+          parsedDom.nodes.some((n) => n?.type === "element" && n.selector !== undefined);
+        const expected = JSON.stringify(
+          createDomSnapshot(parent.content, { include_css_selectors: hasSelectors })
+        );
+        if (content !== expected) {
+          return false;
+        }
+      }
+    }
+  }
+  return true;
 }
 
 // ============================================================================
@@ -475,15 +519,31 @@ function fixInputMissingLabel(finding, domData) {
 // HELPERS
 // ============================================================================
 
+const _diagnoseIdIndex = new WeakMap();
+
+function getDiagnoseIdSet(nodes) {
+  let idSet = _diagnoseIdIndex.get(nodes);
+  if (!idSet) {
+    idSet = new Set();
+    for (let i = 0; i < nodes.length; i++) {
+      const id = nodes[i]?.attrs?.id;
+      if (id) idSet.add(id);
+    }
+    _diagnoseIdIndex.set(nodes, idSet);
+  }
+  return idSet;
+}
+
 function hasAccessibleName(node, nodes) {
   // Check aria-label
   if (node.attrs?.["aria-label"]?.trim()) return true;
 
-  // Check aria-labelledby
+  // Check aria-labelledby (O(1) per referenced ID via cached index)
   if (node.attrs?.["aria-labelledby"]) {
+    const idSet = getDiagnoseIdSet(nodes);
     const ids = node.attrs["aria-labelledby"].split(/\s+/);
     for (const id of ids) {
-      if (nodes.some((n) => n.attrs?.id === id)) return true;
+      if (id && idSet.has(id)) return true;
     }
   }
 
@@ -559,5 +619,7 @@ module.exports = {
   execute,
   toolDefinition,
   diagnose,
+  verifyBundleProvenance,
+  hasAccessibleName,
   RULES,
 };

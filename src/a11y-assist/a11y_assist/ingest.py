@@ -87,6 +87,32 @@ def load_findings(findings_path: Path) -> Dict[str, Any]:
 REQUIRED_PROVENANCE_FIELDS = ("finding_id", "rule_id", "severity", "message", "location")
 
 
+def _resolve_contained_bundle_path(base_dir: Path, ref_path: str) -> Path:
+    """Resolve an evidence_ref path strictly inside ``base_dir``, rejecting traversal and symlinks."""
+    if "\x00" in ref_path:
+        raise ValueError("NUL byte in evidence_ref path")
+    normalized = ref_path.replace("\\", "/")
+    raw = Path(normalized)
+    if raw.is_absolute() or (len(normalized) >= 2 and normalized[1] == ":"):
+        raise ValueError(f"Absolute evidence_ref path rejected: {ref_path}")
+    if ".." in raw.parts:
+        raise ValueError(f"Path traversal rejected in evidence_ref: {ref_path}")
+
+    resolved_base = base_dir.resolve()
+    cursor = base_dir
+    for part in raw.parts:
+        if part in ("", "."):
+            continue
+        cursor = cursor / part
+        if cursor.is_symlink():
+            raise ValueError(f"Symlink rejected in evidence_ref: {ref_path}")
+
+    resolved_target = cursor.resolve()
+    if not resolved_target.is_relative_to(resolved_base):
+        raise ValueError(f"evidence_ref escapes bundle directory: {ref_path}")
+    return resolved_target
+
+
 def verify_provenance(
     finding: Dict[str, Any], base_dir: Path
 ) -> Tuple[bool, Optional[str]]:
@@ -101,20 +127,26 @@ def verify_provenance(
     if not isinstance(evidence_ref, dict) or not evidence_ref:
         return False, f"{finding.get('finding_id', 'unknown')}: Missing evidence_ref"
 
-    # Check all files exist
+    # Confine and verify all referenced files strictly inside base_dir
+    resolved_paths: Dict[str, Path] = {}
     for key in ["record", "digest", "envelope"]:
         ref_path = evidence_ref.get(key)
         if not isinstance(ref_path, str) or not ref_path:
             return False, f"{finding.get('finding_id')}: Missing {key} reference"
 
-        full_path = base_dir / ref_path
-        if not full_path.exists():
+        try:
+            full_path = _resolve_contained_bundle_path(base_dir, ref_path)
+        except ValueError as exc:
+            return False, f"{finding.get('finding_id')}: {exc}"
+
+        if not full_path.exists() or not full_path.is_file():
             return False, f"{finding.get('finding_id')}: File not found: {ref_path}"
+        resolved_paths[key] = full_path
 
     # Verify digest matches canonical evidence
     try:
-        record_path = base_dir / evidence_ref["record"]
-        digest_path = base_dir / evidence_ref["digest"]
+        record_path = resolved_paths["record"]
+        digest_path = resolved_paths["digest"]
 
         with open(record_path, "r", encoding="utf-8") as f:
             record = json.load(f)
@@ -152,7 +184,7 @@ def verify_provenance(
                 f"{finding.get('finding_id')}: Digest mismatch (expected {expected_digest[:16]}..., got {actual_digest[:16]}...)",
             )
 
-        envelope_path = base_dir / evidence_ref["envelope"]
+        envelope_path = resolved_paths["envelope"]
         envelope = json.loads(envelope_path.read_text(encoding="utf-8"))["mcp.envelope.v0.1"]
         inputs = envelope["provenance"]["prov.record.v0.1"]["inputs"]
         if inputs[0]["artifact.v0.1"]["digest"] != digest:

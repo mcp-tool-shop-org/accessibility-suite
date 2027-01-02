@@ -22,8 +22,57 @@ const {
   normalizeRequest,
 } = require("../src/envelope.js");
 
-// In-memory bundle store for the session
-const bundleStore = Object.create(null);
+// Bounded LRU in-memory bundle store for the session (prevents unbounded heap growth)
+const DEFAULT_MAX_STORED_BUNDLES = 128;
+const parsedMaxBundles = Number.parseInt(process.env.A11Y_MAX_BUNDLES || "", 10);
+const MAX_STORED_BUNDLES =
+  Number.isInteger(parsedMaxBundles) && parsedMaxBundles > 0
+    ? parsedMaxBundles
+    : DEFAULT_MAX_STORED_BUNDLES;
+
+const bundleStoreMap = new Map();
+const bundleStore = new Proxy(Object.create(null), {
+  get(_target, prop) {
+    if (typeof prop !== "string") return undefined;
+    const val = bundleStoreMap.get(prop);
+    if (val !== undefined) {
+      bundleStoreMap.delete(prop);
+      bundleStoreMap.set(prop, val);
+    }
+    return val;
+  },
+  set(_target, prop, value) {
+    if (typeof prop !== "string") return false;
+    storeBundle(prop, value);
+    return true;
+  },
+  has(_target, prop) {
+    return typeof prop === "string" && bundleStoreMap.has(prop);
+  },
+  deleteProperty(_target, prop) {
+    return typeof prop === "string" && bundleStoreMap.delete(prop);
+  },
+  ownKeys() {
+    return Array.from(bundleStoreMap.keys());
+  },
+  getOwnPropertyDescriptor(_target, prop) {
+    if (typeof prop === "string" && bundleStoreMap.has(prop)) {
+      return { enumerable: true, configurable: true, value: bundleStoreMap.get(prop) };
+    }
+    return undefined;
+  },
+});
+
+function storeBundle(bundleId, bundle, maxEntries = MAX_STORED_BUNDLES) {
+  if (bundleStoreMap.has(bundleId)) {
+    bundleStoreMap.delete(bundleId);
+  }
+  bundleStoreMap.set(bundleId, bundle);
+  while (bundleStoreMap.size > maxEntries) {
+    const oldestKey = bundleStoreMap.keys().next().value;
+    bundleStoreMap.delete(oldestKey);
+  }
+}
 const Ajv = require("ajv/dist/2020");
 const ajv = new Ajv({ strictRequired: false });
 const validators = new Map([
@@ -270,4 +319,8 @@ module.exports = {
   handleRequest,
   handleToolCall,
   tools,
+  bundleStore,
+  bundleStoreMap,
+  storeBundle,
+  MAX_STORED_BUNDLES,
 };

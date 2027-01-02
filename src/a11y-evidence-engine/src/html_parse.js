@@ -2,6 +2,8 @@
 
 const { Parser } = require("htmlparser2");
 
+const _idIndexCache = new WeakMap();
+
 /**
  * Parse HTML and build a flat nodes[] array in document order.
  * Each node has a stable index for JSON pointer references.
@@ -11,6 +13,7 @@ const { Parser } = require("htmlparser2");
  */
 function parseHtml(html) {
   const nodes = [];
+  const idIndex = new Map();
   const stack = [];
   let root = null;
 
@@ -27,6 +30,9 @@ function parseHtml(html) {
         };
 
         nodes.push(node);
+        if (node.attrs.id && !idIndex.has(node.attrs.id)) {
+          idIndex.set(node.attrs.id, node);
+        }
 
         if (node.parent) {
           node.parent.children.push(node);
@@ -67,6 +73,7 @@ function parseHtml(html) {
   parser.write(html);
   parser.end();
 
+  _idIndexCache.set(nodes, idIndex);
   return { nodes, root };
 }
 
@@ -100,13 +107,25 @@ function findElements(nodes, predicate) {
 }
 
 /**
- * Find element by ID.
+ * Find element by ID in O(1) amortized time using a WeakMap-backed index.
  * @param {Array} nodes - Flat nodes array
  * @param {string} id - Element ID
  * @returns {Object|null}
  */
 function getElementById(nodes, id) {
-  return nodes.find((n) => n.type === "element" && n.attrs.id === id) || null;
+  if (!Array.isArray(nodes) || !id) return null;
+  let idIndex = _idIndexCache.get(nodes);
+  if (!idIndex) {
+    idIndex = new Map();
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (n && n.type === "element" && n.attrs?.id && !idIndex.has(n.attrs.id)) {
+        idIndex.set(n.attrs.id, n);
+      }
+    }
+    _idIndexCache.set(nodes, idIndex);
+  }
+  return idIndex.get(id) || null;
 }
 
 module.exports = {

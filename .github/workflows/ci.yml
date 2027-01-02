@@ -158,13 +158,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
           cache-dependency-path: src/${{ matrix.project }}/package-lock.json
 
       - name: Install dependencies
         working-directory: src/${{ matrix.project }}
         run: npm ci
+
+      - name: Syntax check JavaScript sources
+        working-directory: src/${{ matrix.project }}
+        run: |
+          find src bin -type f \( -name '*.js' -o -name '*.mjs' \) 2>/dev/null | xargs -r -n1 node --check
 
       - name: Run tests
         working-directory: src/${{ matrix.project }}
@@ -173,6 +178,14 @@ jobs:
       - name: Audit dependencies
         working-directory: src/${{ matrix.project }}
         run: npm audit --audit-level=moderate
+
+      - name: Audit and build docs site
+        if: matrix.project == 'a11y-mcp-tools'
+        working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm audit --audit-level=high
+          npm run build
 
   # ── Integration fixture verification for a11y-ci ──────────────────
   gate-verification:

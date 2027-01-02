@@ -1,22 +1,19 @@
 # accessibility-suite: how it works
 
-Mapped at 2027-01-02 from commit 586b9ac by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 757162c by Atlas 1.28.0.
 
 ## What this is
 
-18 parts, mostly Python (80 files), JavaScript (33), HTML (7), shell (3), CSS (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 13 doors; the busiest is CI, which reaches 8 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.
+18 parts, mostly Python (83 files), JavaScript (35), HTML (7), shell (3), CSS (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 13 doors; the busiest is CI, which reaches 9 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.
 
-## What changed since 2026-12-08 (507f8f7)
+## What changed since 2027-01-02 (586b9ac)
 
-- src/a11y-ci/tests/fixtures/ is now also read by src/a11y-ci/tests/test_polish.py.
-- src/a11y-ci/tests/fixtures/current_fail.json is now also read by src/a11y-ci/tests/test_polish.py.
-- src/a11y-ci/tests/fixtures/current_failures_many.json is now read by src/a11y-ci/tests/test_polish.py.
-- And 3 more new writers and readers of places.
-- 45 files changed content, across 8 parts.
+- CI now also runs site/astro.config.mjs, site/src/ and src/a11y-mcp-tools/test/wave-g10-security-and-lru.test.js.
+- 5 files added and 11 changed content, across 6 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 17 paths; or by hand. Runs scripts/install_local_py.sh, scripts/verify_handbooks.py, src/a11y-ci/a11y_ci/cli.py and 42 more; checks fuzz/, src/a11y-assist/, src/a11y-ci/ and 17 more.
+1. **CI.** On a pull request to main; on a push to main touching 17 paths; or by hand. Runs scripts/install_local_py.sh, scripts/verify_handbooks.py, src/a11y-ci/a11y_ci/cli.py and 50 more; checks fuzz/, src/a11y-assist/, src/a11y-ci/ and 18 more.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **Fuzz.** By hand. Runs scripts/install_local_py.sh.
 4. **Publish to npm.** By hand. Runs scripts/verify.sh.
@@ -32,7 +29,7 @@ Mapped at 2027-01-02 from commit 586b9ac by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs src/a11y-ci/a11y_ci/cli.py and src/a11y-ci/tests/ in a11y-ci, src/a11y-lint/a11y_lint/cli.py and src/a11y-lint/tests/ in a11y-lint, scripts/install_local_py.sh and scripts/verify_handbooks.py in scripts, tests/test_fuzz_corpus.py in tests, src/a11y-assist/tests/ in a11y-assist, and 7 files in 2 more parts; it checks src/a11y-assist/ in a11y-assist, src/a11y-ci/ in a11y-ci, src/a11y-lint/ in a11y-lint, fuzz/ in fuzz and tests/ in tests.
+1. The workflow runs src/a11y-ci/a11y_ci/cli.py and src/a11y-ci/tests/ in a11y-ci, src/a11y-lint/a11y_lint/cli.py and src/a11y-lint/tests/ in a11y-lint, scripts/install_local_py.sh and scripts/verify_handbooks.py in scripts, tests/test_fuzz_corpus.py in tests, src/a11y-assist/tests/ in a11y-assist, and 12 files in 3 more parts; it checks src/a11y-assist/ in a11y-assist, src/a11y-ci/ in a11y-ci, src/a11y-lint/ in a11y-lint, fuzz/ in fuzz and tests/ in tests.
 2. When run by hand, it writes to docs/baselines/a11y.scorecard.json.
 3. It writes to src/a11y-ci/report.json, which is not tracked.
 
@@ -74,6 +71,7 @@ Only CI itself reads what it writes.
 - **a11y-mcp-tools** is imported by no other part and sits on the path of 3 doors.
 - **scripts** is imported by no other part and sits on the path of 3 doors.
 - **a11y-evidence-engine** is imported by no other part and sits on the path of 2 doors.
+- **the site** is imported by no other part and sits on the path of 2 doors.
 
 tools holds only PowerShell files, which this map does not read, so what uses it cannot be seen.
 
@@ -117,9 +115,9 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 4 imports could not be resolved: `tests/test_fuzz_corpus.py` imports `fuzz_a11y_assist`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_ci`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_lint`, which is no module on its import path and no declared dependency; and 1 more.
-- 4 reads use paths built at run time and are not named here.
+- 8 reads use paths built at run time and are not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
-- 19 writes and 30 reads go to a path their caller passes, not to this repository.
+- 19 writes and 29 reads go to a path their caller passes, not to this repository.
 - 1 write and 1 read go to the home directory (.a11y-assist/), not to this repository.
 - 1 read goes to the directory the command is run in (spec/) or a path its caller passes, not to this repository.
 - 1 read goes to the directory the command is run in (spec/), not to this repository.
