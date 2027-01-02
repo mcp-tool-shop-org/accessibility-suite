@@ -10,7 +10,7 @@ Rules:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set
 
 from .allowlist import Allowlist
 from .severity import (
@@ -19,6 +19,7 @@ from .severity import (
 )
 from .scorecard import (
     Scorecard,
+    finding_id,
 )
 
 
@@ -33,6 +34,8 @@ class GateResult:
     current_counts: Dict[str, int]
     baseline_counts: Optional[Dict[str, int]]
     new_fingerprints: List[str]
+    # None supports callers constructing the original ID-only result.
+    current_blocking_findings: Optional[List[Dict[str, Any]]] = None
 
 
 def apply_allowlist(scorecard: Scorecard, allowlist: Allowlist) -> Scorecard:
@@ -96,7 +99,8 @@ def gate(
 
     # Evaluate logic...
     # Rule 1: Finding above threshold IS A FAILURE
-    cur_blocking_ids = cur.ids_at_or_above(fail_on)
+    blocking = cur.findings_at_or_above(fail_on)
+    cur_blocking_ids = sorted({finding_id(f) for f in blocking})
     if cur_blocking_ids:
         reasons.append(f"Current run has {len(cur_blocking_ids)} finding(s) at or above '{fail_on}'.")
     
@@ -153,4 +157,5 @@ def gate(
         current_counts=cur_counts,
         baseline_counts=base_counts,
         new_fingerprints=new_fingerprints,
+        current_blocking_findings=blocking,
     )

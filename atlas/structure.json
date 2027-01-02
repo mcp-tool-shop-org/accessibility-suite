@@ -224,27 +224,22 @@
             {
               "in": "ingest_cmd",
               "kind": "except",
-              "line": 558
+              "line": 559
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 560
+              "line": 561
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 568
+              "line": 569
             },
             {
               "in": "ingest_cmd",
               "kind": "raise",
-              "line": 594
-            },
-            {
-              "in": "ingest_cmd",
-              "kind": "raise",
-              "line": 600
+              "line": 595
             },
             {
               "in": "ingest_cmd",
@@ -255,9 +250,14 @@
               "in": "ingest_cmd",
               "kind": "raise",
               "line": 604
+            },
+            {
+              "in": "ingest_cmd",
+              "kind": "raise",
+              "line": 606
             }
           ],
-          "hash": "51475da300c61e0cb7634b379fb8a73e0fae65ec450cafc62ed162c0b7f03514",
+          "hash": "0bcc72700f72d9597cd5d734b1df7314f299493c0a4681f849108c2623fb39dc",
           "importOrder": [
             "src/a11y-assist/a11y_assist/__init__.py",
             "src/a11y-assist/a11y_assist/from_cli_error.py",
@@ -1258,29 +1258,36 @@
             {
               "calls": [
                 {
-                  "line": 553,
+                  "line": 554,
                   "name": "ingest",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/ingest.py"
                   }
                 },
                 {
-                  "line": 571,
+                  "line": 572,
                   "name": "write_ingest_summary",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/ingest.py"
                   }
                 },
                 {
-                  "line": 572,
+                  "line": 573,
                   "name": "write_advisories",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/ingest.py"
                   }
                 },
                 {
-                  "line": 589,
+                  "line": 590,
                   "name": "render_text_summary",
+                  "target": {
+                    "file": "src/a11y-assist/a11y_assist/ingest.py"
+                  }
+                },
+                {
+                  "line": 597,
+                  "name": "count_severities",
                   "target": {
                     "file": "src/a11y-assist/a11y_assist/ingest.py"
                   }
@@ -1376,6 +1383,7 @@
           "exports": [
             "build_advisories",
             "canonicalize",
+            "count_severities",
             "group_by_file",
             "group_by_rule",
             "ingest",
@@ -1429,20 +1437,20 @@
             {
               "in": "verify_provenance",
               "kind": "except",
-              "line": 152
+              "line": 172
             },
             {
               "in": "canonicalize",
               "kind": "raise",
-              "line": 170
+              "line": 190
             },
             {
               "in": "canonicalize",
               "kind": "raise",
-              "line": 181
+              "line": 201
             }
           ],
-          "hash": "53222346e705fd34cc18e0e08b177bbda293a6e0aa19d810d0a87d14046b473a",
+          "hash": "677f3fcfc1ee8eb0c004b66e9db130f333e6903843981e6d7b1eff2948759579",
           "importsFiles": [
             "src/a11y-assist/a11y_assist/__init__.py"
           ],
@@ -2287,10 +2295,17 @@
         {
           "exports": [
             "findings_with_provenance",
-            "sample_findings"
+            "sample_findings",
+            "test_envelope_provenance_and_unicode",
+            "test_ingest_exit_contract"
           ],
-          "hash": "fbcf6519b55909f9b7bf7fdb49700789f30f5f3a7e84ebcab1e47d40fb755522",
+          "hash": "41470596e80951debfb00d47a6dab499140968adc8ccaeba1274e0b791193026",
+          "importOrder": [
+            "src/a11y-assist/a11y_assist/ingest.py",
+            "src/a11y-assist/a11y_assist/cli.py"
+          ],
           "importsFiles": [
+            "src/a11y-assist/a11y_assist/cli.py",
             "src/a11y-assist/a11y_assist/ingest.py"
           ],
           "path": "src/a11y-assist/tests/test_ingest.py",
@@ -2401,7 +2416,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 6,
+          "reads": 7,
           "where": [
             "caller"
           ],
@@ -2415,7 +2430,7 @@
           "writes": 1
         }
       ],
-      "outsideReads": 7,
+      "outsideReads": 8,
       "outsideWrites": 4,
       "role": "code",
       "testRunners": [
@@ -2526,59 +2541,75 @@
           ],
           "failurePaths": [
             {
-              "in": "gate_cmd",
+              "in": "parse_args",
+              "kind": "except",
+              "line": 35
+            },
+            {
+              "in": "parse_args",
               "kind": "raise",
-              "line": 106
+              "line": 37
+            },
+            {
+              "in": "parse_args",
+              "kind": "raise",
+              "line": 40
             },
             {
               "in": "gate_cmd",
               "kind": "raise",
-              "line": 138
+              "line": 129
+            },
+            {
+              "in": "gate_cmd",
+              "kind": "raise",
+              "line": 159
             },
             {
               "in": "gate_cmd",
               "kind": "except",
-              "line": 144
+              "line": 165
             },
             {
               "in": "gate_cmd",
               "kind": "raise",
-              "line": 157
+              "line": 178
             },
             {
               "in": "gate_cmd",
               "kind": "except",
-              "line": 158
+              "line": 179
             },
             {
               "in": "gate_cmd",
               "kind": "raise",
-              "line": 173
+              "line": 194
             },
             {
               "in": "gate_cmd",
               "kind": "except",
-              "line": 174
+              "line": 195
             },
             {
               "in": "gate_cmd",
               "kind": "raise",
-              "line": 187
+              "line": 208
             },
             {
               "in": "gate_cmd",
               "kind": "raise",
-              "line": 232
+              "line": 253
             },
             {
               "in": "gate_cmd",
               "kind": "raise",
-              "line": 242
+              "line": 263
             }
           ],
-          "hash": "71f2609dc8dbcaafb64c7bf75b83f37440b847478892e3a5091af3c3b22b54f1",
+          "hash": "cbe44a73ed8abe93cb5e6660f724c8e39989e4490a774159bde6fffa7635a381",
           "importOrder": [
             "src/a11y-ci/a11y_ci/__init__.py",
+            "src/a11y-ci/a11y_ci/error_ids.py",
             "src/a11y-ci/a11y_ci/allowlist.py",
             "src/a11y-ci/a11y_ci/gate.py",
             "src/a11y-ci/a11y_ci/render.py",
@@ -2590,6 +2621,7 @@
           "importsFiles": [
             "src/a11y-ci/a11y_ci/__init__.py",
             "src/a11y-ci/a11y_ci/allowlist.py",
+            "src/a11y-ci/a11y_ci/error_ids.py",
             "src/a11y-ci/a11y_ci/gate.py",
             "src/a11y-ci/a11y_ci/mcp_payload.py",
             "src/a11y-ci/a11y_ci/pr_comment.py",
@@ -2602,84 +2634,58 @@
             {
               "calls": [
                 {
-                  "line": 141,
+                  "branch": "top < 0",
+                  "line": 123,
+                  "name": "render",
+                  "target": {
+                    "file": "src/a11y-ci/a11y_ci/render.py"
+                  },
+                  "via": "input_error"
+                },
+                {
+                  "line": 162,
                   "name": "load",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/scorecard.py"
                   }
                 },
                 {
-                  "line": 143,
+                  "line": 164,
                   "name": "load",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/allowlist.py"
                   }
                 },
                 {
-                  "line": 145,
+                  "line": 166,
                   "name": "CliMessage",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/render.py"
                   }
                 },
                 {
-                  "line": 156,
-                  "name": "render",
-                  "target": {
-                    "file": "src/a11y-ci/a11y_ci/render.py"
-                  }
-                },
-                {
-                  "line": 159,
-                  "name": "CliMessage",
-                  "target": {
-                    "file": "src/a11y-ci/a11y_ci/render.py"
-                  }
-                },
-                {
-                  "line": 172,
-                  "name": "render",
-                  "target": {
-                    "file": "src/a11y-ci/a11y_ci/render.py"
-                  }
-                },
-                {
-                  "line": 175,
-                  "name": "CliMessage",
-                  "target": {
-                    "file": "src/a11y-ci/a11y_ci/render.py"
-                  }
-                },
-                {
-                  "line": 186,
-                  "name": "render",
-                  "target": {
-                    "file": "src/a11y-ci/a11y_ci/render.py"
-                  }
-                },
-                {
-                  "line": 189,
+                  "line": 210,
                   "name": "gate",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/gate.py"
                   }
                 },
                 {
-                  "line": 201,
+                  "line": 222,
                   "name": "build_mcp_payload",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/mcp_payload.py"
                   }
                 },
                 {
-                  "line": 219,
+                  "line": 240,
                   "name": "get_json_report",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/report.py"
                   }
                 },
                 {
-                  "line": 223,
+                  "line": 244,
                   "name": "render_text_report",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/report.py"
@@ -2687,7 +2693,7 @@
                 },
                 {
                   "branch": "result.ok",
-                  "line": 228,
+                  "line": 249,
                   "name": "print_json_report",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/report.py"
@@ -2695,21 +2701,21 @@
                 },
                 {
                   "branch": "result.ok",
-                  "line": 231,
+                  "line": 252,
                   "name": "print_text_report",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/report.py"
                   }
                 },
                 {
-                  "line": 237,
+                  "line": 258,
                   "name": "print_json_report",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/report.py"
                   }
                 },
                 {
-                  "line": 240,
+                  "line": 261,
                   "name": "print_text_report",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/report.py"
@@ -2724,7 +2730,7 @@
             {
               "calls": [
                 {
-                  "line": 270,
+                  "line": 291,
                   "name": "render_pr_comment",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/pr_comment.py"
@@ -2750,7 +2756,7 @@
             "apply_allowlist",
             "gate"
           ],
-          "hash": "831c2585efdd4a4438f8867f8bf90d4f1739d3240af055d1f3234dff3a341b02",
+          "hash": "ef8330cfa8dbca6ad3940744a63c7e06f3e9abccacc446ab8dd8a05800b30424",
           "importsFiles": [
             "src/a11y-ci/a11y_ci/allowlist.py",
             "src/a11y-ci/a11y_ci/scorecard.py",
@@ -2761,12 +2767,12 @@
             {
               "calls": [
                 {
-                  "line": 43,
+                  "line": 46,
                   "name": "is_suppressed",
                   "target": null
                 },
                 {
-                  "line": 48,
+                  "line": 51,
                   "name": "Scorecard",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/scorecard.py"
@@ -2781,30 +2787,30 @@
             {
               "calls": [
                 {
-                  "line": 68,
+                  "line": 71,
                   "name": "normalize_severity",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/severity.py"
                   }
                 },
                 {
-                  "line": 76,
+                  "line": 79,
                   "name": "expired_entries",
                   "target": null
                 },
                 {
-                  "line": 83,
+                  "line": 86,
                   "name": "active_entries",
                   "target": null
                 },
                 {
-                  "line": 43,
+                  "line": 46,
                   "name": "is_suppressed",
                   "target": null,
                   "via": "apply_allowlist"
                 },
                 {
-                  "line": 48,
+                  "line": 51,
                   "name": "Scorecard",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/scorecard.py"
@@ -2812,13 +2818,20 @@
                   "via": "apply_allowlist"
                 },
                 {
-                  "line": 121,
+                  "line": 103,
+                  "name": "finding_id",
+                  "target": {
+                    "file": "src/a11y-ci/a11y_ci/scorecard.py"
+                  }
+                },
+                {
+                  "line": 125,
                   "name": "findings_at_or_above",
                   "target": null,
                   "via": "get_blocking_fingerprints"
                 },
                 {
-                  "line": 137,
+                  "line": 141,
                   "name": "is_at_least",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/severity.py"
@@ -2854,7 +2867,7 @@
               "line": 27
             }
           ],
-          "hash": "a0704b1f917408ace2d118aefcdf44752d604b9638e36919b095ed2e72de5672",
+          "hash": "36f0f058dc4e7154c0608035c3d00c9058d74439b01423004b623960eefe63d4",
           "importsFiles": [
             "src/a11y-ci/a11y_ci/__init__.py",
             "src/a11y-ci/a11y_ci/gate.py",
@@ -2866,21 +2879,33 @@
             {
               "calls": [
                 {
-                  "line": 76,
-                  "name": "get_help",
-                  "target": {
-                    "file": "src/a11y-ci/a11y_ci/help.py"
-                  }
+                  "line": 72,
+                  "name": "findings_at_or_above",
+                  "target": null
                 },
                 {
-                  "line": 79,
+                  "line": 72,
                   "name": "finding_id",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/scorecard.py"
                   }
                 },
                 {
-                  "line": 84,
+                  "line": 75,
+                  "name": "get_help",
+                  "target": {
+                    "file": "src/a11y-ci/a11y_ci/help.py"
+                  }
+                },
+                {
+                  "line": 77,
+                  "name": "finding_id",
+                  "target": {
+                    "file": "src/a11y-ci/a11y_ci/scorecard.py"
+                  }
+                },
+                {
+                  "line": 80,
                   "name": "compute_fingerprint",
                   "target": {
                     "file": "src/a11y-ci/a11y_ci/scorecard.py"
@@ -3163,7 +3188,7 @@
           "path": "src/a11y-ci/tests/fixtures/allowlist_expired.json"
         },
         {
-          "hash": "0ab0665db41bb6080ec4fae2175cf99b0d31079d9bad34a297473455b17c0377",
+          "hash": "087a06b5945f0b03733ce6def38d48caa44d8fd81af4a0a199f13845ddc003bb",
           "path": "src/a11y-ci/tests/fixtures/allowlist_ok.json"
         },
         {
@@ -3200,24 +3225,30 @@
           "pytestStyle": true
         },
         {
-          "hash": "db60c4b4dcfb90cb96cef0bc8dc23e24b267fe3140de5d9043220debdc69923e",
+          "exports": [
+            "active_allowlist"
+          ],
+          "hash": "78189dcbfd6a77d14b5cff1d98c43a943c770a178019e4e6a6d64eb55da6757d",
           "importsFiles": [
             "src/a11y-ci/a11y_ci/allowlist.py",
             "src/a11y-ci/a11y_ci/gate.py",
             "src/a11y-ci/a11y_ci/scorecard.py"
           ],
           "path": "src/a11y-ci/tests/test_gate.py",
-          "pytestStyle": true
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "exports": [
             "test_emit_mcp_output",
             "test_emit_mcp_stdout",
+            "test_mcp_reports_only_effective_instances_of_a_shared_rule",
             "test_mcp_with_json_output"
           ],
-          "hash": "5dd1ee0be50f6fbd863e61e6b9762f2cb6f83e074388853739f46e7207e08787",
+          "hash": "1526b35a99c81ea7631066afd0f57251c0ad411618d0fcfb89d20a7d2c091bfa",
           "importsFiles": [
-            "src/a11y-ci/a11y_ci/cli.py"
+            "src/a11y-ci/a11y_ci/cli.py",
+            "src/a11y-ci/a11y_ci/pr_comment.py"
           ],
           "path": "src/a11y-ci/tests/test_mcp_cli.py",
           "pytestStyle": true
@@ -3227,7 +3258,7 @@
             "test_build_mcp_payload",
             "test_sha256_file"
           ],
-          "hash": "37eb56c354d732515b2a294f54be3e13f9afcac1ee82424dbe73de7b457159a9",
+          "hash": "ed0f50db635659dd0d97df8b89f4d74b0d379e290c1c8167d353601a58d3aaf8",
           "importOrder": [
             "src/a11y-ci/a11y_ci/mcp_payload.py",
             "src/a11y-ci/a11y_ci/gate.py",
@@ -3248,7 +3279,7 @@
             "test_gate_top_flag",
             "test_graceful_missing_fields"
           ],
-          "hash": "c88f95b16ae24585472513a33e468f513c91f64764188ee8053059c8498d5a51",
+          "hash": "52a3df2844825c4bb45c352f1e5c5026d28d8e371e50c9a0f9734a2d1e82baff",
           "importsFiles": [
             "src/a11y-ci/a11y_ci/cli.py",
             "src/a11y-ci/a11y_ci/pr_comment.py"
@@ -3326,9 +3357,11 @@
           "exports": [
             "test_gate_fail_smoke",
             "test_gate_malformed_input",
-            "test_gate_pass_smoke"
+            "test_gate_pass_smoke",
+            "test_invalid_allowlist_json",
+            "test_json_input_errors"
           ],
-          "hash": "854c3d8fd24464cbd4015422ea1ec83e0ff9b0ab54416f90e4180adeb6b96b87",
+          "hash": "e604b0827d37c27574b75eff91bfb10e52d81fd5c7c1ec79caa73ea37b2a21b9",
           "importsFiles": [
             "src/a11y-ci/a11y_ci/cli.py"
           ],
@@ -3392,11 +3425,11 @@
           "path": "src/a11y-evidence-engine/LICENSE"
         },
         {
-          "hash": "8530673a372885880a5e6f373fb7ee743252a5633db0f14fd3ed65e81a114e65",
+          "hash": "1d1f132d5da228a8a21e63bc78bdc5b8569fff89ab36a9802ecbf2c4b5942216",
           "path": "src/a11y-evidence-engine/README.md"
         },
         {
-          "hash": "7c371d88582916e5409f84f07018a6b2a5fe676b66792a69d19ebcfa1d8aa590",
+          "hash": "3bc892c06b1e2440911d81e6f75c587a5d737da4c9aafeb887937caee169ea03",
           "importsFiles": [
             "src/a11y-evidence-engine/src/cli.js"
           ],
@@ -3423,11 +3456,11 @@
           "path": "src/a11y-evidence-engine/fixtures/good/index.html"
         },
         {
-          "hash": "3b352c9c8c66a56f270f2ec8a3f39ede33a6546fd97956a252fec07427378147",
+          "hash": "c6ba8759dea47cb188cd9b424fda8d38929a1f21f37c2941a3533a8dad2e369f",
           "path": "src/a11y-evidence-engine/package-lock.json"
         },
         {
-          "hash": "6deeac0c06d673dd3bbb86c2c759324cc15ffe5c3b9e2b61a6bc9e8a64182c60",
+          "hash": "e48e0c2b9f815f5e7b434d2e3b107c8b3988ab9bd39b791b0ad872986223bdbf",
           "path": "src/a11y-evidence-engine/package.json"
         },
         {
@@ -3438,10 +3471,10 @@
             {
               "in": "runScan",
               "kind": "catch",
-              "line": 68
+              "line": 72
             }
           ],
-          "hash": "6d8fa9227a5c903dec09f7004a36b5bfe0e77741a33f91e02514a60046f7046e",
+          "hash": "678b41a166a2e443e8f767410c10826970cde39174832b0598788533a44f2968",
           "importsFiles": [
             "src/a11y-evidence-engine/src/scan.js"
           ],
@@ -3636,8 +3669,13 @@
           "path": "src/a11y-evidence-engine/src/scan.js"
         },
         {
-          "hash": "82e458918202263540aab73a36392d8281a94060eb80e15f10f6413dcbbedf17",
+          "hash": "9b1d4154069ed1eeb3526ea7e747a1e6ed167adbb60eb1dd6c2350c22a4b6630",
+          "importOrder": [
+            "src/a11y-evidence-engine/src/scan.js",
+            "src/a11y-evidence-engine/src/evidence/prov_emit.js"
+          ],
           "importsFiles": [
+            "src/a11y-evidence-engine/src/evidence/prov_emit.js",
             "src/a11y-evidence-engine/src/scan.js"
           ],
           "path": "src/a11y-evidence-engine/test/scan.test.js",
@@ -3724,7 +3762,7 @@
           "path": "src/a11y-lint/PRESS_RELEASE.md"
         },
         {
-          "hash": "cc5747c9ab40db7d8124ebfe014f7203e322465dbd46b83156dde8899828eb61",
+          "hash": "eb979919c73c7fbe12dc61d2820c75a8981059f906b7dad15281a4ec2d5fa510",
           "path": "src/a11y-lint/README.md"
         },
         {
@@ -3772,9 +3810,14 @@
               "in": "scan",
               "kind": "except",
               "line": 105
+            },
+            {
+              "in": "scan",
+              "kind": "raise",
+              "line": 119
             }
           ],
-          "hash": "b96eb428cae3108cdc04dab723a7bebb669d3b4d4516f7d0fcf3cd67bcbcdf93",
+          "hash": "acd12d92ad6f2a4107a200978f82908410a730423f41fe0304013dd1c2695610",
           "importOrder": [
             "src/a11y-lint/a11y_lint/__init__.py",
             "src/a11y-lint/a11y_lint/render.py",
@@ -3796,14 +3839,21 @@
             {
               "calls": [
                 {
-                  "line": 118,
+                  "line": 117,
+                  "name": "get_rule_names",
+                  "target": {
+                    "file": "src/a11y-lint/a11y_lint/scan_cli_text.py"
+                  }
+                },
+                {
+                  "line": 121,
                   "name": "Scanner",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/scan_cli_text.py"
                   }
                 },
                 {
-                  "line": 125,
+                  "line": 128,
                   "name": "enable_rule",
                   "receiver": "Scanner",
                   "target": {
@@ -3811,7 +3861,7 @@
                   }
                 },
                 {
-                  "line": 127,
+                  "line": 130,
                   "name": "disable_rule",
                   "receiver": "Scanner",
                   "target": {
@@ -3819,7 +3869,7 @@
                   }
                 },
                 {
-                  "line": 130,
+                  "line": 133,
                   "name": "scan_text",
                   "receiver": "Scanner",
                   "target": {
@@ -3827,14 +3877,14 @@
                   }
                 },
                 {
-                  "line": 145,
+                  "line": 148,
                   "name": "MarkdownReporter",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/report_md.py"
                   }
                 },
                 {
-                  "line": 146,
+                  "line": 149,
                   "name": "render",
                   "receiver": "MarkdownReporter",
                   "target": {
@@ -3842,14 +3892,14 @@
                   }
                 },
                 {
-                  "line": 157,
+                  "line": 160,
                   "name": "Renderer",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/render.py"
                   }
                 },
                 {
-                  "line": 158,
+                  "line": 161,
                   "name": "write_batch",
                   "receiver": "Renderer",
                   "target": {
@@ -3857,7 +3907,7 @@
                   }
                 },
                 {
-                  "line": 159,
+                  "line": 162,
                   "name": "write_summary",
                   "receiver": "Renderer",
                   "target": {
@@ -3873,7 +3923,7 @@
             {
               "calls": [
                 {
-                  "line": 218,
+                  "line": 221,
                   "name": "validate_json_file",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/validate.py"
@@ -3888,14 +3938,14 @@
             {
               "calls": [
                 {
-                  "line": 267,
+                  "line": 270,
                   "name": "Scanner",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/scan_cli_text.py"
                   }
                 },
                 {
-                  "line": 268,
+                  "line": 271,
                   "name": "scan_text",
                   "receiver": "Scanner",
                   "target": {
@@ -3903,14 +3953,14 @@
                   }
                 },
                 {
-                  "line": 269,
+                  "line": 272,
                   "name": "create_scorecard",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/scorecard.py"
                   }
                 },
                 {
-                  "line": 274,
+                  "line": 277,
                   "name": "generate_badge_md",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/report_md.py"
@@ -3925,14 +3975,14 @@
             {
               "calls": [
                 {
-                  "line": 316,
+                  "line": 319,
                   "name": "Scanner",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/scan_cli_text.py"
                   }
                 },
                 {
-                  "line": 317,
+                  "line": 320,
                   "name": "scan_text",
                   "receiver": "Scanner",
                   "target": {
@@ -3940,14 +3990,14 @@
                   }
                 },
                 {
-                  "line": 318,
+                  "line": 321,
                   "name": "MarkdownReporter",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/report_md.py"
                   }
                 },
                 {
-                  "line": 319,
+                  "line": 322,
                   "name": "render",
                   "receiver": "MarkdownReporter",
                   "target": {
@@ -4394,9 +4444,11 @@
             "clean_file",
             "json_file",
             "runner",
-            "sample_file"
+            "sample_file",
+            "test_missing_inputs_and_findings",
+            "test_reject_unknown_rule"
           ],
-          "hash": "2c815e736072d7dfdf389d0628a0d2ea70d6c5287911eb2058475facf757e86c",
+          "hash": "4e19447868a02f8655f44f5b0820fc1113ac7b764da36281fad64920b8e53f6b",
           "importsFiles": [
             "src/a11y-lint/a11y_lint/cli.py"
           ],
@@ -4552,20 +4604,30 @@
             {
               "in": "handleDiagnose",
               "kind": "catch",
-              "line": 271
+              "line": 275
             },
             {
               "in": "handleDiagnose",
               "kind": "catch",
-              "line": 284
+              "line": 288
             },
             {
               "in": "handleDiagnose",
               "kind": "catch",
-              "line": 293
+              "line": 297
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 430
+            },
+            {
+              "in": "main",
+              "kind": "throw",
+              "line": 434
             }
           ],
-          "hash": "5a35f59f5de2952b5bb6f0d76b64e819d95bd9f125710205ced30bebd1f48a9b",
+          "hash": "5cf129a2ea366047bc6035bdf36a313b3ed7adf7daea5a0a4fcaec822a0cc5a9",
           "importsFiles": [
             "src/a11y-mcp-tools/src/envelope.js",
             "src/a11y-mcp-tools/src/tools/index.js"
@@ -4575,21 +4637,21 @@
             {
               "calls": [
                 {
-                  "line": 216,
+                  "line": 220,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 220,
+                  "line": 224,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 236,
+                  "line": 240,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4604,21 +4666,21 @@
             {
               "calls": [
                 {
-                  "line": 337,
+                  "line": 341,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 346,
+                  "line": 350,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 364,
+                  "line": 368,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4633,7 +4695,7 @@
             {
               "calls": [
                 {
-                  "line": 216,
+                  "line": 220,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4641,7 +4703,7 @@
                   "via": "handleEvidence"
                 },
                 {
-                  "line": 220,
+                  "line": 224,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4649,7 +4711,7 @@
                   "via": "handleEvidence"
                 },
                 {
-                  "line": 236,
+                  "line": 240,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4657,7 +4719,7 @@
                   "via": "handleEvidence"
                 },
                 {
-                  "line": 337,
+                  "line": 341,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4665,7 +4727,7 @@
                   "via": "handleDiagnose"
                 },
                 {
-                  "line": 346,
+                  "line": 350,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4673,7 +4735,7 @@
                   "via": "handleDiagnose"
                 },
                 {
-                  "line": 364,
+                  "line": 368,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4699,37 +4761,59 @@
             {
               "in": "handleRequest",
               "kind": "catch",
-              "line": 79
+              "line": 87
             },
             {
               "in": "handleToolCall",
               "kind": "catch",
-              "line": 184
+              "line": 200
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 226
+              "line": 243
             }
           ],
-          "hash": "b318488774056c2e8db1d01aa5d04446ec3ae467c864f4dcd51e82c089ee4f21",
+          "hash": "f0f2cdf0a813a1d09d1892a8d83326fda8669c62a2158869a77de33508ccfc2c",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 27,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/ajv",
+              "specifier": "ajv/dist/2020",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "src/a11y-mcp-tools/src/envelope.js",
+            "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.request.schema.v0.1.json",
+            "src/a11y-mcp-tools/src/schemas/tools/a11y.evidence.request.schema.v0.1.json",
             "src/a11y-mcp-tools/src/tools/index.js"
+          ],
+          "packages": [
+            {
+              "manifest": "src/a11y-mcp-tools/package.json",
+              "purl": "pkg:npm/ajv"
+            }
           ],
           "path": "src/a11y-mcp-tools/bin/server.js",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 57,
+                  "line": 65,
                   "name": "map",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 98,
+                  "line": 106,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4737,7 +4821,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 99,
+                  "line": 107,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4745,23 +4829,8 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 108,
-                  "name": "execute",
-                  "target": {
-                    "file": "src/a11y-mcp-tools/src/tools/index.js"
-                  },
-                  "via": "handleToolCall"
-                },
-                {
-                  "line": 114,
-                  "name": "createResponseEnvelope",
-                  "target": {
-                    "file": "src/a11y-mcp-tools/src/envelope.js"
-                  },
-                  "via": "handleToolCall"
-                },
-                {
-                  "line": 118,
+                  "branch": "validate && !validate(envelope)",
+                  "line": 110,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4769,7 +4838,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 145,
+                  "line": 123,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4777,7 +4846,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 147,
+                  "line": 129,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4785,7 +4854,31 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 151,
+                  "line": 133,
+                  "name": "createErrorEnvelope",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/envelope.js"
+                  },
+                  "via": "handleToolCall"
+                },
+                {
+                  "line": 160,
+                  "name": "execute",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/tools/index.js"
+                  },
+                  "via": "handleToolCall"
+                },
+                {
+                  "line": 162,
+                  "name": "createResponseEnvelope",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/envelope.js"
+                  },
+                  "via": "handleToolCall"
+                },
+                {
+                  "line": 166,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4801,56 +4894,64 @@
             {
               "calls": [
                 {
-                  "line": 98,
+                  "line": 106,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 99,
+                  "line": 107,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 108,
-                  "name": "execute",
-                  "target": {
-                    "file": "src/a11y-mcp-tools/src/tools/index.js"
-                  }
-                },
-                {
-                  "line": 114,
-                  "name": "createResponseEnvelope",
-                  "target": {
-                    "file": "src/a11y-mcp-tools/src/envelope.js"
-                  }
-                },
-                {
-                  "line": 118,
+                  "branch": "validate && !validate(envelope)",
+                  "line": 110,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 145,
+                  "line": 123,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 147,
+                  "line": 129,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 151,
+                  "line": 133,
+                  "name": "createErrorEnvelope",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/envelope.js"
+                  }
+                },
+                {
+                  "line": 160,
+                  "name": "execute",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/tools/index.js"
+                  }
+                },
+                {
+                  "line": 162,
+                  "name": "createResponseEnvelope",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/envelope.js"
+                  }
+                },
+                {
+                  "line": 166,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4865,7 +4966,7 @@
             {
               "calls": [
                 {
-                  "line": 57,
+                  "line": 65,
                   "name": "map",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4873,7 +4974,7 @@
                   "via": "handleRequest"
                 },
                 {
-                  "line": 98,
+                  "line": 106,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4881,7 +4982,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 99,
+                  "line": 107,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4889,23 +4990,8 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 108,
-                  "name": "execute",
-                  "target": {
-                    "file": "src/a11y-mcp-tools/src/tools/index.js"
-                  },
-                  "via": "handleToolCall"
-                },
-                {
-                  "line": 114,
-                  "name": "createResponseEnvelope",
-                  "target": {
-                    "file": "src/a11y-mcp-tools/src/envelope.js"
-                  },
-                  "via": "handleToolCall"
-                },
-                {
-                  "line": 118,
+                  "branch": "validate && !validate(envelope)",
+                  "line": 110,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4913,7 +4999,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 145,
+                  "line": 123,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4921,7 +5007,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 147,
+                  "line": 129,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4929,7 +5015,31 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 151,
+                  "line": 133,
+                  "name": "createErrorEnvelope",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/envelope.js"
+                  },
+                  "via": "handleToolCall"
+                },
+                {
+                  "line": 160,
+                  "name": "execute",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/tools/index.js"
+                  },
+                  "via": "handleToolCall"
+                },
+                {
+                  "line": 162,
+                  "name": "createResponseEnvelope",
+                  "target": {
+                    "file": "src/a11y-mcp-tools/src/envelope.js"
+                  },
+                  "via": "handleToolCall"
+                },
+                {
+                  "line": 166,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4965,11 +5075,11 @@
           "path": "src/a11y-mcp-tools/fixtures/responses/a11y.evidence.ok.json"
         },
         {
-          "hash": "9635060490b547a9e1d1db41a87e04866d62a8201f2ce389dc23e25a97d4fce2",
+          "hash": "d87b1e7474aedad9ff707ba997089f87c13f4f1939c0a7c3942ccc04c60aa9b2",
           "path": "src/a11y-mcp-tools/package-lock.json"
         },
         {
-          "hash": "13063eab87a7e4633174325c5b46eb09b4046e150a16412583ee6c300f71ddf8",
+          "hash": "ae53c3d2fa42f11cf026d0bb88e67129e22bb037597b23572cb10bd8d46a0228",
           "path": "src/a11y-mcp-tools/package.json"
         },
         {
@@ -4988,7 +5098,7 @@
               "line": 152
             }
           ],
-          "hash": "fd0dc373dae616ff9e88efcea01a4f36b1857e3346d6e1f13a13943b19aedca8",
+          "hash": "cabf4ea5c943dcf9166d32651e2fbb58203ff38f9053565d78bdbbe4a19a810e",
           "path": "src/a11y-mcp-tools/src/envelope.js"
         },
         {
@@ -5009,7 +5119,7 @@
             "createArtifact",
             "verifyArtifact"
           ],
-          "hash": "0c9c1aa7f2611d3a72bba61022453ff3a2f48937cf52d73cf962a2ea982e8b5f",
+          "hash": "fd48518623cfb85f69b07c262a301fd39a8e1ce3b741a9a5c417b6cfdc501df8",
           "path": "src/a11y-mcp-tools/src/schemas/artifact.js"
         },
         {
@@ -5021,7 +5131,7 @@
           "path": "src/a11y-mcp-tools/src/schemas/envelope.schema.v0.1.json"
         },
         {
-          "hash": "dd9c5c63c4cc1456a7c34e6071106bea67846f98fe802ddbc38acd29b6ec8c5d",
+          "hash": "3e9112cd395d7fb2120ac0390578e74f25f830cce45e0ad6799fac8d47d4e501",
           "path": "src/a11y-mcp-tools/src/schemas/evidence.bundle.schema.v0.1.json"
         },
         {
@@ -5053,7 +5163,7 @@
           "path": "src/a11y-mcp-tools/src/schemas/provenance.js"
         },
         {
-          "hash": "834cb693d5a92cb790e7cb108b0902c573865f3406445e2a9ccf01b9f8f4fa26",
+          "hash": "529d48e0d497402dec27ea05aabbbf141b79a985617c7ab77994f3383e777f70",
           "path": "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.request.schema.v0.1.json"
         },
         {
@@ -5061,7 +5171,7 @@
           "path": "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.response.schema.v0.1.json"
         },
         {
-          "hash": "9ab40f8b28258d60bacc1db82b6be4b671445ab1a34c8472c0fef73c93a3e805",
+          "hash": "ba3021df0cb79cc29cbada303e3bef429c0d59f4c5bc38afb3feaf884ce78466",
           "path": "src/a11y-mcp-tools/src/schemas/tools/a11y.evidence.request.schema.v0.1.json"
         },
         {
@@ -5077,22 +5187,56 @@
             {
               "in": "execute",
               "kind": "catch",
-              "line": 78
+              "line": 80
             },
             {
               "in": "diagnose",
               "kind": "throw",
-              "line": 106
+              "line": 108
             },
             {
-              "in": "parseDomArtifact",
-              "kind": "catch",
-              "line": 211
+              "in": "diagnose",
+              "kind": "throw",
+              "line": 116
+            },
+            {
+              "in": "diagnose",
+              "kind": "throw",
+              "line": 126
+            },
+            {
+              "in": "diagnose",
+              "kind": "throw",
+              "line": 130
+            },
+            {
+              "in": "diagnose",
+              "kind": "throw",
+              "line": 138
+            },
+            {
+              "in": "diagnose",
+              "kind": "throw",
+              "line": 148
+            },
+            {
+              "in": "getTextContent",
+              "kind": "throw",
+              "line": 509
             }
           ],
-          "hash": "26575f75e703018b5b2e9e0206ea7709c2d3d67a8c1dd814fbed7017135d71b2",
+          "hash": "c99d614505c30aad677024eb444e0e8ff0c41b83021169513b3650ac925385ed",
+          "importOrder": [
+            "src/a11y-mcp-tools/src/schemas/artifact.js",
+            "src/a11y-mcp-tools/src/envelope.js",
+            "src/a11y-mcp-tools/src/schemas/index.js",
+            "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.request.schema.v0.1.json"
+          ],
           "importsFiles": [
-            "src/a11y-mcp-tools/src/schemas/index.js"
+            "src/a11y-mcp-tools/src/envelope.js",
+            "src/a11y-mcp-tools/src/schemas/artifact.js",
+            "src/a11y-mcp-tools/src/schemas/index.js",
+            "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.request.schema.v0.1.json"
           ],
           "path": "src/a11y-mcp-tools/src/tools/diagnose.js"
         },
@@ -5115,21 +5259,26 @@
               "line": 74
             },
             {
+              "in": "captureEvidence",
+              "kind": "throw",
+              "line": 79
+            },
+            {
               "in": "captureFile",
               "kind": "throw",
-              "line": 122
+              "line": 126
             },
             {
               "in": "captureCliLog",
               "kind": "throw",
-              "line": 185
+              "line": 189
             }
           ],
-          "hash": "55097fdb4afafe03808280a5f0ef4a4f5bdd38361998bb94e349a54252804b45",
+          "hash": "4b8e25f00f0ae4506be7678c14eb9df48a6704f52883be77842eadfff9b2a167",
           "importNames": [
             {
               "form": "require",
-              "line": 207,
+              "line": 211,
               "names": [
                 {
                   "name": "Parser"
@@ -5141,7 +5290,7 @@
             },
             {
               "form": "require",
-              "line": 271,
+              "line": 275,
               "names": [
                 {
                   "name": "Parser"
@@ -5153,7 +5302,8 @@
             }
           ],
           "importsFiles": [
-            "src/a11y-mcp-tools/src/schemas/index.js"
+            "src/a11y-mcp-tools/src/schemas/index.js",
+            "src/a11y-mcp-tools/src/schemas/tools/a11y.evidence.request.schema.v0.1.json"
           ],
           "packages": [
             {
@@ -5176,11 +5326,11 @@
           "path": "src/a11y-mcp-tools/src/tools/index.js"
         },
         {
-          "hash": "dc4dfeca5b1fade22c4cc7ec9d73c4f6e32bb0a02c688428305b22c3bf7a3e45",
+          "hash": "ba750e8e818f1562077be6b996ba0b27853792dd632a082220343640334c53e5",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 9,
               "names": [
                 {
                   "name": "default"
@@ -5192,7 +5342,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 10,
               "names": [
                 {
                   "name": "default"
@@ -5202,6 +5352,10 @@
               "specifier": "ajv-formats",
               "typeOnly": false
             }
+          ],
+          "importsFiles": [
+            "src/a11y-mcp-tools/bin/server.js",
+            "src/a11y-mcp-tools/src/tools/evidence.js"
           ],
           "packages": [
             {
@@ -5214,6 +5368,9 @@
             }
           ],
           "path": "src/a11y-mcp-tools/test/contract.test.mjs",
+          "spawns": [
+            "src/a11y-mcp-tools/bin/server.js"
+          ],
           "testFramework": "node --test"
         },
         {
@@ -5290,20 +5447,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 6,
+          "reads": 7,
           "where": [
             "caller"
           ],
           "writes": 2
         }
       ],
-      "outsideReads": 6,
+      "outsideReads": 7,
       "outsideWrites": 2,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 3,
+      "testedBy": 4,
       "unresolvedSites": 0
     },
     {
@@ -5976,11 +6133,11 @@
           "path": ".polyglot-cache.json"
         },
         {
-          "hash": "3eb16368d799a8e7f25449d2497c15428b227bbcda8b5645cd7551f86dd9413a",
+          "hash": "a0941b4c7468ea7f23ea6fc75b91c5c573f2d8804a7beac0a4f3582553506b7b",
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "1a272d490db11878f6f6fe7117ad033c7f014b06e19c00174543f7616a994dad",
+          "hash": "df10cc9c49fbc20e72b9ae463ff0a8cd7ec9d355849f9579223896fb81c8070a",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -5988,7 +6145,7 @@
           "path": "GETTING_STARTED.md"
         },
         {
-          "hash": "ce17b72c3c27b7b11a2ffa041898c9e25d2ae2acaaa78fdc4604c98d7b2d5f56",
+          "hash": "995b92d53014b84dbffa567b1c6018131da6519327d454ffe819b46552d7aaf1",
           "path": "HANDBOOK.md"
         },
         {
@@ -6016,7 +6173,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "6ddef0afbd03221e7d2fd292fbef7231cc3387628e27f862adb39902ec947e51",
+          "hash": "f6bf38e2524831a073e7bb8764dbd44d23ca14acaef780fbc151ffe75e94545a",
           "path": "README.md"
         },
         {
@@ -6044,7 +6201,7 @@
           "path": "logo.png"
         },
         {
-          "hash": "2df9c60f8f9a0766ac23c6c5f7bf82a4b1b68492a564de8e05278b5c3523db9b",
+          "hash": "549a290c069d5fecc3b48d74450a0db7170f605a547cbecc85dbd229131cccdf",
           "path": "package.json"
         }
       ],
@@ -6072,7 +6229,7 @@
           "path": "scripts/install_local_py.sh"
         },
         {
-          "hash": "f59607a05daa7219b41cd45107112164c777b8d8639686002d95bbdbb175a918",
+          "hash": "4cea66964124ab1b332942fe39f6f288170031a97b6bc62f6a643e26771c4af3",
           "path": "scripts/verify.sh"
         },
         {
@@ -6163,11 +6320,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "af964a1a16d203dc42af44dea80ec6ed85886370d01e9fd38415ba11d1f18d87",
+          "hash": "7625036bf90643d37846d33f3c782efad96ac894569e7a234d0c4e3d2bdde78d",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "843f60ff32ea5d1add98a0c8a86664863d882fd56cee04f0cc76f5703e99dda1",
+          "hash": "b85d9eb800350813c059c0aae61c7f6d608881991f57156797a9ae4d6eb9bd3e",
           "path": "site/package.json"
         },
         {
@@ -6212,7 +6369,7 @@
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "93cd5bd3fe621a6a836ce0d689809fefb50cc79bd5d407f1a15dd24c73843361",
+          "hash": "523e592d3873dcb76af5703722660553367916142def62e492f65b67f4476c9a",
           "path": "site/src/content/docs/handbook/beginners.md"
         },
         {
@@ -6220,7 +6377,7 @@
           "path": "site/src/content/docs/handbook/ci-integration.md"
         },
         {
-          "hash": "a2f3e6bacb375fefe5760b51d49470ed33cbcb853621e7d818d478299dcfcaa8",
+          "hash": "46eb67695475dd059b10a960e6ef7f630702261432b9bf9ca3e15316cf86c578",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -6232,11 +6389,11 @@
           "path": "site/src/content/docs/handbook/mcp-integration.md"
         },
         {
-          "hash": "786aeabe5611c6800da7d68b324ffc2a0ba402ff3431838254eb372ca4350c4e",
+          "hash": "3169bcdf777c7496851f6d6d63b2f0897c888ebc03d1bcd29d492d41a549f7ff",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "296569af4ec6f73f21bfb55a3a46f9d79ee95e4f4ffac9dff212a233c8e74217",
+          "hash": "bb93618d15992120db9b00f567bdd4122d25e2d8ca65c745bfedaccb1c4bc001",
           "path": "site/src/content/docs/handbook/tools.md"
         },
         {
@@ -7135,7 +7292,7 @@
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 14
+          "files": 16
         },
         {
           "boundary": "fuzz",
@@ -8075,7 +8232,7 @@
         {
           "boundary": "a11y-ci",
           "depth": 0,
-          "files": 11
+          "files": 12
         }
       ],
       "readers": [],
@@ -8201,7 +8358,7 @@
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "readers": [],
@@ -8243,7 +8400,7 @@
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "readers": [],
@@ -8308,7 +8465,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "507f8f731a4c47ca41ebedac343bd8cb3052aabd",
+    "commit": "586b9acbc0a7edc442fb26c18c8eca9f1d7c2bfe",
     "tracked": 361
   },
   "landings": [
@@ -8772,13 +8929,13 @@
     {
       "readers": [
         {
-          "by": "src/a11y-ci/tests/test_gate.py",
+          "by": "src/a11y-ci/tests/test_mcp_cli.py",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
         },
         {
-          "by": "src/a11y-ci/tests/test_mcp_cli.py",
+          "by": "src/a11y-ci/tests/test_polish.py",
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
@@ -8815,7 +8972,7 @@
       "readers": [
         {
           "by": "src/a11y-ci/tests/test_gate.py",
-          "call": "literal",
+          "call": "read_text",
           "confidence": "ast",
           "fromTests": true
         }
@@ -8854,6 +9011,12 @@
           "fromTests": true
         },
         {
+          "by": "src/a11y-ci/tests/test_polish.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "src/a11y-ci/tests/test_smoke_cli.py",
           "call": "literal",
           "confidence": "ast",
@@ -8861,6 +9024,18 @@
         }
       ],
       "target": "src/a11y-ci/tests/fixtures/current_fail.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/a11y-ci/tests/test_polish.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/a11y-ci/tests/fixtures/current_failures_many.json",
       "writers": []
     },
     {
@@ -9207,6 +9382,18 @@
     {
       "readers": [
         {
+          "by": "src/a11y-mcp-tools/test/contract.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "src/a11y-mcp-tools/bin/server.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "src/a11y-mcp-tools/test/schema.test.js",
           "call": "literal",
           "confidence": "ast",
@@ -9304,6 +9491,22 @@
         }
       ],
       "target": "src/a11y-mcp-tools/fixtures/responses/a11y.evidence.ok.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/a11y-mcp-tools/bin/server.js",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/a11y-mcp-tools/src/tools/evidence.js",
+          "call": "import",
+          "confidence": "ast"
+        }
+      ],
+      "target": "src/a11y-mcp-tools/package.json",
       "writers": []
     },
     {
@@ -9437,6 +9640,18 @@
       ],
       "target": "src/a11y-mcp-tools/src/schemas/tools/a11y.evidence.response.schema.v0.1.json",
       "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "src/a11y-mcp-tools/test/contract.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "tools",
+      "writers": []
     }
   ],
   "manifests": [
@@ -9446,7 +9661,7 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "name": "site",
@@ -9536,9 +9751,19 @@
       "manifest": "src/a11y-evidence-engine/package.json",
       "name": "htmlparser2",
       "purl": "pkg:npm/htmlparser2",
-      "range": "^9.1.0",
-      "version": "9.1.0",
+      "range": "^12.0.0",
+      "version": "12.0.0",
       "versionFrom": "src/a11y-evidence-engine/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "src/a11y-mcp-tools/package.json",
+      "name": "ajv",
+      "purl": "pkg:npm/ajv",
+      "range": "^8.17.1",
+      "version": "8.20.0",
+      "versionFrom": "src/a11y-mcp-tools/package-lock.json"
     },
     {
       "field": "dependencies",
@@ -9546,18 +9771,8 @@
       "manifest": "src/a11y-mcp-tools/package.json",
       "name": "htmlparser2",
       "purl": "pkg:npm/htmlparser2",
-      "range": "^9.1.0",
-      "version": "9.1.0",
-      "versionFrom": "src/a11y-mcp-tools/package-lock.json"
-    },
-    {
-      "field": "devDependencies",
-      "kind": "registry",
-      "manifest": "src/a11y-mcp-tools/package.json",
-      "name": "ajv",
-      "purl": "pkg:npm/ajv",
-      "range": "^8.17.1",
-      "version": "8.20.0",
+      "range": "^12.0.0",
+      "version": "12.0.0",
       "versionFrom": "src/a11y-mcp-tools/package-lock.json"
     },
     {
