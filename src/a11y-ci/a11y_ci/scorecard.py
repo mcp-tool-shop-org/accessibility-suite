@@ -16,6 +16,7 @@ from typing import Any, Dict, List
 import jsonschema
 
 from .severity import (
+    SEVERITY_ALIASES,
     SEVERITY_ORDER,
     is_at_least,
     normalize_severity,
@@ -66,6 +67,16 @@ class Scorecard:
         obj = json.loads(p.read_text(encoding="utf-8"))
         if not isinstance(obj, dict):
             raise ValueError("Scorecard root must be a JSON object")
+
+        raw_findings = obj.get("findings")
+        if isinstance(raw_findings, list):
+            for f in raw_findings:
+                if isinstance(f, dict) and isinstance(f.get("severity"), str):
+                    sev_lower = f["severity"].strip().lower()
+                    if sev_lower in SEVERITY_ORDER:
+                        f["severity"] = sev_lower
+                    elif sev_lower in SEVERITY_ALIASES:
+                        f["severity"] = SEVERITY_ALIASES[sev_lower]
 
         # Validate against schema
         try:

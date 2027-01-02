@@ -27,7 +27,9 @@ const {
 const RULES = {
   lang: {
     id: "a11y.lang.missing",
+    engine_rule_id: "html.document.missing_lang",
     wcag: "wcag.3.1.1",
+    level: "A",
     severity: "high",
     message: "Document is missing a lang attribute on <html>.",
     check: checkLangMissing,
@@ -35,7 +37,9 @@ const RULES = {
   },
   alt: {
     id: "a11y.img.missing_alt",
+    engine_rule_id: "html.img.missing_alt",
     wcag: "wcag.1.1.1",
+    level: "A",
     severity: "high",
     message: "Image element is missing alt text.",
     check: checkImgMissingAlt,
@@ -43,7 +47,9 @@ const RULES = {
   },
   "button-name": {
     id: "a11y.button.missing_name",
+    engine_rule_id: "html.interactive.missing_name",
     wcag: "wcag.4.1.2",
+    level: "A",
     severity: "high",
     message: "Button element is missing an accessible name.",
     check: checkButtonMissingName,
@@ -51,7 +57,9 @@ const RULES = {
   },
   "link-name": {
     id: "a11y.link.missing_name",
+    engine_rule_id: "html.interactive.missing_name",
     wcag: "wcag.4.1.2",
+    level: "A",
     severity: "high",
     message: "Link element is missing an accessible name.",
     check: checkLinkMissingName,
@@ -59,7 +67,9 @@ const RULES = {
   },
   label: {
     id: "a11y.input.missing_label",
+    engine_rule_id: "html.form_control.missing_label",
     wcag: "wcag.1.3.1",
+    level: "A",
     severity: "high",
     message: "Form control is missing an associated label.",
     check: checkInputMissingLabel,
@@ -109,9 +119,10 @@ async function diagnose(input, bundleStore) {
     throw new Error(`Bundle not found: ${bundle_id}`);
   }
 
-  // Verify provenance if requested
+  // Verify provenance by default unless explicitly disabled (integrity.verify_provenance === false)
+  const shouldVerifyProvenance = integrity.verify_provenance !== false;
   let provenanceVerified = false;
-  if (integrity.verify_provenance) {
+  if (shouldVerifyProvenance) {
     provenanceVerified = verifyBundleProvenance(evidenceBundle);
     if (!provenanceVerified) {
       throw Object.assign(new Error("Bundle provenance verification failed"), {
@@ -155,9 +166,11 @@ async function diagnose(input, bundleStore) {
       for (const finding of ruleFindings) {
         const fullFinding = {
           id: rule.id,
+          engine_rule_id: rule.engine_rule_id,
           severity: rule.severity,
           message: rule.message,
           rule: rule.wcag,
+          wcag: rule.wcag,
           targets: [finding.target],
         };
 
@@ -193,12 +206,45 @@ async function diagnose(input, bundleStore) {
   });
   provenance.verified = provenanceVerified;
 
+  const rulesApplied = activeRules.map((name) => RULES[name].id);
+  const engineRulesApplied = Array.from(
+    new Set(activeRules.map((name) => RULES[name].engine_rule_id))
+  );
+  const criteriaChecked = Array.from(
+    new Set(activeRules.map((name) => RULES[name].wcag))
+  );
+  const levelsChecked = Array.from(
+    new Set(activeRules.map((name) => RULES[name].level))
+  );
+  const incompleteCriteria = [
+    "wcag.1.1.1 (alt text accuracy requires human review)",
+    "wcag.1.4.3 (color contrast requires computed styles)",
+    "wcag.2.1.1 (keyboard operability requires runtime interaction)",
+    "wcag.2.4.7 (focus visibility requires computed styles and interaction)",
+  ];
+  if (typeof profile === "string" && profile.toLowerCase().endsWith("-aa")) {
+    incompleteCriteria.push(
+      "Level AA criteria are not evaluated by this static Level-A DOM rule subset"
+    );
+  }
+
   return {
     summary: {
       profile,
       targets: targetArtifacts.length,
       findings_total: findings.length,
       severity_counts: severityCounts,
+      rules_applied: rulesApplied,
+      engine_rules_applied: engineRulesApplied,
+      verdict: findings.length > 0 ? "fail" : "cantTell",
+      coverage: {
+        scope: "static-dom-partial",
+        automated_rules_count: activeRules.length,
+        criteria_checked: criteriaChecked,
+        levels_checked: levelsChecked,
+        complete: false,
+        incomplete_criteria: incompleteCriteria,
+      },
     },
     findings,
     provenance,
@@ -442,11 +488,29 @@ function checkInputMissingLabel(domData, artifactId) {
   const formControls = ["input", "select", "textarea"];
   const exemptTypes = ["hidden", "submit", "reset", "button", "image"];
 
-  // Build set of IDs that have labels
+  // Build set of IDs that have explicit <label for="..."> and indices wrapped inside <label>
   const labeledIds = new Set();
+  const wrappedControlIndices = new Set();
   for (const node of nodes) {
-    if (node.type === "element" && node.tagName === "label" && node.attrs?.for) {
+    if (node.type !== "element" || node.tagName !== "label") continue;
+    if (node.attrs?.for) {
       labeledIds.add(node.attrs.for);
+    }
+    if (Array.isArray(node.children) && node.children.length > 0) {
+      const pending = [...node.children];
+      const seen = new Set();
+      while (pending.length) {
+        const ref = pending.pop();
+        const child = Number.isInteger(ref) ? nodes[ref] : ref;
+        if (!child || seen.has(child)) continue;
+        seen.add(child);
+        if (child.type === "element" && formControls.includes(child.tagName)) {
+          wrappedControlIndices.add(child.index);
+        }
+        if (Array.isArray(child.children)) {
+          for (const grand of child.children) pending.push(grand);
+        }
+      }
     }
   }
 
@@ -459,11 +523,12 @@ function checkInputMissingLabel(domData, artifactId) {
       if (exemptTypes.includes(type)) continue;
     }
 
-    // Check for label
+    // Check for label (aligned with a11y-evidence-engine: trimmed aria-label, valid aria-labelledby target, explicit/implicit <label>)
     const hasLabel =
-      (node.attrs?.id && labeledIds.has(node.attrs.id)) ||
-      node.attrs?.["aria-label"] ||
-      node.attrs?.["aria-labelledby"];
+      Boolean(node.attrs?.id && labeledIds.has(node.attrs.id)) ||
+      wrappedControlIndices.has(node.index) ||
+      Boolean(node.attrs?.["aria-label"]?.trim()) ||
+      hasValidAriaLabelledBy(node, nodes);
 
     if (!hasLabel) {
       findings.push({
@@ -519,33 +584,39 @@ function fixInputMissingLabel(finding, domData) {
 // HELPERS
 // ============================================================================
 
-const _diagnoseIdIndex = new WeakMap();
+const _diagnoseIdMap = new WeakMap();
 
-function getDiagnoseIdSet(nodes) {
-  let idSet = _diagnoseIdIndex.get(nodes);
-  if (!idSet) {
-    idSet = new Set();
+function getDiagnoseIdMap(nodes) {
+  let idMap = _diagnoseIdMap.get(nodes);
+  if (!idMap) {
+    idMap = new Map();
     for (let i = 0; i < nodes.length; i++) {
       const id = nodes[i]?.attrs?.id;
-      if (id) idSet.add(id);
+      if (id && !idMap.has(id)) idMap.set(id, nodes[i]);
     }
-    _diagnoseIdIndex.set(nodes, idSet);
+    _diagnoseIdMap.set(nodes, idMap);
   }
-  return idSet;
+  return idMap;
+}
+
+function hasValidAriaLabelledBy(node, nodes) {
+  if (!node.attrs?.["aria-labelledby"]) return false;
+  const idMap = getDiagnoseIdMap(nodes);
+  const ids = node.attrs["aria-labelledby"].split(/\s+/);
+  for (const id of ids) {
+    if (!id) continue;
+    const target = idMap.get(id);
+    if (target && getTextContent(target, nodes).trim()) return true;
+  }
+  return false;
 }
 
 function hasAccessibleName(node, nodes) {
   // Check aria-label
   if (node.attrs?.["aria-label"]?.trim()) return true;
 
-  // Check aria-labelledby (O(1) per referenced ID via cached index)
-  if (node.attrs?.["aria-labelledby"]) {
-    const idSet = getDiagnoseIdSet(nodes);
-    const ids = node.attrs["aria-labelledby"].split(/\s+/);
-    for (const id of ids) {
-      if (id && idSet.has(id)) return true;
-    }
-  }
+  // Check aria-labelledby (O(1) per referenced ID via cached index; target must carry text)
+  if (hasValidAriaLabelledBy(node, nodes)) return true;
 
   // Check text content
   const text = getTextContent(node, nodes);

@@ -229,6 +229,7 @@ describe("Wave G10 a11y-mcp-tools security confinement, provenance, and LRU", ()
       children: [],
     });
 
+    const domContent = JSON.stringify({ nodes, root: 0 });
     const bundle = {
       bundle_id: "bundle:perf",
       artifacts: [
@@ -236,7 +237,12 @@ describe("Wave G10 a11y-mcp-tools security confinement, provenance, and LRU", ()
           artifact_id: "artifact:dom:perf",
           media_type: "application/json",
           labels: ["dom-snapshot"],
-          _content: JSON.stringify({ nodes, root: 0 }),
+          digest: {
+            alg: "sha256",
+            hex: crypto.createHash("sha256").update(domContent, "utf8").digest("hex"),
+          },
+          size_bytes: Buffer.byteLength(domContent),
+          _content: domContent,
         },
       ],
       provenance: {

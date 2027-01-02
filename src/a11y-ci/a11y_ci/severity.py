@@ -6,16 +6,23 @@ SEVERITY_ORDER = ["info", "minor", "moderate", "serious", "critical"]
 SEVERITY_RANK: Dict[str, int] = {k: i for i, k in enumerate(SEVERITY_ORDER)}
 
 
+SEVERITY_ALIASES: Dict[str, str] = {
+    "warning": "moderate",
+    "warn": "moderate",
+    "medium": "moderate",
+    "error": "serious",
+    "high": "serious",
+    "low": "minor",
+}
+
+
 def normalize_severity(s: str) -> str:
     """Normalize severity string to canonical form."""
     s = (s or "").strip().lower()
     if s in SEVERITY_ORDER:
         return s
-    # tolerate common alternates
-    if s == "warning":
-        return "moderate"
-    if s == "error":
-        return "serious"
+    if s in SEVERITY_ALIASES:
+        return SEVERITY_ALIASES[s]
     return "info"
 
 

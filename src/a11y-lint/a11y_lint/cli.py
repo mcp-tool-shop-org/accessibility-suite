@@ -184,11 +184,22 @@ def scan(
         for msg in messages:
             if msg.level.value == "OK":
                 continue
-            findings.append({
+            finding: dict[str, object] = {
                 "id": msg.code or msg.rule or "UNKNOWN",
                 "severity": severity_map.get(msg.level.value, "info"),
                 "message": msg.what or "",
-            })
+            }
+            if msg.location is not None:
+                loc_obj: dict[str, object] = {}
+                if msg.location.file:
+                    loc_obj["path"] = msg.location.file
+                if msg.location.line is not None and msg.location.line >= 1:
+                    loc_obj["line"] = int(msg.location.line)
+                if msg.location.column is not None and msg.location.column >= 1:
+                    loc_obj["column"] = int(msg.location.column)
+                if loc_obj:
+                    finding["location"] = loc_obj
+            findings.append(finding)
         gate_scorecard = {
             "meta": {"tool": "a11y-lint", "version": __version__},
             "findings": findings,

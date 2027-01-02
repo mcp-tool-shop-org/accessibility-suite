@@ -148,3 +148,32 @@ class TestAllowlistLoading:
         expired = allow.expired_entries()
         assert len(expired) == 1
         assert expired[0].id == "CLI.COLOR.ONLY"
+
+
+def test_high_severity_maps_to_serious_and_distinct_locations_do_not_collapse(tmp_path):
+    """[f7185ed2]: 'high'/'medium'/'low' map properly (never downgraded to info) and distinct locations stay distinct."""
+    from a11y_ci.severity import normalize_severity
+
+    assert normalize_severity("high") == "serious"
+    assert normalize_severity("medium") == "moderate"
+    assert normalize_severity("low") == "minor"
+
+    sc_data = {
+        "meta": {"tool": "a11y-diagnose", "version": "0.1.0"},
+        "findings": [
+            {"id": "a11y.img.missing_alt", "severity": "high", "message": "Missing alt", "location": {"path": "a.html", "line": 3}},
+            {"id": "a11y.img.missing_alt", "severity": "high", "message": "Missing alt", "location": {"path": "a.html", "line": 9}},
+        ],
+    }
+    sc_path = tmp_path / "diag.scorecard.json"
+    sc_path.write_text(json.dumps(sc_data), encoding="utf-8")
+
+    sc = Scorecard.load(str(sc_path))
+    assert len(sc.findings) == 2
+    assert sc.counts()["serious"] == 2
+    assert sc.counts()["info"] == 0
+
+    res = gate(current=sc, baseline=None, fail_on="serious", allowlist=None)
+    assert not res.ok
+    assert "a11y.img.missing_alt" in res.current_blocking_ids
+    assert len(res.current_blocking_findings) == 2
