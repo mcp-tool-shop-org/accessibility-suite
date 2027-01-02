@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Keyboard Operability and Focus Visibility (WCAG 2.1.1 / 2.4.7 cantTell)</title>
+  <style>button:focus { outline: none; }</style>
+</head>
+<body>
+  <main>
+    <div role="dialog" tabindex="0" onclick="openPanel()">Custom widget requires runtime keyboard check</div>
+    <button type="button">Confirm Action</button>
+  </main>
+</body>
+</html>

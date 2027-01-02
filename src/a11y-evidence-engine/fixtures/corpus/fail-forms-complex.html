@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Complex Form Corpus</title></head>
+<body>
+  <form>
+    <input type="hidden" name="csrf" value="abc">
+    <label for="email">Email</label>
+    <input id="email" type="email">
+    <label>Full Name <input type="text" name="full_name"></label>
+    <input type="search" aria-label="Filter results">
+    <span id="region-label">Region</span>
+    <select aria-labelledby="region-label"><option>US</option></select>
+    <input type="submit" value="Save">
+
+    <input type="text" name="unlabeled_field">
+    <select aria-labelledby="nonexistent-id"><option>A</option></select>
+    <span id="blank-label">   </span>
+    <textarea aria-labelledby="blank-label"></textarea>
+  </form>
+</body>
+</html>

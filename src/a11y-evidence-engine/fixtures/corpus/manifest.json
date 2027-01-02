@@ -1,0 +1,102 @@
+{
+  "schema": "a11y-ground-truth-corpus-v1",
+  "description": "Ground-truth HTML evaluation corpus covering static Level-A failures and WCAG 2.2 AA cantTell cases.",
+  "cases": [
+    {
+      "id": "fail-missing-lang-whitespace",
+      "file": "fail-missing-lang-whitespace.html",
+      "expected_verdict": "fail",
+      "expected_engine_rules": {
+        "html.document.missing_lang": 1
+      }
+    },
+    {
+      "id": "fail-images-mixed",
+      "file": "fail-images-mixed.html",
+      "expected_verdict": "fail",
+      "expected_engine_rules": {
+        "html.img.missing_alt": 2
+      }
+    },
+    {
+      "id": "fail-forms-complex",
+      "file": "fail-forms-complex.html",
+      "expected_verdict": "fail",
+      "expected_engine_rules": {
+        "html.form_control.missing_label": 3
+      }
+    },
+    {
+      "id": "fail-interactive-icons",
+      "file": "fail-interactive-icons.html",
+      "expected_verdict": "fail",
+      "expected_engine_rules": {
+        "html.interactive.missing_name": 3
+      }
+    },
+    {
+      "id": "fail-checkout-multi-defect",
+      "file": "fail-checkout-multi-defect.html",
+      "expected_verdict": "fail",
+      "expected_engine_rules": {
+        "html.document.missing_lang": 1,
+        "html.img.missing_alt": 1,
+        "html.form_control.missing_label": 1,
+        "html.interactive.missing_name": 2
+      }
+    },
+    {
+      "id": "fail-aria-labelledby-dangling",
+      "file": "fail-aria-labelledby-dangling.html",
+      "expected_verdict": "fail",
+      "expected_engine_rules": {
+        "html.form_control.missing_label": 1,
+        "html.interactive.missing_name": 1
+      }
+    },
+    {
+      "id": "canttell-accessible-article",
+      "file": "canttell-accessible-article.html",
+      "expected_verdict": "cantTell",
+      "expected_engine_rules": {},
+      "required_incomplete_substrings": [
+        "wcag.1.1.1",
+        "wcag.1.4.3",
+        "wcag.2.1.1",
+        "wcag.2.4.7",
+        "Level AA"
+      ]
+    },
+    {
+      "id": "canttell-low-contrast",
+      "file": "canttell-low-contrast.html",
+      "expected_verdict": "cantTell",
+      "expected_engine_rules": {},
+      "required_incomplete_substrings": [
+        "wcag.1.4.3",
+        "Level AA"
+      ]
+    },
+    {
+      "id": "canttell-meaningless-alt",
+      "file": "canttell-meaningless-alt.html",
+      "expected_verdict": "cantTell",
+      "expected_engine_rules": {},
+      "required_incomplete_substrings": [
+        "wcag.1.1.1",
+        "Level AA"
+      ]
+    },
+    {
+      "id": "canttell-keyboard-trap-focus",
+      "file": "canttell-keyboard-trap-focus.html",
+      "expected_verdict": "cantTell",
+      "expected_engine_rules": {},
+      "required_incomplete_substrings": [
+        "wcag.2.1.1",
+        "wcag.2.4.7",
+        "Level AA"
+      ]
+    }
+  ]
+}
