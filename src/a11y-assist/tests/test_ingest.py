@@ -9,8 +9,10 @@ import pytest
 
 from a11y_assist.ingest import (
     IngestError,
+    REQUIRED_PROVENANCE_FIELDS,
     build_advisories,
     canonicalize,
+    count_severities,
     group_by_file,
     group_by_rule,
     ingest,
@@ -344,3 +346,189 @@ def test_ingest_exit_contract(findings_with_provenance):
     assert runner.invoke(main, cmd).exit_code == 4
     findings_with_provenance.write_text("{")
     assert runner.invoke(main, cmd).exit_code == 2
+
+
+class TestStrictProvenanceTamperResistance:
+    """Regression tests for strict provenance bypasses (omitted keys, pre-filter drops, spoofed summary)."""
+
+    @pytest.mark.parametrize("omitted_key", REQUIRED_PROVENANCE_FIELDS)
+    def test_verify_provenance_rejects_omitted_finding_key(
+        self, findings_with_provenance: Path, omitted_key: str
+    ):
+        root = findings_with_provenance.parent
+        finding = load_findings(findings_with_provenance)["findings"][0]
+        finding.pop(omitted_key)
+
+        success, error = verify_provenance(finding, root)
+        assert not success
+        assert error is not None
+        assert f"Missing required field: {omitted_key}" in error
+
+    @pytest.mark.parametrize("omitted_key", REQUIRED_PROVENANCE_FIELDS)
+    def test_verify_provenance_rejects_omitted_envelope_result_key(
+        self, findings_with_provenance: Path, omitted_key: str
+    ):
+        root = findings_with_provenance.parent
+        finding = load_findings(findings_with_provenance)["findings"][0]
+        env_path = root / finding["evidence_ref"]["envelope"]
+        envelope = json.loads(env_path.read_text())
+        envelope["mcp.envelope.v0.1"]["result"].pop(omitted_key)
+        env_path.write_text(json.dumps(envelope))
+
+        success, error = verify_provenance(finding, root)
+        assert not success
+        assert error is not None
+        assert f"Missing envelope field: {omitted_key}" in error
+
+    def test_verify_provenance_rejects_non_dict_finding_and_result(
+        self, findings_with_provenance: Path
+    ):
+        root = findings_with_provenance.parent
+        success, error = verify_provenance("not-a-dict", root)  # type: ignore[arg-type]
+        assert not success
+        assert error is not None and "JSON object" in error
+
+        finding = load_findings(findings_with_provenance)["findings"][0]
+        env_path = root / finding["evidence_ref"]["envelope"]
+        envelope = json.loads(env_path.read_text())
+        envelope["mcp.envelope.v0.1"]["result"] = "not-a-dict"
+        env_path.write_text(json.dumps(envelope))
+
+        success, error = verify_provenance(finding, root)
+        assert not success
+        assert error is not None and "Invalid envelope result" in error
+
+    def test_strict_ingest_verifies_low_severity_before_filtering(
+        self, findings_with_provenance: Path
+    ):
+        """Tampered warning/info findings must fail strict provenance even with --min-severity error."""
+        from a11y_assist.cli import main
+        from click.testing import CliRunner
+
+        # Tamper with finding-0004 (severity: warning) by corrupting its envelope
+        warn_env = (
+            findings_with_provenance.parent / "provenance/finding-0004/envelope.json"
+        )
+        envelope = json.loads(warn_env.read_text())
+        envelope["mcp.envelope.v0.1"]["result"]["message"] = "tampered"
+        warn_env.write_text(json.dumps(envelope))
+
+        result = ingest(
+            findings_with_provenance,
+            verify_provenance_flag=True,
+            min_severity="error",
+        )
+        assert not result.provenance_verified
+        assert any("finding-0004" in err for err in result.provenance_errors)
+
+        runner = CliRunner()
+        cli_res = runner.invoke(
+            main,
+            [
+                "ingest",
+                str(findings_with_provenance),
+                "--strict",
+                "--min-severity",
+                "error",
+            ],
+        )
+        assert cli_res.exit_code == 4
+
+    def test_strict_ingest_rejects_omitted_severity_even_with_min_severity_error(
+        self, findings_with_provenance: Path
+    ):
+        """Deleting 'severity' from an error finding must not bypass provenance under --min-severity error."""
+        from a11y_assist.cli import main
+        from click.testing import CliRunner
+
+        data = json.loads(findings_with_provenance.read_text())
+        data["findings"][0].pop("severity")
+        findings_with_provenance.write_text(json.dumps(data))
+
+        runner = CliRunner()
+        cli_res = runner.invoke(
+            main,
+            [
+                "ingest",
+                str(findings_with_provenance),
+                "--strict",
+                "--min-severity",
+                "error",
+            ],
+        )
+        assert cli_res.exit_code == 4
+
+    def test_strict_ingest_rejects_non_dict_finding_entry(
+        self, findings_with_provenance: Path
+    ):
+        """Non-dict items injected into findings array must fail strict provenance."""
+        from a11y_assist.cli import main
+        from click.testing import CliRunner
+
+        data = json.loads(findings_with_provenance.read_text())
+        data["findings"].append("injected-string")
+        findings_with_provenance.write_text(json.dumps(data))
+
+        result = ingest(findings_with_provenance, verify_provenance_flag=True)
+        assert not result.provenance_verified
+        assert any("Expected JSON object" in err for err in result.provenance_errors)
+
+        runner = CliRunner()
+        cli_res = runner.invoke(
+            main, ["ingest", str(findings_with_provenance), "--strict"]
+        )
+        assert cli_res.exit_code == 4
+
+    def test_cli_fail_on_ignores_spoofed_summary_block(
+        self, findings_with_provenance: Path
+    ):
+        """Spoofing summary.errors=0 and summary.warnings=0 must not produce exit code 0."""
+        from a11y_assist.cli import main
+        from click.testing import CliRunner
+
+        data = json.loads(findings_with_provenance.read_text())
+        data["summary"] = {"files_scanned": 2, "errors": 0, "warnings": 0, "info": 0}
+        findings_with_provenance.write_text(json.dumps(data))
+
+        runner = CliRunner()
+        err_res = runner.invoke(
+            main,
+            ["ingest", str(findings_with_provenance), "--strict", "--fail-on", "error"],
+        )
+        assert err_res.exit_code == 3
+
+        # Keep only the verified warning finding with spoofed summary.warnings=0
+        data["findings"] = [data["findings"][3]]
+        data["summary"] = {"files_scanned": 2, "errors": 0, "warnings": 0, "info": 0}
+        findings_with_provenance.write_text(json.dumps(data))
+
+        warn_res = runner.invoke(
+            main,
+            [
+                "ingest",
+                str(findings_with_provenance),
+                "--strict",
+                "--fail-on",
+                "warning",
+            ],
+        )
+        assert warn_res.exit_code == 3
+
+        # With --fail-on error and only a verified warning finding, should exit 0
+        ok_res = runner.invoke(
+            main,
+            ["ingest", str(findings_with_provenance), "--strict", "--fail-on", "error"],
+        )
+        assert ok_res.exit_code == 0
+
+    def test_count_severities_counts_directly_from_findings(self):
+        counts = count_severities(
+            [
+                {"severity": "error"},
+                {"severity": "warning"},
+                {"severity": "info"},
+                {"severity": "unknown"},
+                "ignored",  # type: ignore[list-item]
+            ]
+        )
+        assert counts == {"errors": 1, "warnings": 1, "info": 2}

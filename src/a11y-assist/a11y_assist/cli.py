@@ -534,6 +534,7 @@ def ingest_cmd(
     """
     from .ingest import (
         IngestError,
+        count_severities,
         ingest,
         render_text_summary,
         write_advisories,
@@ -561,7 +562,7 @@ def ingest_cmd(
 
     # Check strict mode
     if strict:
-        if result.provenance_errors:
+        if not result.provenance_verified or result.provenance_errors:
             click.echo("Provenance verification failed:", err=True)
             for err in result.provenance_errors:
                 click.echo(f"  - {err}", err=True)
@@ -589,12 +590,13 @@ def ingest_cmd(
         click.echo(render_text_summary(result))
         click.echo(f"\nOutput: {out}")
 
-    # Determine exit code based on --fail-on
+    # Determine exit code based on --fail-on strictly from findings (never unverified summary)
     if fail_on == "never":
         raise SystemExit(0)
 
-    errors = result.summary.get("errors", 0)
-    warnings = result.summary.get("warnings", 0)
+    counts = count_severities(result.findings)
+    errors = counts["errors"]
+    warnings = counts["warnings"]
 
     if fail_on == "error" and errors > 0:
         raise SystemExit(3)
