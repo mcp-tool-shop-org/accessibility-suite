@@ -79,6 +79,39 @@ COLOR_ONLY_PATTERNS = [
     r"marked (red|green|yellow|blue)",
 ]
 
+# Precompiled combined patterns for single-pass per-line scanning
+_JARGON_EXPLANATIONS: dict[str, str] = {
+    "NaN": "NaN (Not a Number)",
+    "EOF": "EOF (End of File)",
+    "EOL": "EOL (End of Line)",
+    "STDIN": "STDIN (standard input)",
+    "STDOUT": "STDOUT (standard output)",
+    "STDERR": "STDERR (standard error)",
+    "SIGKILL": "SIGKILL signal",
+    "SIGTERM": "SIGTERM signal",
+    "OOM": "OOM (Out of Memory)",
+    "TTY": "TTY (terminal)",
+    "PID": "PID (process ID)",
+    "UID": "UID (user ID)",
+    "GID": "GID (group ID)",
+}
+_JARGON_RE = re.compile(r"\b(?:" + "|".join(_JARGON_EXPLANATIONS) + r")\b")
+_ALL_CAPS_RE = re.compile(r"\b[A-Z]{5,}\b")
+_ALL_CAPS_ACRONYMS = frozenset({"ERROR", "WARN", "DEBUG", "FATAL", "TRACE", "HTTPS", "HTTP"})
+_COLOR_ONLY_RE = re.compile(
+    r"(?:shown in|highlighted in|marked)\s+(?:red|green|yellow|blue)"
+    r"|(?:red|green|yellow|blue)\s+indicates",
+    re.IGNORECASE,
+)
+_PUNCT_MARKER_RE = re.compile(r"ERROR|WARN|FAIL|INVALID", re.IGNORECASE)
+_STRUCT_MARKER_RE = re.compile(r"ERROR|FAIL|EXCEPTION", re.IGNORECASE)
+_STRUCT_WHY_RE = re.compile(r"because|since|due to|reason", re.IGNORECASE)
+_STRUCT_FIX_RE = re.compile(r"try|fix|resolve|solution|to fix|you can", re.IGNORECASE)
+_AMBIGUOUS_PRONOUN_RE = re.compile(
+    r"^\s*(it|this|that|these|those)\s+(?:is|was|are|were|failed|error)",
+    re.IGNORECASE,
+)
+
 # Maximum recommended line length for readability
 MAX_LINE_LENGTH = 120
 
@@ -116,11 +149,7 @@ def check_line_length(text: str, file: str | None, line_num: int) -> A11yMessage
 
 def check_all_caps(text: str, file: str | None, line_num: int) -> A11yMessage | None:
     """Check for all-caps messages (excluding short acronyms)."""
-    # Find words that are all caps and longer than 4 characters
-    words = re.findall(r"\b[A-Z]{5,}\b", text)
-    # Filter out common acronyms
-    acronyms = {"ERROR", "WARN", "DEBUG", "FATAL", "TRACE", "HTTPS", "HTTP"}
-    long_caps = [w for w in words if w not in acronyms]
+    long_caps = [w for w in _ALL_CAPS_RE.findall(text) if w not in _ALL_CAPS_ACRONYMS]
 
     if long_caps:
         return A11yMessage.warn(
@@ -139,45 +168,44 @@ def check_all_caps(text: str, file: str | None, line_num: int) -> A11yMessage | 
 
 def check_jargon(text: str, file: str | None, line_num: int) -> A11yMessage | None:
     """Check for technical jargon that may be unclear."""
-    for pattern, term in JARGON_PATTERNS:
-        match = re.search(pattern, text)
-        if match:
-            return A11yMessage.warn(
-                code=ErrorCodes.JARGON_DETECTED,
-                what=f"Technical jargon detected: '{match.group()}'",
-                why=(
-                    "Technical abbreviations may be unfamiliar to new users or those "
-                    "using assistive technologies that read text literally."
-                ),
-                fix=f"Consider expanding or explaining the term: {term}",
-                rule="plain-language",
-                location=_make_location(
-                    file, line_num, column=match.start() + 1, context=match.group()
-                ),
-            )
+    match = _JARGON_RE.search(text)
+    if match:
+        matched = match.group()
+        term = _JARGON_EXPLANATIONS[matched]
+        return A11yMessage.warn(
+            code=ErrorCodes.JARGON_DETECTED,
+            what=f"Technical jargon detected: '{matched}'",
+            why=(
+                "Technical abbreviations may be unfamiliar to new users or those "
+                "using assistive technologies that read text literally."
+            ),
+            fix=f"Consider expanding or explaining the term: {term}",
+            rule="plain-language",
+            location=_make_location(
+                file, line_num, column=match.start() + 1, context=matched
+            ),
+        )
     return None
 
 
 def check_color_only(text: str, file: str | None, line_num: int) -> A11yMessage | None:
     """Check for information conveyed only through color."""
-    text_lower = text.lower()
-    for pattern in COLOR_ONLY_PATTERNS:
-        match = re.search(pattern, text_lower)
-        if match:
-            return A11yMessage.error(
-                code=ErrorCodes.COLOR_ONLY_INFO,
-                what="Information conveyed only through color",
-                why=(
-                    "Users who are colorblind or using monochrome displays cannot "
-                    "perceive color-based information. This violates WCAG 2.1 SC 1.4.1."
-                ),
-                fix=(
-                    "Supplement color with text indicators like [ERROR], [OK], or icons. "
-                    "Never rely solely on color to convey meaning."
-                ),
-                rule="no-color-only",
-                location=_make_location(file, line_num, context=match.group()),
-            )
+    match = _COLOR_ONLY_RE.search(text)
+    if match:
+        return A11yMessage.error(
+            code=ErrorCodes.COLOR_ONLY_INFO,
+            what="Information conveyed only through color",
+            why=(
+                "Users who are colorblind or using monochrome displays cannot "
+                "perceive color-based information. This violates WCAG 2.1 SC 1.4.1."
+            ),
+            fix=(
+                "Supplement color with text indicators like [ERROR], [OK], or icons. "
+                "Never rely solely on color to convey meaning."
+            ),
+            rule="no-color-only",
+            location=_make_location(file, line_num, context=match.group().lower()),
+        )
     return None
 
 
@@ -204,10 +232,7 @@ def check_missing_punctuation(
     text: str, file: str | None, line_num: int
 ) -> A11yMessage | None:
     """Check if error messages lack proper punctuation."""
-    # Only check lines that look like error messages
-    if not any(
-        marker in text.upper() for marker in ["ERROR", "WARN", "FAIL", "INVALID"]
-    ):
+    if not _PUNCT_MARKER_RE.search(text):
         return None
 
     # Check if the message ends with punctuation
@@ -231,21 +256,10 @@ def check_error_structure(
     text: str, file: str | None, line_num: int
 ) -> A11yMessage | None:
     """Check if error messages follow the What/Why/Fix structure."""
-    # Look for error indicators
-    if not any(marker in text.upper() for marker in ["ERROR", "FAIL", "EXCEPTION"]):
+    if not _STRUCT_MARKER_RE.search(text):
         return None
 
-    # Check for explanation (why/because/since)
-    has_why = any(
-        word in text.lower() for word in ["because", "since", "due to", "reason"]
-    )
-    # Check for fix suggestion
-    has_fix = any(
-        word in text.lower()
-        for word in ["try", "fix", "resolve", "solution", "to fix", "you can"]
-    )
-
-    if not has_why and not has_fix:
+    if not _STRUCT_WHY_RE.search(text) and not _STRUCT_FIX_RE.search(text):
         return A11yMessage.warn(
             code=ErrorCodes.MISSING_WHY,
             what="Error message lacks explanation or fix suggestion",
@@ -264,22 +278,18 @@ def check_ambiguous_pronouns(
     text: str, file: str | None, line_num: int
 ) -> A11yMessage | None:
     """Check for ambiguous pronouns without clear referents."""
-    # Patterns like "it failed" or "this is invalid" at the start
-    ambiguous = re.search(
-        r"^(it|this|that|these|those)\s+(is|was|are|were|failed|error)",
-        text.lower().strip(),
-    )
+    ambiguous = _AMBIGUOUS_PRONOUN_RE.search(text)
     if ambiguous:
         return A11yMessage.warn(
             code=ErrorCodes.AMBIGUOUS_PRONOUN,
-            what=f"Ambiguous pronoun '{ambiguous.group(1)}' without clear referent",
+            what=f"Ambiguous pronoun '{ambiguous.group(1).lower()}' without clear referent",
             why=(
                 "Pronouns without clear referents can confuse users, especially those "
                 "with cognitive disabilities or those using screen readers."
             ),
             fix="Replace the pronoun with the specific thing being referenced.",
             rule="no-ambiguous-pronouns",
-            location=_make_location(file, line_num, context=ambiguous.group()),
+            location=_make_location(file, line_num, context=ambiguous.group().strip().lower()),
         )
     return None
 

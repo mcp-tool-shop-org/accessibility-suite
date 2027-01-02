@@ -161,7 +161,13 @@ test("All fixtures use consistent envelope version", () => {
 test("live capture and diagnosis return schema-valid evidence and verify content", async t => {
   const ajv = makeAjv();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "capture-"));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const prevRoot = process.env.A11Y_WORKSPACE_ROOT;
+  process.env.A11Y_WORKSPACE_ROOT = dir;
+  t.after(() => {
+    if (prevRoot === undefined) delete process.env.A11Y_WORKSPACE_ROOT;
+    else process.env.A11Y_WORKSPACE_ROOT = prevRoot;
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
   const file = path.join(dir, "résumé.html");
   fs.writeFileSync(file, '<html><body><img src="x"><button><span>Café</span></button></body></html>');
   async function call(name, args, failed = false) {

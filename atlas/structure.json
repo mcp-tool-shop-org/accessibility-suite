@@ -48,7 +48,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "0a28014abda101216452dba261e27a3b133d9520497b3ab8d9f022ac857ea35e",
+          "hash": "a2bd5d3dcd88ba95e855cfeeb5b4ef78c95bfc5279ea9a2c30371f27693a7acc",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -83,7 +83,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 0,
+      "dynamicReads": 3,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -1435,22 +1435,52 @@
               "line": 82
             },
             {
+              "in": "_resolve_contained_bundle_path",
+              "kind": "raise",
+              "line": 93
+            },
+            {
+              "in": "_resolve_contained_bundle_path",
+              "kind": "raise",
+              "line": 97
+            },
+            {
+              "in": "_resolve_contained_bundle_path",
+              "kind": "raise",
+              "line": 99
+            },
+            {
+              "in": "_resolve_contained_bundle_path",
+              "kind": "raise",
+              "line": 108
+            },
+            {
+              "in": "_resolve_contained_bundle_path",
+              "kind": "raise",
+              "line": 112
+            },
+            {
               "in": "verify_provenance",
               "kind": "except",
-              "line": 172
+              "line": 139
+            },
+            {
+              "in": "verify_provenance",
+              "kind": "except",
+              "line": 204
             },
             {
               "in": "canonicalize",
               "kind": "raise",
-              "line": 190
+              "line": 222
             },
             {
               "in": "canonicalize",
               "kind": "raise",
-              "line": 201
+              "line": 233
             }
           ],
-          "hash": "677f3fcfc1ee8eb0c004b66e9db130f333e6903843981e6d7b1eff2948759579",
+          "hash": "73545e6008a2b321021aa88c5093dd8118344be7255279c8c66acb3ebaba9c1c",
           "importsFiles": [
             "src/a11y-assist/a11y_assist/__init__.py"
           ],
@@ -1472,10 +1502,43 @@
             {
               "calls": [
                 {
+                  "line": 101,
+                  "name": "resolve",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_resolve_contained_bundle_path"
+            },
+            {
+              "calls": [
+                {
+                  "line": 101,
+                  "name": "resolve",
+                  "target": null,
+                  "via": "_resolve_contained_bundle_path"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "verify_provenance"
+            },
+            {
+              "calls": [
+                {
                   "line": 59,
                   "name": "exists",
                   "target": null,
                   "via": "load_findings"
+                },
+                {
+                  "line": 101,
+                  "name": "resolve",
+                  "target": null,
+                  "via": "_resolve_contained_bundle_path"
                 }
               ],
               "exported": true,
@@ -2406,6 +2469,24 @@
           ],
           "path": "src/a11y-assist/tests/test_triage.py",
           "pytestStyle": true
+        },
+        {
+          "exports": [
+            "test_resolve_contained_bundle_path_allows_valid_relative_paths",
+            "test_resolve_contained_bundle_path_rejects_escapes",
+            "test_verify_provenance_accepts_contained_dot_relative_bundle",
+            "test_verify_provenance_rejects_absolute_path_even_when_target_exists",
+            "test_verify_provenance_rejects_missing_non_string_and_directory_refs",
+            "test_verify_provenance_rejects_parent_traversal_even_when_target_exists",
+            "test_verify_provenance_rejects_symlinks_escaping_bundle"
+          ],
+          "hash": "6cbf7efc68fb3b250a9c897766e1db69a000907be9e9ae6ec63c6c24811c6154",
+          "importsFiles": [
+            "src/a11y-assist/a11y_assist/ingest.py"
+          ],
+          "path": "src/a11y-assist/tests/test_wave_g10_provenance_confinement.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         }
       ],
       "globs": [
@@ -2416,7 +2497,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 7,
+          "reads": 4,
           "where": [
             "caller"
           ],
@@ -2430,13 +2511,13 @@
           "writes": 1
         }
       ],
-      "outsideReads": 8,
+      "outsideReads": 5,
       "outsideWrites": 4,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 16,
+      "testedBy": 17,
       "unresolvedSites": 0
     },
     {
@@ -2923,7 +3004,7 @@
           "exports": [
             "render_pr_comment"
           ],
-          "hash": "f781c6606338c1eb11a80634916a8225fbdc83a0cb7a8a1d55f1d1409bd8def1",
+          "hash": "f35c37dd2b72258d0dfc84cfefc234cff316cb5346f3fc9c437080a34f12cff4",
           "path": "src/a11y-ci/a11y_ci/pr_comment.py"
         },
         {
@@ -3367,6 +3448,23 @@
           ],
           "path": "src/a11y-ci/tests/test_smoke_cli.py",
           "pytestStyle": true
+        },
+        {
+          "exports": [
+            "test_escape_md_neutralizes_markdown_and_newlines",
+            "test_format_code_span_prevents_backtick_breakout",
+            "test_render_pr_comment_escapes_untrusted_fields_and_drops_javascript_url",
+            "test_render_pr_comment_handles_malformed_top_level_types",
+            "test_safe_http_url_encodes_markdown_delimiters",
+            "test_safe_http_url_rejects_unsafe_schemes_and_malformed_urls"
+          ],
+          "hash": "a4b12d8188c41f8b00732e0804ffc99210f0bffaac5f564137aeddd2736fd0cc",
+          "importsFiles": [
+            "src/a11y-ci/a11y_ci/pr_comment.py"
+          ],
+          "path": "src/a11y-ci/tests/test_wave_g10_pr_comment_escaping.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         }
       ],
       "globs": [
@@ -3390,11 +3488,11 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 1,
+      "dynamicReads": 0,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -3521,26 +3619,47 @@
         },
         {
           "exports": [
-            "walkHtmlFiles"
+            "walkHtmlFiles",
+            "walkHtmlFilesAsync"
           ],
           "failurePaths": [
             {
-              "in": "walkHtmlFiles",
-              "kind": "throw",
-              "line": 18
+              "in": "walkHtmlFilesAsync",
+              "kind": "catch",
+              "line": 19
             },
             {
-              "in": "walkHtmlFiles",
+              "in": "walkHtmlFilesAsync",
+              "kind": "throw",
+              "line": 20
+            },
+            {
+              "in": "walkHtmlFilesAsync",
               "kind": "throw",
               "line": 27
             },
             {
+              "in": "walkHtmlFilesAsync",
+              "kind": "throw",
+              "line": 36
+            },
+            {
               "in": "walkHtmlFiles",
               "kind": "throw",
-              "line": 37
+              "line": 69
+            },
+            {
+              "in": "walkHtmlFiles",
+              "kind": "throw",
+              "line": 78
+            },
+            {
+              "in": "walkHtmlFiles",
+              "kind": "throw",
+              "line": 88
             }
           ],
-          "hash": "e8c4c97744f8ceab51047c706774490508f61c09e888721a89d297f80ec27a7e",
+          "hash": "a27e5ac2534f59275887fedeb1d176102eea4f9fc5c495c04dbdb5a13c4bb598",
           "path": "src/a11y-evidence-engine/src/fswalk.js"
         },
         {
@@ -3550,7 +3669,7 @@
             "getTextContent",
             "parseHtml"
           ],
-          "hash": "f8e121d1f4edb11d02c2af99a7b0e68d0db03cea9c23f18c1f6ac36516324c0c",
+          "hash": "f0041ab6f0efa2193f86843d05bc711972554ece91f225094f25c86eec224329",
           "importNames": [
             {
               "form": "require",
@@ -3648,10 +3767,10 @@
             {
               "in": "scan",
               "kind": "throw",
-              "line": 29
+              "line": 44
             }
           ],
-          "hash": "715bceea490b739b659ec9a0aeb481afe361ad99954f80df207a7fff4febe1dc",
+          "hash": "d74d955fab3aac5d2c94ae83c0c28db1890a74e22bd1ebfd039ea8dfc624404d",
           "importOrder": [
             "src/a11y-evidence-engine/src/fswalk.js",
             "src/a11y-evidence-engine/src/html_parse.js",
@@ -3693,6 +3812,16 @@
           ],
           "path": "src/a11y-evidence-engine/test/vectors.test.js",
           "testFramework": "node --test"
+        },
+        {
+          "hash": "6427ba8e0246d3303896004671bf5f1755d502e3a06e3e338c7ea3d7c5568df9",
+          "importsFiles": [
+            "src/a11y-evidence-engine/src/fswalk.js",
+            "src/a11y-evidence-engine/src/html_parse.js",
+            "src/a11y-evidence-engine/src/scan.js"
+          ],
+          "path": "src/a11y-evidence-engine/test/wave-g10-async-and-index.test.js",
+          "testFramework": "node --test"
         }
       ],
       "globs": [
@@ -3703,20 +3832,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 4,
+          "reads": 7,
           "where": [
             "caller"
           ],
           "writes": 6
         }
       ],
-      "outsideReads": 4,
+      "outsideReads": 7,
       "outsideWrites": 6,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -4100,7 +4229,7 @@
             "get_rule_names",
             "scan"
           ],
-          "hash": "da4e5ed5092f4fc01fe20e56b8d18d750e6fe3e002be317dcc8715a46fb9f7c2",
+          "hash": "c573423ec561472c6153c2ca84db886050a37ddab9a0896b8367fcc1a05a9864",
           "importsFiles": [
             "src/a11y-lint/a11y_lint/errors.py"
           ],
@@ -4109,7 +4238,7 @@
             {
               "calls": [
                 {
-                  "line": 95,
+                  "line": 128,
                   "name": "Location",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4125,7 +4254,7 @@
               "calls": [
                 {
                   "branch": "len(line) > MAX_LINE_LENGTH",
-                  "line": 95,
+                  "line": 128,
                   "name": "Location",
                   "over": "enumerate(lines)",
                   "target": {
@@ -4135,7 +4264,7 @@
                 },
                 {
                   "branch": "len(line) > MAX_LINE_LENGTH",
-                  "line": 103,
+                  "line": 136,
                   "name": "warn",
                   "over": "enumerate(lines)",
                   "target": {
@@ -4152,7 +4281,7 @@
               "calls": [
                 {
                   "branch": "long_caps",
-                  "line": 95,
+                  "line": 128,
                   "name": "Location",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4161,7 +4290,7 @@
                 },
                 {
                   "branch": "long_caps",
-                  "line": 126,
+                  "line": 155,
                   "name": "warn",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4177,7 +4306,7 @@
               "calls": [
                 {
                   "branch": "match",
-                  "line": 95,
+                  "line": 128,
                   "name": "Location",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4186,7 +4315,7 @@
                 },
                 {
                   "branch": "match",
-                  "line": 145,
+                  "line": 175,
                   "name": "warn",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4202,7 +4331,7 @@
               "calls": [
                 {
                   "branch": "match",
-                  "line": 95,
+                  "line": 128,
                   "name": "Location",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4211,7 +4340,7 @@
                 },
                 {
                   "branch": "match",
-                  "line": 167,
+                  "line": 195,
                   "name": "error",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4227,7 +4356,7 @@
               "calls": [
                 {
                   "branch": "len(emojis) > 3",
-                  "line": 95,
+                  "line": 128,
                   "name": "Location",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4236,7 +4365,7 @@
                 },
                 {
                   "branch": "len(emojis) > 3",
-                  "line": 188,
+                  "line": 216,
                   "name": "warn",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4251,13 +4380,13 @@
             {
               "calls": [
                 {
-                  "line": 214,
+                  "line": 239,
                   "name": "rstrip",
                   "target": null
                 },
                 {
                   "branch": "stripped and stripped[-1] not in \".!?:\"",
-                  "line": 95,
+                  "line": 128,
                   "name": "Location",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4266,7 +4395,7 @@
                 },
                 {
                   "branch": "stripped and stripped[-1] not in \".!?:\"",
-                  "line": 216,
+                  "line": 241,
                   "name": "warn",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4281,8 +4410,8 @@
             {
               "calls": [
                 {
-                  "branch": "not has_why and not has_fix",
-                  "line": 95,
+                  "branch": "not _STRUCT_WHY_RE.search(text) and not _STRUCT_FIX_RE.sear…",
+                  "line": 128,
                   "name": "Location",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4290,8 +4419,8 @@
                   "via": "_make_location"
                 },
                 {
-                  "branch": "not has_why and not has_fix",
-                  "line": 249,
+                  "branch": "not _STRUCT_WHY_RE.search(text) and not _STRUCT_FIX_RE.sear…",
+                  "line": 263,
                   "name": "warn",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4307,7 +4436,7 @@
               "calls": [
                 {
                   "branch": "ambiguous",
-                  "line": 95,
+                  "line": 128,
                   "name": "Location",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4316,7 +4445,7 @@
                 },
                 {
                   "branch": "ambiguous",
-                  "line": 273,
+                  "line": 283,
                   "name": "warn",
                   "target": {
                     "file": "src/a11y-lint/a11y_lint/errors.py"
@@ -4531,6 +4660,22 @@
           ],
           "path": "src/a11y-lint/tests/test_validate.py",
           "pytestStyle": true
+        },
+        {
+          "exports": [
+            "test_precompiled_all_caps_punctuation_structure_and_pronouns",
+            "test_precompiled_color_only_regex_variants",
+            "test_precompiled_jargon_regex_matches_all_terms",
+            "test_scanner_large_log_single_pass_accuracy"
+          ],
+          "hash": "6bad2dce50b8eec2a8850cfefda616d8c82fa38f4d22d00a6a8638b90edbebe7",
+          "importsFiles": [
+            "src/a11y-lint/a11y_lint/errors.py",
+            "src/a11y-lint/a11y_lint/scan_cli_text.py"
+          ],
+          "path": "src/a11y-lint/tests/test_wave_g10_scanner_perf.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         }
       ],
       "globs": [
@@ -4554,11 +4699,11 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 9,
+      "testedBy": 10,
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 3,
+      "dynamicReads": 5,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -4755,30 +4900,31 @@
           "entryRule": 1,
           "exports": [
             "handleRequest",
-            "handleToolCall"
+            "handleToolCall",
+            "storeBundle"
           ],
           "failurePaths": [
             {
               "in": "handleRequest",
               "kind": "catch",
-              "line": 87
+              "line": 136
             },
             {
               "in": "handleToolCall",
               "kind": "catch",
-              "line": 200
+              "line": 249
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 243
+              "line": 292
             }
           ],
-          "hash": "f0f2cdf0a813a1d09d1892a8d83326fda8669c62a2158869a77de33508ccfc2c",
+          "hash": "3b62c3abd5736a3f9d09f2890274bea299d61f0814e5e1c1f19882bb3d0b0e0c",
           "importNames": [
             {
               "form": "require",
-              "line": 27,
+              "line": 76,
               "names": [
                 {
                   "name": "*"
@@ -4806,14 +4952,14 @@
             {
               "calls": [
                 {
-                  "line": 65,
+                  "line": 114,
                   "name": "map",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 106,
+                  "line": 155,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4821,7 +4967,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 107,
+                  "line": 156,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4830,7 +4976,7 @@
                 },
                 {
                   "branch": "validate && !validate(envelope)",
-                  "line": 110,
+                  "line": 159,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4838,7 +4984,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 123,
+                  "line": 172,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4846,7 +4992,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 129,
+                  "line": 178,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4854,7 +5000,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 133,
+                  "line": 182,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4862,7 +5008,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 160,
+                  "line": 209,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4870,7 +5016,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 162,
+                  "line": 211,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4878,7 +5024,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 166,
+                  "line": 215,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4894,14 +5040,14 @@
             {
               "calls": [
                 {
-                  "line": 106,
+                  "line": 155,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 107,
+                  "line": 156,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4909,49 +5055,49 @@
                 },
                 {
                   "branch": "validate && !validate(envelope)",
-                  "line": 110,
+                  "line": 159,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 123,
+                  "line": 172,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 129,
+                  "line": 178,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 133,
+                  "line": 182,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 160,
+                  "line": 209,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
                   }
                 },
                 {
-                  "line": 162,
+                  "line": 211,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
                   }
                 },
                 {
-                  "line": 166,
+                  "line": 215,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4966,7 +5112,7 @@
             {
               "calls": [
                 {
-                  "line": 65,
+                  "line": 114,
                   "name": "map",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -4974,7 +5120,7 @@
                   "via": "handleRequest"
                 },
                 {
-                  "line": 106,
+                  "line": 155,
                   "name": "normalizeRequest",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4982,7 +5128,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 107,
+                  "line": 156,
                   "name": "generateRequestId",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4991,7 +5137,7 @@
                 },
                 {
                   "branch": "validate && !validate(envelope)",
-                  "line": 110,
+                  "line": 159,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -4999,7 +5145,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 123,
+                  "line": 172,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -5007,7 +5153,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 129,
+                  "line": 178,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -5015,7 +5161,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 133,
+                  "line": 182,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -5023,7 +5169,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 160,
+                  "line": 209,
                   "name": "execute",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/tools/index.js"
@@ -5031,7 +5177,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 162,
+                  "line": 211,
                   "name": "createResponseEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -5039,7 +5185,7 @@
                   "via": "handleToolCall"
                 },
                 {
-                  "line": 166,
+                  "line": 215,
                   "name": "createErrorEnvelope",
                   "target": {
                     "file": "src/a11y-mcp-tools/src/envelope.js"
@@ -5181,53 +5327,61 @@
         {
           "exports": [
             "diagnose",
-            "execute"
+            "execute",
+            "hasAccessibleName",
+            "verifyBundleProvenance"
           ],
           "failurePaths": [
             {
               "in": "execute",
               "kind": "catch",
-              "line": 80
+              "line": 81
             },
             {
               "in": "diagnose",
               "kind": "throw",
-              "line": 108
+              "line": 109
             },
             {
               "in": "diagnose",
               "kind": "throw",
-              "line": 116
+              "line": 117
             },
             {
               "in": "diagnose",
               "kind": "throw",
-              "line": 126
+              "line": 127
             },
             {
               "in": "diagnose",
               "kind": "throw",
-              "line": 130
+              "line": 131
             },
             {
               "in": "diagnose",
               "kind": "throw",
-              "line": 138
+              "line": 139
             },
             {
               "in": "diagnose",
               "kind": "throw",
-              "line": 148
+              "line": 149
+            },
+            {
+              "in": "verifyBundleProvenance",
+              "kind": "catch",
+              "line": 258
             },
             {
               "in": "getTextContent",
               "kind": "throw",
-              "line": 509
+              "line": 569
             }
           ],
-          "hash": "c99d614505c30aad677024eb444e0e8ff0c41b83021169513b3650ac925385ed",
+          "hash": "cad83fcca0efa244588cb3edfd603ad3996a784bbdd83f0e0543d37780e790ae",
           "importOrder": [
             "src/a11y-mcp-tools/src/schemas/artifact.js",
+            "src/a11y-mcp-tools/src/tools/evidence.js",
             "src/a11y-mcp-tools/src/envelope.js",
             "src/a11y-mcp-tools/src/schemas/index.js",
             "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.request.schema.v0.1.json"
@@ -5236,7 +5390,8 @@
             "src/a11y-mcp-tools/src/envelope.js",
             "src/a11y-mcp-tools/src/schemas/artifact.js",
             "src/a11y-mcp-tools/src/schemas/index.js",
-            "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.request.schema.v0.1.json"
+            "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.request.schema.v0.1.json",
+            "src/a11y-mcp-tools/src/tools/evidence.js"
           ],
           "path": "src/a11y-mcp-tools/src/tools/diagnose.js"
         },
@@ -5245,40 +5400,91 @@
             "canonicalizeHtml",
             "captureEvidence",
             "createDomSnapshot",
-            "execute"
+            "execute",
+            "resolveContainedFile"
           ],
           "failurePaths": [
             {
-              "in": "execute",
-              "kind": "catch",
-              "line": 37
-            },
-            {
-              "in": "captureEvidence",
+              "in": "resolveContainedFile",
               "kind": "throw",
-              "line": 74
+              "line": 46
             },
             {
-              "in": "captureEvidence",
+              "in": "resolveContainedFile",
+              "kind": "catch",
+              "line": 52
+            },
+            {
+              "in": "resolveContainedFile",
+              "kind": "throw",
+              "line": 53
+            },
+            {
+              "in": "resolveContainedFile",
+              "kind": "throw",
+              "line": 61
+            },
+            {
+              "in": "resolveContainedFile",
+              "kind": "catch",
+              "line": 67
+            },
+            {
+              "in": "resolveContainedFile",
+              "kind": "throw",
+              "line": 68
+            },
+            {
+              "in": "resolveContainedFile",
+              "kind": "throw",
+              "line": 72
+            },
+            {
+              "in": "resolveContainedFile",
+              "kind": "catch",
+              "line": 78
+            },
+            {
+              "in": "resolveContainedFile",
               "kind": "throw",
               "line": 79
             },
             {
-              "in": "captureFile",
+              "in": "resolveContainedFile",
               "kind": "throw",
-              "line": 126
+              "line": 83
             },
             {
-              "in": "captureCliLog",
+              "in": "resolveContainedFile",
               "kind": "throw",
-              "line": 189
+              "line": 87
+            },
+            {
+              "in": "resolveContainedFile",
+              "kind": "throw",
+              "line": 92
+            },
+            {
+              "in": "execute",
+              "kind": "catch",
+              "line": 119
+            },
+            {
+              "in": "captureEvidence",
+              "kind": "throw",
+              "line": 165
+            },
+            {
+              "in": "captureEvidence",
+              "kind": "throw",
+              "line": 170
             }
           ],
-          "hash": "4b8e25f00f0ae4506be7678c14eb9df48a6704f52883be77842eadfff9b2a167",
+          "hash": "fbeacdbff4ac195bfb7d4295f3c8fd7e0e83e7700c32ab7dff25d18579dd7f5e",
           "importNames": [
             {
               "form": "require",
-              "line": 211,
+              "line": 287,
               "names": [
                 {
                   "name": "Parser"
@@ -5290,7 +5496,7 @@
             },
             {
               "form": "require",
-              "line": 275,
+              "line": 351,
               "names": [
                 {
                   "name": "Parser"
@@ -5326,7 +5532,7 @@
           "path": "src/a11y-mcp-tools/src/tools/index.js"
         },
         {
-          "hash": "ba750e8e818f1562077be6b996ba0b27853792dd632a082220343640334c53e5",
+          "hash": "181dd76ea199188b939f6c015bf2fcd92ad1aeb8ec3a3a38f5f611ed012d9711",
           "importNames": [
             {
               "form": "import",
@@ -5437,6 +5643,23 @@
           ],
           "path": "src/a11y-mcp-tools/test/server.test.js",
           "testFramework": "node --test"
+        },
+        {
+          "hash": "cba5259dd837d9252b04f9ba71f6e495a137aa2d758bc0c36a2bafbcb898e1f4",
+          "importOrder": [
+            "src/a11y-mcp-tools/src/tools/evidence.js",
+            "src/a11y-mcp-tools/src/tools/diagnose.js",
+            "src/a11y-mcp-tools/src/schemas/index.js",
+            "src/a11y-mcp-tools/bin/server.js"
+          ],
+          "importsFiles": [
+            "src/a11y-mcp-tools/bin/server.js",
+            "src/a11y-mcp-tools/src/schemas/index.js",
+            "src/a11y-mcp-tools/src/tools/diagnose.js",
+            "src/a11y-mcp-tools/src/tools/evidence.js"
+          ],
+          "path": "src/a11y-mcp-tools/test/wave-g10-security-and-lru.test.js",
+          "testFramework": "node --test"
         }
       ],
       "globs": [
@@ -5447,20 +5670,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 7,
+          "reads": 6,
           "where": [
             "caller"
           ],
           "writes": 2
         }
       ],
-      "outsideReads": 7,
+      "outsideReads": 6,
       "outsideWrites": 2,
       "role": "code",
       "testRunners": [
         "node --test"
       ],
-      "testedBy": 4,
+      "testedBy": 5,
       "unresolvedSites": 0
     },
     {
@@ -6747,6 +6970,14 @@
         {
           "job": "nodejs",
           "programs": [
+            "find",
+            "xargs"
+          ],
+          "step": "Syntax check JavaScript sources"
+        },
+        {
+          "job": "nodejs",
+          "programs": [
             "npm"
           ],
           "step": "Run tests"
@@ -6757,6 +6988,14 @@
             "npm"
           ],
           "step": "Audit dependencies"
+        },
+        {
+          "dir": "site",
+          "job": "nodejs",
+          "programs": [
+            "npm"
+          ],
+          "step": "Audit and build docs site"
         },
         {
           "dir": "",
@@ -7020,13 +7259,13 @@
             {
               "ranges": [
                 {
-                  "from": "20",
-                  "range": ">=20.0.0 <21.0.0-0"
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
               "step": "Setup Node.js",
               "uses": "actions/setup-node",
-              "version": "20"
+              "version": "22"
             }
           ]
         },
@@ -7272,27 +7511,27 @@
         {
           "boundary": "a11y-assist",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "a11y-ci",
           "depth": 0,
-          "files": 24
+          "files": 25
         },
         {
           "boundary": "a11y-evidence-engine",
           "depth": 0,
-          "files": 13
+          "files": 14
         },
         {
           "boundary": "a11y-lint",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "fuzz",
@@ -7303,6 +7542,11 @@
           "boundary": "scripts",
           "depth": 0,
           "files": 2
+        },
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 5
         },
         {
           "boundary": "tests",
@@ -7366,6 +7610,21 @@
           "job": "verify-docs",
           "path": "scripts/verify_handbooks.py",
           "runKind": "executes"
+        },
+        {
+          "job": "nodejs",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "nodejs",
+          "matched": true,
+          "path": "site/src/",
+          "runKind": "executes",
+          "via": "astro build"
         },
         {
           "directory": true,
@@ -7480,6 +7739,12 @@
           "runKind": "executes"
         },
         {
+          "job": "nodejs",
+          "matched": true,
+          "path": "src/a11y-mcp-tools/test/wave-g10-security-and-lru.test.js",
+          "runKind": "executes"
+        },
+        {
           "directory": true,
           "job": "fuzz-corpus",
           "path": "tests/",
@@ -7491,7 +7756,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 19,
+      "runsCount": 22,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -7508,7 +7773,7 @@
         {
           "config": "src/a11y-lint/pyproject.toml",
           "dir": "src/a11y-lint",
-          "files": 8,
+          "files": 9,
           "job": "python",
           "runner": "pytest",
           "step": "Run tests"
@@ -7516,7 +7781,7 @@
         {
           "config": "src/a11y-ci/pyproject.toml",
           "dir": "src/a11y-ci",
-          "files": 11,
+          "files": 12,
           "job": "python",
           "runner": "pytest",
           "step": "Run tests"
@@ -7524,7 +7789,7 @@
         {
           "config": "src/a11y-assist/pyproject.toml",
           "dir": "src/a11y-assist",
-          "files": 14,
+          "files": 15,
           "job": "python",
           "runner": "pytest",
           "step": "Run tests"
@@ -7537,7 +7802,7 @@
         },
         {
           "dir": "src/a11y-evidence-engine",
-          "files": 2,
+          "files": 3,
           "job": "nodejs",
           "runner": "node --test",
           "step": "Run tests",
@@ -7547,7 +7812,7 @@
         },
         {
           "dir": "src/a11y-mcp-tools",
-          "files": 5,
+          "files": 6,
           "job": "nodejs",
           "runner": "node --test",
           "step": "Run tests",
@@ -8465,8 +8730,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "586b9acbc0a7edc442fb26c18c8eca9f1d7c2bfe",
-    "tracked": 361
+    "commit": "757162ccac9b738f2ca335e8591c49592c9f7f7a",
+    "tracked": 366
   },
   "landings": [
     {
@@ -9668,7 +9933,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job nodejs, step Audit and build docs site: npm ci in site",
       "version": "0.0.1"
     },
     {
@@ -9790,6 +10055,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 64,
+  "testFiles": 69,
   "unassigned": []
 }

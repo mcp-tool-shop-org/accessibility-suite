@@ -10,8 +10,90 @@
  */
 
 const fs = require("fs");
+const fsp = fs.promises;
 const path = require("path");
 const crypto = require("crypto");
+
+const MAX_EVIDENCE_FILE_BYTES = 10 * 1024 * 1024; // 10 MiB hard cap
+const ALLOWED_FILE_EXTENSIONS = new Set([
+  ".html",
+  ".htm",
+  ".xhtml",
+  ".svg",
+  ".css",
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".ts",
+  ".tsx",
+  ".jsx",
+  ".json",
+  ".txt",
+  ".log",
+  ".md",
+  ".xml",
+  ".yaml",
+  ".yml",
+]);
+
+function isPathWithinRoot(rootPath, candidatePath) {
+  const rel = path.relative(rootPath, candidatePath);
+  return rel !== "" && !rel.startsWith("..") && !path.isAbsolute(rel);
+}
+
+async function resolveContainedFile(rawPath, { workspaceRoot, allowAnyExtension = false } = {}) {
+  if (typeof rawPath !== "string" || !rawPath.trim() || rawPath.includes("\0")) {
+    throw new Error("Invalid file path.");
+  }
+  const rootDir = path.resolve(workspaceRoot || process.env.A11Y_WORKSPACE_ROOT || process.cwd());
+  let realRoot;
+  try {
+    realRoot = await fsp.realpath(rootDir);
+  } catch {
+    throw new Error("Workspace root is not accessible.");
+  }
+
+  const candidate = path.isAbsolute(rawPath)
+    ? path.resolve(rawPath)
+    : path.resolve(realRoot, rawPath);
+
+  if (!isPathWithinRoot(realRoot, candidate)) {
+    throw new Error("Path escapes the allowed workspace root.");
+  }
+
+  let realTarget;
+  try {
+    realTarget = await fsp.realpath(candidate);
+  } catch {
+    throw new Error("File is not accessible within the workspace root.");
+  }
+
+  if (!isPathWithinRoot(realRoot, realTarget)) {
+    throw new Error("Path escapes the allowed workspace root.");
+  }
+
+  let stat;
+  try {
+    stat = await fsp.stat(realTarget);
+  } catch {
+    throw new Error("File is not accessible within the workspace root.");
+  }
+
+  if (!stat.isFile()) {
+    throw new Error("Target must be a regular file.");
+  }
+
+  if (stat.size > MAX_EVIDENCE_FILE_BYTES) {
+    throw new Error(`File exceeds maximum size limit (${MAX_EVIDENCE_FILE_BYTES} bytes).`);
+  }
+
+  const ext = path.extname(realTarget).toLowerCase();
+  if (!allowAnyExtension && !ALLOWED_FILE_EXTENSIONS.has(ext)) {
+    throw new Error(`Unsupported evidence file type: ${ext || "(no extension)"}`);
+  }
+
+  return { filePath: realTarget, ext };
+}
 // NOTE: htmlparser2 is required lazily (inside canonicalizeHtml / createDomSnapshot)
 // so the MCP server can start and answer initialize/tools/list even when optional
 // runtime dependencies are not installed. It is only needed when HTML is actually
@@ -30,9 +112,9 @@ const {
  * @param {Object} input - Tool input
  * @returns {Object} Tool response
  */
-async function execute(input) {
+async function execute(input, options = {}) {
   try {
-    const result = await captureEvidence(input);
+    const result = await captureEvidence(input, options);
     return { ok: true, bundle: result };
   } catch (err) {
     return {
@@ -49,53 +131,51 @@ async function execute(input) {
  * Capture evidence from targets.
  *
  * @param {Object} input
+ * @param {Object} [options] - Trusted host-side options (never populated from untrusted MCP args)
  * @returns {Object} Evidence bundle
  */
-async function captureEvidence(input) {
+async function captureEvidence(input, options = {}) {
   const { targets = [], capture = {}, labels = [] } = input;
+  const workspaceRoot = options?.workspaceRoot;
 
   const uuid = crypto.randomUUID();
   const bundleId = `bundle:${uuid.slice(0, -8)}:${uuid.slice(-8)}`;
   const artifacts = [];
-  const methods = [];
+  const usedMethods = new Set();
   const inputPaths = [];
 
-  // Process each target
+  // Process each target asynchronously
   for (const target of targets) {
     inputPaths.push(target.path || target.url || "unknown");
 
     if (target.kind === "file") {
-      const fileArtifacts = await captureFile(target, capture, labels);
+      const { artifacts: fileArtifacts, methods: fileMethods } = await captureFile(
+        target,
+        capture,
+        labels,
+        workspaceRoot
+      );
       artifacts.push(...fileArtifacts);
+      for (const m of fileMethods) usedMethods.add(m);
     } else if (target.kind === "cli_log") {
-      const logArtifact = await captureCliLog(target, labels);
+      const logArtifact = await captureCliLog(target, labels, workspaceRoot);
       artifacts.push(logArtifact);
+      usedMethods.add(EVIDENCE_METHODS.CAPTURE_FILE);
     } else {
       throw new Error("Expected a local file or CLI log.");
     }
   }
 
-  if (new Set(artifacts.map(a => a.artifact_id)).size !== artifacts.length) {
+  if (new Set(artifacts.map((a) => a.artifact_id)).size !== artifacts.length) {
     throw new Error("Duplicate artifact IDs. Use distinct target basenames.");
   }
 
-  // Track methods used
-  if (artifacts.some((a) => a.labels.includes("html"))) {
-    methods.push(EVIDENCE_METHODS.CAPTURE_HTML);
-  }
-  if (artifacts.some((a) => a.labels.includes("dom-snapshot"))) {
-    methods.push(EVIDENCE_METHODS.CAPTURE_DOM);
-  }
-  if (artifacts.some((a) => a.labels.includes("cli-log"))) {
-    methods.push(EVIDENCE_METHODS.CAPTURE_FILE);
-  }
+  usedMethods.add(EVIDENCE_METHODS.INTEGRITY_SHA256);
+  usedMethods.add(EVIDENCE_METHODS.PROVENANCE_RECORD);
 
-  methods.push(EVIDENCE_METHODS.INTEGRITY_SHA256);
-  methods.push(EVIDENCE_METHODS.PROVENANCE_RECORD);
-
-  // Build provenance record
+  // Build provenance record strictly from actual executed methods (never user labels)
   const provenance = createProvenanceRecord({
-    methods,
+    methods: Array.from(usedMethods),
     inputs: inputPaths,
     outputs: artifacts.map((a) => a.artifact_id),
   });
@@ -119,28 +199,25 @@ async function captureEvidence(input) {
 /**
  * Capture a file target.
  */
-async function captureFile(target, capture, globalLabels) {
-  const filePath = path.resolve(target.path);
-
-  if (!fs.existsSync(filePath)) {
-    throw new Error(`File not found: ${filePath}`);
-  }
-
-  const content = fs.readFileSync(filePath, "utf8");
+async function captureFile(target, capture, globalLabels, workspaceRoot) {
+  const { filePath, ext } = await resolveContainedFile(target.path, { workspaceRoot });
+  const content = await fsp.readFile(filePath, "utf8");
   const baseName = path.basename(filePath, path.extname(filePath));
-  const ext = path.extname(filePath).toLowerCase();
 
   const artifacts = [];
+  const methods = [];
 
   // Determine if HTML
   const isHtml = ext === ".html" || ext === ".htm";
 
   if (isHtml) {
-    // Create HTML artifact
     let htmlContent = content;
-
-    if (capture.html?.canonicalize) {
+    const didCanonicalize = Boolean(capture.html?.canonicalize);
+    if (didCanonicalize) {
       htmlContent = canonicalizeHtml(content, capture.html);
+      methods.push(EVIDENCE_METHODS.CAPTURE_HTML);
+    } else {
+      methods.push(EVIDENCE_METHODS.CAPTURE_FILE);
     }
 
     const htmlArtifact = createArtifact({
@@ -152,9 +229,9 @@ async function captureFile(target, capture, globalLabels) {
     });
     artifacts.push(htmlArtifact);
 
-    // Create DOM snapshot if requested
+    // Derive DOM snapshot from the exact stored htmlContent so provenance digests agree
     if (capture.dom?.snapshot !== false) {
-      const domSnapshot = createDomSnapshot(content, capture.dom);
+      const domSnapshot = createDomSnapshot(htmlContent, capture.dom);
       const domArtifact = createArtifact({
         id: artifactId("dom", baseName),
         mediaType: "application/json",
@@ -163,9 +240,10 @@ async function captureFile(target, capture, globalLabels) {
         labels: ["derived", "dom-snapshot", ...globalLabels],
       });
       artifacts.push(domArtifact);
+      methods.push(EVIDENCE_METHODS.CAPTURE_DOM);
     }
   } else {
-    // Generic file artifact
+    methods.push(EVIDENCE_METHODS.CAPTURE_FILE);
     const fileArtifact = createArtifact({
       id: artifactId("file", baseName),
       mediaType: getMimeType(ext),
@@ -176,20 +254,18 @@ async function captureFile(target, capture, globalLabels) {
     artifacts.push(fileArtifact);
   }
 
-  return artifacts;
+  return { artifacts, methods };
 }
 
 /**
  * Capture a CLI log.
  */
-async function captureCliLog(target, globalLabels) {
-  const filePath = path.resolve(target.path);
-
-  if (!fs.existsSync(filePath)) {
-    throw new Error(`CLI log not found: ${filePath}`);
-  }
-
-  const content = fs.readFileSync(filePath, "utf8");
+async function captureCliLog(target, globalLabels, workspaceRoot) {
+  const { filePath } = await resolveContainedFile(target.path, {
+    workspaceRoot,
+    allowAnyExtension: false,
+  });
+  const content = await fsp.readFile(filePath, "utf8");
   const baseName = path.basename(filePath, path.extname(filePath));
 
   return createArtifact({
@@ -433,4 +509,7 @@ module.exports = {
   captureEvidence,
   canonicalizeHtml,
   createDomSnapshot,
+  resolveContainedFile,
+  MAX_EVIDENCE_FILE_BYTES,
+  ALLOWED_FILE_EXTENSIONS,
 };

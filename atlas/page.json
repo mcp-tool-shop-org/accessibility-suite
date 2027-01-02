@@ -69,57 +69,46 @@
       "kind": "part",
       "name": "a11y-evidence-engine",
       "partLabel": "a11y-evidence-engine"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "site",
+      "partLabel": "the site"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 5,
       "assigned": 0,
-      "changed": 45,
+      "changed": 11,
       "moved": 0,
-      "parts": 8,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "src/a11y-ci/tests/fixtures/ is now also read by src/a11y-ci/tests/test_polish.py.",
+        "kind": "door",
+        "sentence": "CI now also runs site/astro.config.mjs, site/src/ and src/a11y-mcp-tools/test/wave-g10-security-and-lru.test.js.",
         "subjects": [
-          "src/a11y-ci/tests/fixtures/",
-          "src/a11y-ci/tests/test_polish.py"
+          ".github/workflows/ci.yml",
+          "site/astro.config.mjs",
+          "site/src/",
+          "src/a11y-mcp-tools/test/wave-g10-security-and-lru.test.js"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "src/a11y-ci/tests/fixtures/current_fail.json is now also read by src/a11y-ci/tests/test_polish.py.",
-        "subjects": [
-          "src/a11y-ci/tests/fixtures/current_fail.json",
-          "src/a11y-ci/tests/test_polish.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "src/a11y-ci/tests/fixtures/current_failures_many.json is now read by src/a11y-ci/tests/test_polish.py.",
-        "subjects": [
-          "src/a11y-ci/tests/fixtures/current_failures_many.json",
-          "src/a11y-ci/tests/test_polish.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 3 more new writers and readers of places.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "45 files changed content, across 8 parts.",
+        "sentence": "5 files added and 11 changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "507f8f731a4c47ca41ebedac343bd8cb3052aabd",
-      "generatedAt": "2026-12-08T20:49:38.315Z"
+      "commit": "586b9acbc0a7edc442fb26c18c8eca9f1d7c2bfe",
+      "generatedAt": "2027-01-02T04:11:35.027Z"
     },
     "unchanged": false
   },
@@ -128,9 +117,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "586b9acbc0a7edc442fb26c18c8eca9f1d7c2bfe",
+  "commit": "757162ccac9b738f2ca335e8591c49592c9f7f7a",
   "defaultBranch": "main",
-  "derived": "18 parts, mostly Python (80 files), JavaScript (33), HTML (7), shell (3), CSS (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 13 doors; the busiest is CI, which reaches 8 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.",
+  "derived": "18 parts, mostly Python (83 files), JavaScript (35), HTML (7), shell (3), CSS (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 13 doors; the busiest is CI, which reaches 9 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.",
   "doors": [
     {
       "checks": [
@@ -141,7 +130,7 @@
         "tests/"
       ],
       "checksCount": 5,
-      "checksMore": 17,
+      "checksMore": 18,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -160,27 +149,27 @@
         {
           "boundary": "a11y-assist",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "a11y-ci",
           "depth": 0,
-          "files": 24
+          "files": 25
         },
         {
           "boundary": "a11y-evidence-engine",
           "depth": 0,
-          "files": 13
+          "files": 14
         },
         {
           "boundary": "a11y-lint",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "fuzz",
@@ -191,6 +180,11 @@
           "boundary": "scripts",
           "depth": 0,
           "files": 2
+        },
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 5
         },
         {
           "boundary": "tests",
@@ -204,6 +198,8 @@
         "src/a11y-ci/a11y_ci/cli.py",
         "src/a11y-lint/a11y_lint/cli.py",
         "tests/test_fuzz_corpus.py",
+        "site/astro.config.mjs",
+        "site/src/",
         "src/a11y-assist/tests/",
         "src/a11y-ci/tests/",
         "src/a11y-evidence-engine/test/",
@@ -212,10 +208,11 @@
         "src/a11y-mcp-tools/test/diagnose.test.js",
         "src/a11y-mcp-tools/test/evidence.test.js",
         "src/a11y-mcp-tools/test/schema.test.js",
-        "src/a11y-mcp-tools/test/server.test.js"
+        "src/a11y-mcp-tools/test/server.test.js",
+        "src/a11y-mcp-tools/test/wave-g10-security-and-lru.test.js"
       ],
-      "runsCount": 14,
-      "runsMore": 42,
+      "runsCount": 17,
+      "runsMore": 50,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -588,12 +585,12 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T04:11:35.027Z",
+  "generatedAt": "2027-01-02T07:55:41.071Z",
   "limits": [
     "4 imports could not be resolved: `tests/test_fuzz_corpus.py` imports `fuzz_a11y_assist`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_ci`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_lint`, which is no module on its import path and no declared dependency; and 1 more.",
-    "4 reads use paths built at run time and are not named here.",
+    "8 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "19 writes and 30 reads go to a path their caller passes, not to this repository.",
+    "19 writes and 29 reads go to a path their caller passes, not to this repository.",
     "1 write and 1 read go to the home directory (.a11y-assist/), not to this repository.",
     "1 read goes to the directory the command is run in (spec/) or a path its caller passes, not to this repository.",
     "1 read goes to the directory the command is run in (spec/), not to this repository.",
@@ -634,13 +631,13 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 64,
+  "testFiles": 69,
   "testedBy": {
-    "a11y-assist": 16,
-    "a11y-ci": 15,
-    "a11y-evidence-engine": 2,
-    "a11y-lint": 9,
-    "a11y-mcp-tools": 4,
+    "a11y-assist": 17,
+    "a11y-ci": 16,
+    "a11y-evidence-engine": 3,
+    "a11y-lint": 10,
+    "a11y-mcp-tools": 5,
     "scripts": 0
   },
   "testedCodeParts": 6,
