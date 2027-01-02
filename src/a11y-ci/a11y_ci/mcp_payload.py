@@ -63,36 +63,31 @@ def build_mcp_payload(
     # 3. Blocking findings details
     blocking_details = []
     
-    # Create a lookup for blocking status to include help details
-    # We only want to detail findings that are actually blocking, 
-    # but the GateResult only gives us IDs. 
-    # We need to find the full finding objects in the scorecard matching those IDs.
-    
-    blocking_ids_set = set(result.current_blocking_ids)
-    
-    # Optimization: Map IDs to help info once
-    help_map = {}
-    for fid in blocking_ids_set:
-        help_map[fid] = get_help(fid)
+    # IDs identify rules, not instances. Keep the gate's exact post-allowlist
+    # selection, including an empty selection when every instance was waived.
+    blocking = result.current_blocking_findings
+    if blocking is None:
+        ids = set(result.current_blocking_ids)
+        blocking = [
+            f for f in scorecard.findings_at_or_above(fail_on) if finding_id(f) in ids
+        ]
 
-    for f in scorecard.findings:
+    help_map = {fid: get_help(fid) for fid in result.current_blocking_ids}
+    for f in blocking:
         fid = finding_id(f)
-        if fid in blocking_ids_set:
-            # Reconstruct details
-            item = {
-                "id": fid,
-                "fingerprint": compute_fingerprint(f),
-                "severity": f.get("severity"),
-                "message": f.get("message"),
-                "location": f.get("location"),
-            }
-            
-            help_data = help_map.get(fid)
-            if help_data:
-                item["help_url"] = help_data.url
-                item["help_hint"] = help_data.hint
-                
-            blocking_details.append(item)
+        item = {
+            "id": fid,
+            "fingerprint": f.get("fingerprint") or compute_fingerprint(f),
+            "severity": f.get("severity"),
+            "message": f.get("message"),
+            "location": f.get("location"),
+        }
+        help_data = help_map.get(fid)
+        if help_data:
+            item["help_url"] = help_data.url
+            item["help_hint"] = help_data.hint
+
+        blocking_details.append(item)
 
     # 4. Artifacts
     artifact_list = []

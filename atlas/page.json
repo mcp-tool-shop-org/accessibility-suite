@@ -75,40 +75,51 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 47,
+      "changed": 45,
       "moved": 0,
-      "parts": 7,
+      "parts": 8,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also checks src/a11y-assist/, src/a11y-ci/ and src/a11y-lint/.",
+        "kind": "landing",
+        "sentence": "src/a11y-ci/tests/fixtures/ is now also read by src/a11y-ci/tests/test_polish.py.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "src/a11y-assist/",
-          "src/a11y-ci/",
-          "src/a11y-lint/"
+          "src/a11y-ci/tests/fixtures/",
+          "src/a11y-ci/tests/test_polish.py"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "CI no longer checks src/a11y-assist/a11y_assist/profiles/text_utils.py.",
+        "kind": "landing",
+        "sentence": "src/a11y-ci/tests/fixtures/current_fail.json is now also read by src/a11y-ci/tests/test_polish.py.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "src/a11y-assist/a11y_assist/profiles/text_utils.py"
+          "src/a11y-ci/tests/fixtures/current_fail.json",
+          "src/a11y-ci/tests/test_polish.py"
         ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "src/a11y-ci/tests/fixtures/current_failures_many.json is now read by src/a11y-ci/tests/test_polish.py.",
+        "subjects": [
+          "src/a11y-ci/tests/fixtures/current_failures_many.json",
+          "src/a11y-ci/tests/test_polish.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 3 more new writers and readers of places.",
+        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "47 files changed content, across 7 parts.",
+        "sentence": "45 files changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "d2e0ca54191898b76c2ed2d0b579ef53f49c8317",
-      "generatedAt": "2026-12-08T20:43:06.866Z"
+      "commit": "507f8f731a4c47ca41ebedac343bd8cb3052aabd",
+      "generatedAt": "2026-12-08T20:49:38.315Z"
     },
     "unchanged": false
   },
@@ -117,7 +128,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "507f8f731a4c47ca41ebedac343bd8cb3052aabd",
+  "commit": "586b9acbc0a7edc442fb26c18c8eca9f1d7c2bfe",
   "defaultBranch": "main",
   "derived": "18 parts, mostly Python (80 files), JavaScript (33), HTML (7), shell (3), CSS (2), TypeScript (2), Astro (1) and PowerShell (1). Work enters through 13 doors; the busiest is CI, which reaches 8 parts. It deploys a site to GitHub Pages. People run a11y, a11y-assist, a11y-ci, a11y-engine, a11y-lint, a11y-mcp and assist-run.",
   "doors": [
@@ -169,7 +180,7 @@
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 14
+          "files": 16
         },
         {
           "boundary": "fuzz",
@@ -360,7 +371,7 @@
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "runs": [
@@ -412,7 +423,7 @@
         {
           "boundary": "a11y-ci",
           "depth": 0,
-          "files": 11
+          "files": 12
         }
       ],
       "runs": [
@@ -490,7 +501,7 @@
         {
           "boundary": "a11y-mcp-tools",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "runs": [
@@ -577,12 +588,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T20:49:38.315Z",
+  "generatedAt": "2027-01-02T04:11:35.027Z",
   "limits": [
     "4 imports could not be resolved: `tests/test_fuzz_corpus.py` imports `fuzz_a11y_assist`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_ci`, which is no module on its import path and no declared dependency; `tests/test_fuzz_corpus.py` imports `fuzz_a11y_lint`, which is no module on its import path and no declared dependency; and 1 more.",
     "4 reads use paths built at run time and are not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
-    "19 writes and 28 reads go to a path their caller passes, not to this repository.",
+    "19 writes and 30 reads go to a path their caller passes, not to this repository.",
     "1 write and 1 read go to the home directory (.a11y-assist/), not to this repository.",
     "1 read goes to the directory the command is run in (spec/) or a path its caller passes, not to this repository.",
     "1 read goes to the directory the command is run in (spec/), not to this repository.",
@@ -629,7 +640,7 @@
     "a11y-ci": 15,
     "a11y-evidence-engine": 2,
     "a11y-lint": 9,
-    "a11y-mcp-tools": 3,
+    "a11y-mcp-tools": 4,
     "scripts": 0
   },
   "testedCodeParts": 6,

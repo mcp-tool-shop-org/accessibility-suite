@@ -52,7 +52,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "a11y-assist",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -71,7 +71,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "a11y-ci",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -87,7 +87,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "a11y-evidence-engine",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -106,7 +106,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "a11y-lint",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -122,7 +122,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "a11y-mcp-tools",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -311,8 +311,8 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 11,
-        "lines": 279,
+        "commits": 12,
+        "lines": 283,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -346,14 +346,19 @@
         "path": ".polyglot-cache.json"
       },
       {
-        "commits": 1,
-        "lines": 25,
+        "commits": 2,
+        "lines": 38,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 1,
-        "lines": 55,
+        "commits": 2,
+        "lines": 59,
         "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "HANDBOOK.md"
       },
       {
         "commits": 1,
@@ -381,8 +386,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 3,
-        "lines": 44,
+        "commits": 5,
+        "lines": 49,
         "path": "README.md"
       },
       {
@@ -401,8 +406,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 10,
-        "lines": 329,
+        "commits": 11,
+        "lines": 341,
         "path": "atlas/README.md"
       },
       {
@@ -411,18 +416,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 10,
-        "lines": 1257,
+        "commits": 11,
+        "lines": 1301,
         "path": "atlas/page.json"
       },
       {
-        "commits": 10,
-        "lines": 1338,
+        "commits": 11,
+        "lines": 1356,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 10,
-        "lines": 12531,
+        "commits": 11,
+        "lines": 12839,
         "path": "atlas/structure.json"
       },
       {
@@ -511,38 +516,38 @@
         "path": "fuzz/fuzz_common.py"
       },
       {
-        "commits": 3,
-        "lines": 7,
+        "commits": 5,
+        "lines": 10,
         "path": "package.json"
       },
       {
-        "commits": 1,
-        "lines": 8,
+        "commits": 2,
+        "lines": 9,
         "path": "requirements/ci.in"
       },
       {
-        "commits": 1,
-        "lines": 652,
+        "commits": 2,
+        "lines": 673,
         "path": "requirements/ci.txt"
       },
       {
-        "commits": 1,
-        "lines": 6,
+        "commits": 2,
+        "lines": 7,
         "path": "requirements/fuzz.in"
       },
       {
-        "commits": 1,
-        "lines": 195,
+        "commits": 2,
+        "lines": 216,
         "path": "requirements/fuzz.txt"
       },
       {
-        "commits": 1,
-        "lines": 6,
+        "commits": 2,
+        "lines": 14,
         "path": "scripts/install_local_py.sh"
       },
       {
-        "commits": 1,
-        "lines": 25,
+        "commits": 3,
+        "lines": 42,
         "path": "scripts/verify.sh"
       },
       {
@@ -551,23 +556,48 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 7,
-        "lines": 7915,
+        "commits": 10,
+        "lines": 8066,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 3,
-        "lines": 11,
+        "commits": 6,
+        "lines": 23,
         "path": "site/package.json"
       },
       {
         "commits": 1,
-        "lines": 15,
+        "lines": 2,
+        "path": "site/src/content/docs/handbook/beginners.md"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "site/src/content/docs/handbook/getting-started.md"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "site/src/content/docs/handbook/reference.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "site/src/content/docs/handbook/tools.md"
+      },
+      {
+        "commits": 4,
+        "lines": 35,
         "path": "src/a11y-assist/a11y_assist/cli.py"
       },
       {
         "commits": 1,
-        "lines": 35,
+        "lines": 3,
+        "path": "src/a11y-assist/a11y_assist/from_cli_error.py"
+      },
+      {
+        "commits": 4,
+        "lines": 139,
         "path": "src/a11y-assist/a11y_assist/ingest.py"
       },
       {
@@ -581,8 +611,8 @@
         "path": "src/a11y-assist/a11y_assist/profiles/dyslexia.py"
       },
       {
-        "commits": 1,
-        "lines": 7,
+        "commits": 2,
+        "lines": 9,
         "path": "src/a11y-assist/a11y_assist/profiles/plain_language.py"
       },
       {
@@ -597,18 +627,173 @@
       },
       {
         "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-assist/tests/test_cognitive_load.py"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-assist/tests/test_golden.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-assist/tests/test_guard.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-assist/tests/test_guard_integration.py"
+      },
+      {
+        "commits": 3,
+        "lines": 227,
+        "path": "src/a11y-assist/tests/test_ingest.py"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "src/a11y-assist/tests/test_methods_metadata.py"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "src/a11y-assist/tests/test_plain_language.py"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-assist/tests/test_screen_reader.py"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-assist/tests/test_storage_last.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-assist/tests/test_triage.py"
+      },
+      {
+        "commits": 1,
         "lines": 10,
         "path": "src/a11y-ci/a11y_ci/allowlist.py"
       },
       {
+        "commits": 2,
+        "lines": 47,
+        "path": "src/a11y-ci/a11y_ci/cli.py"
+      },
+      {
         "commits": 1,
-        "lines": 49,
+        "lines": 14,
+        "path": "src/a11y-ci/a11y_ci/gate.py"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "src/a11y-ci/a11y_ci/mcp_payload.py"
+      },
+      {
+        "commits": 2,
+        "lines": 52,
         "path": "src/a11y-ci/a11y_ci/pr_comment.py"
       },
       {
         "commits": 1,
-        "lines": 21,
+        "lines": 1,
+        "path": "src/a11y-ci/a11y_ci/report.py"
+      },
+      {
+        "commits": 2,
+        "lines": 23,
         "path": "src/a11y-ci/a11y_ci/scorecard.py"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-ci/tests/fixtures/allowlist_ok.json"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-ci/tests/test_allowlist_v2.py"
+      },
+      {
+        "commits": 2,
+        "lines": 32,
+        "path": "src/a11y-ci/tests/test_gate.py"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "src/a11y-ci/tests/test_mcp_payload.py"
+      },
+      {
+        "commits": 2,
+        "lines": 11,
+        "path": "src/a11y-ci/tests/test_polish.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-ci/tests/test_pr_comment.py"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "src/a11y-ci/tests/test_rule_help.py"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "src/a11y-ci/tests/test_scorecard_canonical.py"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "src/a11y-ci/tests/test_smoke_cli.py"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "src/a11y-evidence-engine/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-evidence-engine/bin/a11y-engine.js"
+      },
+      {
+        "commits": 1,
+        "lines": 104,
+        "path": "src/a11y-evidence-engine/package-lock.json"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "src/a11y-evidence-engine/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "src/a11y-evidence-engine/src/cli.js"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "src/a11y-evidence-engine/test/scan.test.js"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-lint/README.md"
+      },
+      {
+        "commits": 2,
+        "lines": 35,
+        "path": "src/a11y-lint/a11y_lint/cli.py"
       },
       {
         "commits": 1,
@@ -617,23 +802,113 @@
       },
       {
         "commits": 1,
-        "lines": 20,
-        "path": "src/a11y-mcp-tools/bin/server.js"
+        "lines": 1,
+        "path": "src/a11y-lint/a11y_lint/report_md.py"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-lint/a11y_lint/scan_cli_text.py"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "src/a11y-lint/a11y_lint/validate.py"
       },
       {
         "commits": 2,
-        "lines": 26,
+        "lines": 27,
+        "path": "src/a11y-lint/tests/test_cli.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-lint/tests/test_render.py"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "src/a11y-lint/tests/test_report_md.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-lint/tests/test_scan_cli_text.py"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "src/a11y-lint/tests/test_scorecard.py"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-lint/tests/test_validate.py"
+      },
+      {
+        "commits": 2,
+        "lines": 42,
+        "path": "src/a11y-mcp-tools/bin/cli.js"
+      },
+      {
+        "commits": 2,
+        "lines": 51,
+        "path": "src/a11y-mcp-tools/bin/server.js"
+      },
+      {
+        "commits": 3,
+        "lines": 128,
         "path": "src/a11y-mcp-tools/package-lock.json"
       },
       {
         "commits": 1,
-        "lines": 10,
-        "path": "src/a11y-mcp-tools/src/tools/diagnose.js"
+        "lines": 6,
+        "path": "src/a11y-mcp-tools/package.json"
       },
       {
         "commits": 1,
-        "lines": 17,
+        "lines": 2,
+        "path": "src/a11y-mcp-tools/src/envelope.js"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "src/a11y-mcp-tools/src/schemas/artifact.js"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "src/a11y-mcp-tools/src/schemas/evidence.bundle.schema.v0.1.json"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "src/a11y-mcp-tools/src/schemas/tools/a11y.diagnose.request.schema.v0.1.json"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "src/a11y-mcp-tools/src/schemas/tools/a11y.evidence.request.schema.v0.1.json"
+      },
+      {
+        "commits": 2,
+        "lines": 138,
+        "path": "src/a11y-mcp-tools/src/tools/diagnose.js"
+      },
+      {
+        "commits": 3,
+        "lines": 111,
         "path": "src/a11y-mcp-tools/src/tools/evidence.js"
+      },
+      {
+        "commits": 1,
+        "lines": 65,
+        "path": "src/a11y-mcp-tools/test/contract.test.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/a11y-mcp-tools/test/diagnose.test.js"
       },
       {
         "commits": 1,
@@ -651,9 +926,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T20:49:38.315Z",
+  "generatedAt": "2027-01-02T04:11:35.027Z",
   "generatedFrom": {
-    "commit": "507f8f731a4c47ca41ebedac343bd8cb3052aabd"
+    "commit": "586b9acbc0a7edc442fb26c18c8eca9f1d7c2bfe"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -733,6 +1008,13 @@
       "either": 8,
       "shared": 8,
       "strength": 1
+    },
+    {
+      "a": "site/package-lock.json",
+      "b": "site/package.json",
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
     }
   ],
   "parameters": {
@@ -745,16 +1027,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-08T15:46:16-05:00",
+    "headDate": "2027-01-01T19:38:42-05:00",
     "inScopeFiles": 366,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 20,
+    "qualifyingCommits": 25,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-11T20:46:16.000Z",
+    "since": "2026-07-06T00:38:42.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

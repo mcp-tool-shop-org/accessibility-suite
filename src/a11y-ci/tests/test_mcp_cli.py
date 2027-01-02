@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from click.testing import CliRunner
 from a11y_ci.cli import main
+from a11y_ci.pr_comment import render_pr_comment
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -78,3 +79,50 @@ def test_mcp_with_json_output(tmp_path):
     # Payload has run_id, tool_version, etc at top level
     assert "tool_version" in mcp_json
     # Report has them in 'meta' usually? Or structure defined in report.py
+
+
+def test_mcp_reports_only_effective_instances_of_a_shared_rule(tmp_path):
+    current = tmp_path / "current.scorecard.json"
+    allowlist = tmp_path / "allowlist.json"
+    output = tmp_path / "payload.json"
+    rule = "A11Y.IMG.ALT"
+
+    def finding(severity, message, key):
+        return {"id": rule, "severity": severity, "message": message, "fingerprint": key * 64}
+
+    rows = [
+        finding("minor", "Below threshold", "a"),
+        finding("serious", "Waived instance", "b"),
+        finding("serious", "Remaining instance", "c"),
+        finding("critical", "Highest priority", "d"),
+    ]
+    current.write_text(json.dumps({"meta": {"tool": "test"}, "findings": rows}), encoding="utf-8")
+    waiver = {"fingerprint": "b" * 64, "owner": "team", "reason": "Temporary exception"}
+
+    def run(entry, exit_code):
+        allowlist.write_text(json.dumps({"version": "1", "allow": [entry]}), encoding="utf-8")
+        result = CliRunner().invoke(main, [
+            "gate", "--artifact-dir", str(tmp_path), "--mcp-out", str(output), "--fail-on", "serious",
+        ])
+        assert result.exit_code == exit_code, result.output
+        payload = json.loads(output.read_text(encoding="utf-8"))
+        assert payload == json.loads((tmp_path / "evidence.json").read_text(encoding="utf-8"))
+        assert payload["gate"]["exit_code"] == exit_code
+        return payload
+
+    payload = run(dict(waiver, expires="2999-01-01"), 3)
+    assert [item["fingerprint"] for item in payload["blocking"]] == ["d" * 64, "c" * 64]
+    assert payload["gate"]["counts"]["serious"] == 1
+    assert payload["gate"]["counts"]["minor"] == 1
+    comment = render_pr_comment(payload, platform="github")
+    assert "Highest priority" in comment and "Remaining instance" in comment
+    assert "Waived instance" not in comment and "Below threshold" not in comment
+
+    expired = run(dict(waiver, expires="2000-01-01"), 3)
+    assert [item["message"] for item in expired["blocking"]] == [
+        "Highest priority", "Waived instance", "Remaining instance",
+    ]
+
+    waived = run({"id": rule, "expires": "2999-01-01", "owner": "team", "reason": "Whole rule waived"}, 0)
+    assert waived["blocking"] == []
+    assert not any(waived["gate"]["counts"].values())

@@ -25,6 +25,7 @@ def test_build_mcp_payload():
     # Setup dependencies
     mock_findings = [
         {"id": "A11Y.IMG.ALT", "severity": "serious", "message": "Missing alt", "location": "img.png"},
+        {"id": "A11Y.IMG.ALT", "severity": "minor", "message": "Below threshold"},
         {"id": "OTHER.RULE", "severity": "minor", "message": "Other", "location": "other.js"}
     ]
     scorecard = Scorecard(raw={}, findings=mock_findings)
@@ -34,8 +35,8 @@ def test_build_mcp_payload():
         reasons=["Found errors"],
         current_blocking_ids=["A11Y.IMG.ALT"], # Only one is blocking
         new_blocking_ids=[],
-        current_counts={"serious": 1, "minor": 1},
-        baseline_counts={"serious": 0, "minor": 1}, # serious increased
+        current_counts={"serious": 1, "minor": 2},
+        baseline_counts={"serious": 0, "minor": 2}, # serious increased
         new_fingerprints=[]
     )
     
