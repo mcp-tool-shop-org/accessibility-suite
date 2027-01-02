@@ -75,7 +75,7 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "verify_provenance": { "type": "boolean", "default": false }
+            "verify_provenance": { "type": "boolean", "default": true }
           }
         }
       }

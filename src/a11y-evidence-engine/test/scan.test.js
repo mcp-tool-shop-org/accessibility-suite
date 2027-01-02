@@ -157,3 +157,21 @@ it("verifies UTF-8 evidence and rejects changed text", () => {
   assert.strictEqual(verifyDigest(evidence, expected), true);
   assert.strictEqual(verifyDigest({ ...evidence, evidence: "changed" }, expected), false);
 });
+
+it("resolves wrapping labels and rejects empty aria-labelledby targets", async () => {
+  const tmpHtml = path.join(TEST_OUT_DIR, "label-parity.html");
+  fs.mkdirSync(TEST_OUT_DIR, { recursive: true });
+  fs.writeFileSync(
+    tmpHtml,
+    `<!DOCTYPE html><html lang="en"><body>
+      <label>Name <input type="text"></label>
+      <span id="empty"></span>
+      <input type="text" aria-labelledby="empty">
+      <span id="nonempty">City</span>
+      <input type="text" aria-labelledby="nonempty">
+    </body></html>`
+  );
+  const res = await scan(tmpHtml, path.join(TEST_OUT_DIR, "label-parity-out"));
+  const labelFindings = res.findings.filter((f) => f.rule_id === "html.form_control.missing_label");
+  assert.strictEqual(labelFindings.length, 1);
+});

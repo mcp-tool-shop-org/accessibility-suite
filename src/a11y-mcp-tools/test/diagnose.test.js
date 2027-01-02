@@ -2,12 +2,14 @@
 
 const { describe, it } = require("node:test");
 const assert = require("node:assert");
+const crypto = require("node:crypto");
 
 const { diagnose } = require("../src/tools/diagnose.js");
 
-// Create a test bundle with DOM snapshot
+// Create a provenance-valid test bundle with DOM snapshot
 function createTestBundle(nodes) {
   const domContent = JSON.stringify({ nodes, root: nodes[0] });
+  const digestHex = crypto.createHash("sha256").update(domContent, "utf8").digest("hex");
 
   return {
     bundle_id: "test-bundle",
@@ -16,6 +18,8 @@ function createTestBundle(nodes) {
         artifact_id: "artifact:dom:test",
         media_type: "application/json",
         labels: ["dom-snapshot"],
+        digest: { alg: "sha256", hex: digestHex },
+        size_bytes: Buffer.byteLength(domContent),
         _content: domContent,
       },
     ],
@@ -480,6 +484,59 @@ describe("a11y.diagnose", () => {
 
       // Should not find lang issue
       assert.ok(result.findings.every((f) => f.id !== "a11y.lang.missing"));
+    });
+  });
+
+  describe("coverage disclosures, default provenance, and rule parity [f7185ed2]", () => {
+    it("emits cantTell verdict and partial coverage disclosure instead of claiming WCAG AA conformance", async () => {
+      const cleanBundle = createTestBundle([
+        { type: "element", tagName: "html", attrs: { lang: "en" }, index: 0, children: [] },
+      ]);
+      const res = await diagnose({ bundle: cleanBundle, profile: "wcag-2.2-aa" });
+      assert.strictEqual(res.summary.findings_total, 0);
+      assert.strictEqual(res.summary.verdict, "cantTell");
+      assert.strictEqual(res.summary.coverage.complete, false);
+      assert.strictEqual(res.summary.coverage.scope, "static-dom-partial");
+      assert.deepStrictEqual(res.summary.coverage.levels_checked, ["A"]);
+      assert.ok(res.summary.coverage.incomplete_criteria.some((s) => s.includes("Level AA")));
+      assert.strictEqual(res.provenance.verified, true);
+    });
+
+    it("verifies bundle provenance by default and rejects tampered bundles unless explicitly opted out", async () => {
+      const tampered = createTestBundle([
+        { type: "element", tagName: "html", attrs: { lang: "en" }, index: 0, children: [] },
+      ]);
+      tampered.artifacts[0].digest.hex = "0".repeat(64);
+      await assert.rejects(
+        () => diagnose({ bundle: tampered }),
+        (err) => err && err.code === "PROVENANCE_VERIFICATION_FAILED"
+      );
+
+      const optedOut = await diagnose({
+        bundle: tampered,
+        integrity: { verify_provenance: false },
+      });
+      assert.strictEqual(optedOut.provenance.verified, false);
+    });
+
+    it("aligns engine_rule_id and label resolution (rejects blank aria-label/dangling aria-labelledby, accepts wrapping <label>)", async () => {
+      const bundle = createTestBundle([
+        { type: "element", tagName: "input", attrs: { type: "text", "aria-label": "   " }, index: 0, children: [] },
+        { type: "element", tagName: "input", attrs: { type: "text", "aria-labelledby": "missing-id" }, index: 1, children: [] },
+        { type: "element", tagName: "span", attrs: { id: "empty-lbl" }, index: 2, children: [] },
+        { type: "element", tagName: "input", attrs: { type: "text", "aria-labelledby": "empty-lbl" }, index: 3, children: [] },
+        { type: "element", tagName: "span", attrs: { id: "real-lbl" }, index: 4, children: [5] },
+        { type: "text", content: "Email", index: 5 },
+        { type: "element", tagName: "input", attrs: { type: "text", "aria-labelledby": "real-lbl" }, index: 6, children: [] },
+        { type: "element", tagName: "label", attrs: {}, index: 7, children: [8, 9] },
+        { type: "text", content: "Name", index: 8 },
+        { type: "element", tagName: "input", attrs: { type: "text" }, index: 9, children: [] },
+      ]);
+      const res = await diagnose({ bundle, rules: { include: ["label"] } });
+      assert.strictEqual(res.findings.length, 3);
+      assert.strictEqual(res.findings[0].engine_rule_id, "html.form_control.missing_label");
+      assert.strictEqual(res.findings[0].wcag, "wcag.1.3.1");
+      assert.strictEqual(res.summary.verdict, "fail");
     });
   });
 });

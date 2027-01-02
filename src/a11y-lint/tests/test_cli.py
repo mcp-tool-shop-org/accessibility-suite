@@ -104,6 +104,20 @@ class TestScanCommand:
         if "WARN" in result.output:
             assert result.exit_code == 3
 
+    def test_scan_artifact_dir_preserves_finding_locations(
+        self, runner: CliRunner, tmp_path: Path
+    ) -> None:
+        """[f7185ed2]: current.scorecard.json preserves per-finding location so a11y-ci does not collapse duplicates."""
+        src = tmp_path / "dup.txt"
+        src.write_text("ERROR: It failed.\nOK line.\nERROR: It failed.\n", encoding="utf-8")
+        art_dir = tmp_path / "artifacts"
+        runner.invoke(main, ["scan", "--artifact-dir", str(art_dir), str(src)])
+        scorecard = json.loads((art_dir / "current.scorecard.json").read_text(encoding="utf-8"))
+        located = [f for f in scorecard["findings"] if isinstance(f.get("location"), dict)]
+        assert len(located) >= 2
+        lines = {f["location"].get("line") for f in located if f["location"].get("line") is not None}
+        assert len(lines) >= 2
+
 
 class TestValidateCommand:
     """Tests for validate command."""

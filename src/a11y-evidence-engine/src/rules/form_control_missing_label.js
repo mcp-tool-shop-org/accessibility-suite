@@ -1,6 +1,6 @@
 "use strict";
 
-const { findElements, getElementById } = require("../html_parse.js");
+const { findElements, getElementById, getTextContent } = require("../html_parse.js");
 
 const RULE_ID = "html.form_control.missing_label";
 
@@ -20,11 +20,28 @@ const EXEMPT_INPUT_TYPES = ["hidden", "submit", "reset", "button", "image"];
 function run(nodes, context) {
   const findings = [];
 
-  // Find all label elements for lookup
+  // Find all label elements for explicit (<label for="...">) and implicit (<label><input></label>) lookup
   const labels = findElements(nodes, (n) => n.tagName === "label");
   const labelForIds = new Set(
     labels.map((l) => l.attrs.for).filter((f) => f)
   );
+  const wrappedControlIndices = new Set();
+  for (const label of labels) {
+    if (!Array.isArray(label.children) || label.children.length === 0) continue;
+    const pending = [...label.children];
+    const seen = new Set();
+    while (pending.length) {
+      const child = pending.pop();
+      if (!child || seen.has(child)) continue;
+      seen.add(child);
+      if (child.type === "element" && FORM_CONTROLS.includes(child.tagName)) {
+        wrappedControlIndices.add(child.index);
+      }
+      if (Array.isArray(child.children)) {
+        for (const grand of child.children) pending.push(grand);
+      }
+    }
+  }
 
   // Check form controls
   const controls = findElements(nodes, (n) => FORM_CONTROLS.includes(n.tagName));
@@ -38,7 +55,7 @@ function run(nodes, context) {
       }
     }
 
-    if (!hasAccessibleLabel(node, labelForIds, nodes)) {
+    if (!hasAccessibleLabel(node, labelForIds, wrappedControlIndices, nodes)) {
       findings.push({
         rule_id: RULE_ID,
         severity: "error",
@@ -68,24 +85,29 @@ function run(nodes, context) {
 /**
  * Check if a form control has an accessible label.
  */
-function hasAccessibleLabel(node, labelForIds, nodes) {
+function hasAccessibleLabel(node, labelForIds, wrappedControlIndices, nodes) {
   // Check aria-label
   if (node.attrs["aria-label"] && node.attrs["aria-label"].trim()) {
     return true;
   }
 
-  // Check aria-labelledby (must point to existing element)
+  // Check aria-labelledby (must point to existing element with non-empty text content)
   if (node.attrs["aria-labelledby"]) {
     const ids = node.attrs["aria-labelledby"].split(/\s+/);
     for (const id of ids) {
-      if (getElementById(nodes, id)) {
+      if (!id) continue;
+      const target = getElementById(nodes, id);
+      if (target && getTextContent(target).trim()) {
         return true;
       }
     }
   }
 
-  // Check for associated label via 'for' attribute
+  // Check for associated label via 'for' attribute or wrapping <label>
   if (node.attrs.id && labelForIds.has(node.attrs.id)) {
+    return true;
+  }
+  if (wrappedControlIndices.has(node.index)) {
     return true;
   }
 

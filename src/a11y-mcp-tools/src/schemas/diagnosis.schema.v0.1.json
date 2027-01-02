@@ -23,6 +23,10 @@
           "pattern": "^a11y\\.[a-z_]+\\.[a-z_]+$",
           "description": "Finding ID (e.g., a11y.lang.missing)"
         },
+        "engine_rule_id": {
+          "type": "string",
+          "description": "Corresponding a11y-evidence-engine rule ID"
+        },
         "wcag": {
           "type": "string",
           "pattern": "^wcag\\.[0-9]+\\.[0-9]+\\.[0-9]+$",
@@ -110,6 +114,34 @@
         "rules_applied": {
           "type": "array",
           "items": { "type": "string" }
+        },
+        "engine_rules_applied": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["fail", "cantTell"]
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "scope": { "type": "string" },
+            "automated_rules_count": { "type": "integer", "minimum": 0 },
+            "criteria_checked": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "levels_checked": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "complete": { "type": "boolean" },
+            "incomplete_criteria": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
         }
       }
     },
