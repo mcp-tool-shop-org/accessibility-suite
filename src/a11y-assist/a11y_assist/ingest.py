@@ -84,6 +84,9 @@ def load_findings(findings_path: Path) -> Dict[str, Any]:
     return data
 
 
+REQUIRED_PROVENANCE_FIELDS = ("finding_id", "rule_id", "severity", "message", "location")
+
+
 def verify_provenance(
     finding: Dict[str, Any], base_dir: Path
 ) -> Tuple[bool, Optional[str]]:
@@ -91,14 +94,17 @@ def verify_provenance(
 
     Returns (success, error_message).
     """
+    if not isinstance(finding, dict):
+        return False, "unknown: Finding must be a JSON object"
+
     evidence_ref = finding.get("evidence_ref")
-    if not evidence_ref:
+    if not isinstance(evidence_ref, dict) or not evidence_ref:
         return False, f"{finding.get('finding_id', 'unknown')}: Missing evidence_ref"
 
     # Check all files exist
     for key in ["record", "digest", "envelope"]:
         ref_path = evidence_ref.get(key)
-        if not ref_path:
+        if not isinstance(ref_path, str) or not ref_path:
             return False, f"{finding.get('finding_id')}: Missing {key} reference"
 
         full_path = base_dir / ref_path
@@ -152,8 +158,14 @@ def verify_provenance(
         if inputs[0]["artifact.v0.1"]["digest"] != digest:
             return False, f"{finding.get('finding_id')}: Envelope digest mismatch"
         result = envelope["result"]
-        for key in ("finding_id", "rule_id", "severity", "message", "location"):
-            if key in finding and result.get(key) != finding[key]:
+        if not isinstance(result, dict):
+            return False, f"{finding.get('finding_id', 'unknown')}: Invalid envelope result"
+        for key in REQUIRED_PROVENANCE_FIELDS:
+            if key not in finding:
+                return False, f"{finding.get('finding_id', 'unknown')}: Missing required field: {key}"
+            if key not in result:
+                return False, f"{finding.get('finding_id', 'unknown')}: Missing envelope field: {key}"
+            if result[key] != finding[key]:
                 return False, f"{finding.get('finding_id')}: Envelope {key} mismatch"
         return True, None
 
@@ -285,6 +297,22 @@ def build_advisories(findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return advisories
 
 
+def count_severities(findings: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Count findings by severity directly from finding records."""
+    counts = {"errors": 0, "warnings": 0, "info": 0}
+    for finding in findings:
+        if not isinstance(finding, dict):
+            continue
+        severity = finding.get("severity")
+        if severity == "error":
+            counts["errors"] += 1
+        elif severity == "warning":
+            counts["warnings"] += 1
+        else:
+            counts["info"] += 1
+    return counts
+
+
 def ingest(
     findings_path: Path,
     verify_provenance_flag: bool = False,
@@ -302,28 +330,37 @@ def ingest(
     """
     data = load_findings(findings_path)
     base_dir = findings_path.parent
+    raw_findings = data["findings"]
 
-    # Filter by severity
-    severity_order = {"info": 0, "warning": 1, "error": 2}
-    min_level = severity_order.get(min_severity, 0)
-
-    filtered_findings = [
-        f
-        for f in data["findings"]
-        if isinstance(f, dict) and severity_order.get(f.get("severity", "info"), 0) >= min_level
-    ]
-
-    # Verify provenance if requested
+    # Verify provenance across ALL findings BEFORE any severity filtering
     prov_errors: List[str] = []
     prov_verified = False
 
     if verify_provenance_flag:
         prov_verified = True
-        for finding in filtered_findings:
-            success, error = verify_provenance(finding, base_dir)
-            if not success and error:
-                prov_errors.append(error)
+        for idx, finding in enumerate(raw_findings):
+            if not isinstance(finding, dict):
+                prov_errors.append(f"Finding #{idx}: Expected JSON object")
                 prov_verified = False
+                continue
+            success, error = verify_provenance(finding, base_dir)
+            if not success:
+                prov_errors.append(error or f"Finding #{idx}: Provenance verification failed")
+                prov_verified = False
+
+    # Filter by severity after provenance verification
+    severity_order = {"info": 0, "warning": 1, "error": 2}
+    min_level = severity_order.get(min_severity, 0)
+
+    filtered_findings = [
+        f
+        for f in raw_findings
+        if isinstance(f, dict) and severity_order.get(f.get("severity", "info"), 0) >= min_level
+    ]
+
+    raw_summary = data.get("summary") or {}
+    computed_counts = count_severities(raw_findings)
+    summary = {**raw_summary, **computed_counts}
 
     # Build result
     return IngestResult(
@@ -331,7 +368,7 @@ def ingest(
         source_version=data.get("version", "unknown"),
         ingested_at=datetime.now(timezone.utc).isoformat(),
         target=data.get("target") or {},
-        summary=data.get("summary") or {},
+        summary=summary,
         by_rule=group_by_rule(filtered_findings),
         top_files=group_by_file(filtered_findings),
         findings=filtered_findings,
